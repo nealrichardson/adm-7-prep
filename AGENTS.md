@@ -1,0 +1,47 @@
+# AGENTS.md
+
+Study app for the CHCCS Advanced Math 7 "demonstrating mastery" exam. A static Vite + TypeScript + Preact site with all state in `localStorage`, deployed to GitHub Pages. Read [PLAN.md](PLAN.md) for the goals and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the design decisions, unit map, and milestones. Status: the MVP (Units 4–5) is built; everything listed as "Deferred" in the plan is not.
+
+## Commands
+
+```sh
+npm run dev        # dev server; unreviewed units are visible in dev builds
+npm run check      # typecheck + lint + tests + content validator (run before committing)
+npm run validate   # content validator only (also runs in CI and blocks deploy)
+npm run build      # production build to dist/
+```
+
+## Layout
+
+- `src/engine/`: pure logic, no DOM. `rational.ts` + `checker.ts` (exact answer checking), `progress.ts` (mastery EWMA, readiness, XP, streak, unit status), `scheduler.ts` (picks practice / unit check / review problems), `rng.ts`, `dates.ts`.
+- `src/storage/`: `schema.ts` (the `State` type, key `adm7:v1`), `migrations.ts`, `store.ts` (tiny global store + `useAppState`).
+- `src/content/`: `units.ts` (all 30 units' metadata + `UNIT_CONTENT` registry), `helpers.ts` (authoring helpers), `validate.ts`, one folder per unit (`uNN-slug/` with `lesson.ts`, `problems.ts`, `generators.ts`, `index.ts`).
+- `src/screens/`, `src/components/`: Preact UI. `src/render/`: Markdown + KaTeX rendering.
+- `tests/`: vitest. `tests/content.test.ts` runs the validator.
+
+## Rules
+
+- **Never copy released test items.** `resources/` holds NCDPI released forms and a transcription (`question-style-reference.md`). It is a style reference only, is gitignored, and must never be committed, shipped, or quoted in content. Don't reuse a released item's numbers or near-paraphrase it.
+- **Engine functions stay pure.** They take `State` plus an explicit `today` (local `YYYY-MM-DD` from `localDay()`, never UTC) and mutate the state they are given. The UI calls them inside `update(...)`.
+- **Schema changes need a migration.** If you change `State`, update `defaultState()` and `migrate()`, and add a storage test.
+- Keep tests green and add tests for new engine logic.
+
+## Writing content
+
+Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Each unit also has 2–5 lesson cards (1–2 for review units) and, optionally, generators. The validator enforces the mechanics; you are responsible for the math.
+
+- Text is Markdown. Math goes in `\( … \)` or `\[ … \]`; `$` is **not** a math delimiter (write money as `$4.50`). Use the `md` tag (`String.raw`) so backslashes need no escaping.
+- Negative numbers use the test's **raised minus**: `\ng 5` inside math, `⁻5` in plain text. The validator rejects `-5`.
+- Follow the style patterns in `resources/question-style-reference.md`:
+  - bulleted givens;
+  - stock phrasings ("Which expression is equivalent to…?");
+  - emphasis in `***bold italic***`;
+  - units in every multiple-choice choice;
+  - numeric choices in numeric order.
+- Mix of difficulty: about 30% DOK 1, 60% DOK 2, 10% DOK 3. Set `calculator` the way the real test would.
+- Every multiple-choice distractor must come from a specific, nameable mistake, and its `distractorNotes` entry says what the mistake is. Every problem has a step-by-step `explanation`.
+- Numeric answers must fit the 10-character gridded box (`0-9 . - /`, space for mixed numbers). Any equivalent form is accepted.
+- **Double-solve** every problem before committing. Recompute each answer independently (a throwaway script that recomputes the values is good) and confirm that exactly one choice is correct.
+- New units start with `reviewed: false`. They are hidden in production until an adult checks them on the `#/content-review` page and flips the flag. Never set `reviewed: true` yourself.
+- Generators (`Generator.make(rng)`) must be deterministic for a seed. The validator runs each one on 1,000 seeds.
+- To add a unit, create its folder and register it in `UNIT_CONTENT` in `src/content/units.ts`. Add standard names to `STANDARD_NAMES`.

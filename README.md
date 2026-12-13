@@ -1,1 +1,32 @@
-# adm-7-prep
+# ADM Advanced Math 7 prep
+
+A study app for the CHCCS "demonstrating mastery" exam for Advanced Math 7. It has short lessons, adaptive practice, unit checks, mixed review quizzes, and an XP-and-streak system to keep a student coming back. It runs entirely in the browser: progress is saved in `localStorage`, and nothing is sent anywhere.
+
+The MVP covers **Unit 4** (linear expressions: NC.7.EE.1 and NC.7.EE.2) and **Unit 5** (multi-step problems with rational numbers: NC.7.EE.3). See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full plan.
+
+## Run it locally
+
+Requires Node 20 or later.
+
+```sh
+npm install
+npm run dev     # then open the printed URL
+```
+
+## Reviewing content before release
+
+New units are marked "not reviewed" and are hidden in production builds. To review them:
+
+1. Open **Settings → Review content** (`#/content-review`) to see every lesson card and problem, with its answer, explanation, and the reasoning behind each wrong choice.
+2. When a unit is right, set `reviewed: true` in `src/content/<unit>/index.ts`.
+
+To try unreviewed units on a production build, turn on **Settings → Show unreviewed units**.
+
+## Development
+
+```sh
+npm run check   # typecheck, lint, unit tests, content validator
+npm run build   # static site in dist/
+```
+
+`.github/workflows/deploy.yml` runs the same checks and deploys `dist/` to GitHub Pages on every push to `main`. In the repo settings, set **Pages → Source** to **GitHub Actions**.
