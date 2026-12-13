@@ -1,0 +1,92 @@
+import type { Unit } from "../content/units";
+import { shortCode, STANDARD_NAMES } from "../content/units";
+import { CHECK_PASS, isReady, READY_WINDOW } from "../engine/progress";
+import type { State } from "../storage/schema";
+import { href } from "../router";
+import { ReadinessMeter } from "../components/ReadinessMeter";
+import { nextStep } from "./Home";
+
+export function UnitPage({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
+  const up = state.units[unit.id];
+  const status = up?.status ?? "locked";
+  const locked = status === "locked";
+  const ready = up ? isReady(up) : false;
+  const prev = units[units.indexOf(unit) - 1];
+  const step = nextStep(state, unit);
+
+  return (
+    <main class="screen">
+      <a class="back" href={href()}>
+        ← All units
+      </a>
+      <h1>
+        Unit {unit.id}: {unit.title}
+      </h1>
+      {status === "mastered" && <p class="banner good">✓ Mastered{up?.bestCheck !== undefined && `: best unit check ${up.bestCheck}/10`}</p>}
+      {status === "review" && (
+        <p class="banner warn">This unit needs a refresher. Get {READY_WINDOW - 1} of your next {READY_WINDOW} practice problems right to master it again.</p>
+      )}
+      {locked && prev && (
+        <p class="banner">
+          🔒 Finish Unit {prev.id} first. You can still read the lesson.
+        </p>
+      )}
+
+      <section class="card">
+        <h2>Standards</h2>
+        <ul class="standards">
+          {unit.standards.map((s) => {
+            const sp = state.standards[s];
+            const pct = sp ? Math.round(sp.ewma * 100) : 0;
+            return (
+              <li>
+                <div>
+                  <strong>{shortCode(s)}</strong> {STANDARD_NAMES[s] ?? ""}
+                </div>
+                <div class="mastery" title={sp ? `${sp.correct}/${sp.attempts} correct overall` : "Not started"}>
+                  <span class="mastery-fill" style={{ width: `${sp ? pct : 0}%` }} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Lesson</h2>
+        <ol class="lesson-list">
+          {unit.content.cards.map((c, i) => (
+            <li>
+              <a href={href("unit", unit.id, "lesson", i + 1)}>{c.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {!locked && (
+        <section class="card">
+          <h2>Practice</h2>
+          <ReadinessMeter recent={up?.recent ?? []} />
+          <p class="muted">
+            Get {READY_WINDOW - 1} of your last {READY_WINDOW} right, including some harder ones, to unlock the unit check. Pass the check
+            with {CHECK_PASS}/10 to master the unit.
+          </p>
+          <div class="row">
+            <a class={`btn ${step.to.endsWith("practice") ? "primary" : ""}`} href={href("unit", unit.id, "practice")}>
+              Practice
+            </a>
+            {ready || status === "mastered" ? (
+              <a class={`btn ${step.to.endsWith("check") ? "primary" : ""}`} href={href("unit", unit.id, "check")}>
+                {status === "mastered" ? "Retake unit check" : "Take the unit check"}
+              </a>
+            ) : (
+              <button class="btn" disabled title="Keep practicing to unlock">
+                Unit check 🔒
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

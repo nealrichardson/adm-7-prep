@@ -13,7 +13,7 @@ An **expression** is built from **terms** joined by + and −. In \(5x - 2 + 3x\
 
 You can only **combine** like terms, by adding their coefficients:
 
-\[5x - 2 + 3x + 9 = (5x + 3x) + (\ng 2 + 9) = 8x + 7\]
+\[\begin{aligned} 5x - 2 + 3x + 9 &= (5x + 3x) + (\ng 2 + 9) \\ &= 8x + 7 \end{aligned}\]
 
 **Heads up:** the NC test prints negative numbers with a small raised minus, like ⁻2. It means the same thing as −2.
 
@@ -37,15 +37,15 @@ You can only **combine** like terms, by adding their coefficients:
     body: md`
 To **expand** \(a(b + c)\), multiply the number outside by **every** term inside:
 
-\[4(2x + 3) = 4 \cdot 2x + 4 \cdot 3 = 8x + 12\]
+\[\begin{aligned} 4(2x + 3) &= 4 \cdot 2x + 4 \cdot 3 \\ &= 8x + 12 \end{aligned}\]
 
 Be extra careful with negatives. The negative sign goes along for the ride:
 
-\[\ng 3(x - 5) = (\ng 3)(x) + (\ng 3)(\ng 5) = \ng 3x + 15\]
+\[\begin{aligned} \ng 3(x - 5) &= (\ng 3)(x) + (\ng 3)(\ng 5) \\ &= \ng 3x + 15 \end{aligned}\]
 
 Fractions and decimals work the same way:
 
-\[\tfrac{1}{2}(6x - 8) = 3x - 4 \qquad 0.5(4y + 10) = 2y + 5\]
+\[\begin{aligned} \tfrac{1}{2}(6x - 8) &= 3x - 4 \\ 0.5(4y + 10) &= 2y + 5 \end{aligned}\]
 
 **Most common mistake:** multiplying only the first term, as in \(4(2x + 3) = 8x + 3\). ✗
 `,
@@ -67,13 +67,13 @@ Fractions and decimals work the same way:
     body: md`
 A minus sign in front of parentheses means "subtract **everything** inside." It works like multiplying by \(\ng 1\), so every sign inside flips:
 
-\[(5x + 3) - (2x - 4) = 5x + 3 - 2x + 4 = 3x + 7\]
+\[\begin{aligned} (5x + 3) - (2x - 4) &= 5x + 3 - 2x + 4 \\ &= 3x + 7 \end{aligned}\]
 
 Notice \(-(\ng 4)\) became \(+4\).
 
 Fraction coefficients combine the usual way. Find a common denominator:
 
-\[\tfrac{1}{2}x + \tfrac{1}{4}x = \tfrac{2}{4}x + \tfrac{1}{4}x = \tfrac{3}{4}x\]
+\[\begin{aligned} \tfrac{1}{2}x + \tfrac{1}{4}x &= \tfrac{2}{4}x + \tfrac{1}{4}x \\ &= \tfrac{3}{4}x \end{aligned}\]
 `,
     check: {
       type: "mc",
@@ -93,7 +93,7 @@ Fraction coefficients combine the usual way. Find a common denominator:
     body: md`
 **Factoring** undoes the distributive property. Find the **greatest common factor (GCF)** of the terms and pull it out:
 
-\[12x + 18 = 6 \cdot 2x + 6 \cdot 3 = 6(2x + 3)\]
+\[\begin{aligned} 12x + 18 &= 6 \cdot 2x + 6 \cdot 3 \\ &= 6(2x + 3) \end{aligned}\]
 
 You can always **check** a factored answer by expanding it again: \(6(2x + 3) = 12x + 18\). ✓
 

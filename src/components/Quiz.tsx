@@ -1,0 +1,95 @@
+import { useRef, useState } from "preact/hooks";
+import type { Problem } from "../engine/types";
+import { ProblemView } from "./ProblemView";
+import { Md } from "./Md";
+import { shortCode } from "../content/units";
+import { LETTERS, type Letter } from "../engine/types";
+
+export type QuizResult = { problem: Problem; correct: boolean; input: string };
+
+/** Runs a fixed list of problems in order, then hands the results to `onDone`. */
+export function Quiz({
+  problems,
+  feedback,
+  record,
+  onDone,
+}: {
+  problems: Problem[];
+  feedback: boolean;
+  /** Persist one answer; returns XP earned. */
+  record: (p: Problem, correct: boolean) => number;
+  onDone: (results: QuizResult[]) => void;
+}) {
+  const [i, setI] = useState(0);
+  // A ref, not state: in no-feedback mode onAnswer and onContinue fire in the same tick.
+  const results = useRef<QuizResult[]>([]);
+  const p = problems[i]!;
+
+  return (
+    <>
+      <div class="quiz-progress">
+        <span>
+          Question {i + 1} of {problems.length}
+        </span>
+        <span class="qbar">
+          <span style={{ width: `${(i / problems.length) * 100}%` }} />
+        </span>
+      </div>
+      <section class="card">
+        <ProblemView
+          key={`${i}-${p.id}`}
+          problem={p}
+          feedback={feedback}
+          showCalculatorBadge
+          onAnswer={(correct, input) => {
+            results.current = [...results.current, { problem: p, correct, input }];
+            return record(p, correct);
+          }}
+          onContinue={() => {
+            if (i + 1 < problems.length) setI(i + 1);
+            else onDone(results.current);
+          }}
+          continueLabel={i + 1 < problems.length ? "Next question" : "See results"}
+        />
+      </section>
+    </>
+  );
+}
+
+/** Per-question summary with explanations for the misses. */
+export function ResultList({ results }: { results: QuizResult[] }) {
+  return (
+    <ol class="result-list">
+      {results.map(({ problem: p, correct, input }) => (
+        <li class={correct ? "right" : "wrong"}>
+          <details>
+            <summary>
+              <span class="mark">{correct ? "✓" : "✗"}</span> <span class="muted">{shortCode(p.standard)}</span>{" "}
+              <Md text={p.prompt.split("\n")[0]!} inline />
+            </summary>
+            <Md text={p.prompt} />
+            {p.type === "mc" ? (
+              <p>
+                Your answer: {input}. <Md text={p.choices![LETTERS.indexOf(input as Letter)] ?? ""} inline />
+                <br />
+                Correct answer: {p.answer}. <Md text={p.choices![LETTERS.indexOf(p.answer as Letter)]!} inline />
+              </p>
+            ) : (
+              <p>
+                Your answer: {input}
+                <br />
+                Correct answer: {p.answer.replace(/^-/, "⁻")}
+              </p>
+            )}
+            {!correct && p.type === "mc" && p.distractorNotes?.[input as Letter] && (
+              <p class="note">
+                <Md text={p.distractorNotes[input as Letter]!} inline />
+              </p>
+            )}
+            <Md text={p.explanation} />
+          </details>
+        </li>
+      ))}
+    </ol>
+  );
+}

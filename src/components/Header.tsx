@@ -1,0 +1,36 @@
+import { displayStreak, xpToday } from "../engine/progress";
+import { localDay } from "../engine/dates";
+import type { State } from "../storage/schema";
+import { href } from "../router";
+
+export function Header({ state }: { state: State }) {
+  const today = localDay();
+  const streak = displayStreak(state, today);
+  const xp = xpToday(state, today);
+  const goal = state.settings.dailyGoal;
+  const pct = Math.min(100, Math.round((xp / goal) * 100));
+  const goalMet = xp >= goal;
+  return (
+    <header class="topbar">
+      <a class="brand" href={href()}>
+        Math 7 Prep
+      </a>
+      <div class="stats">
+        <span class={`streak ${streak > 0 ? "on" : ""}`} title="Day streak: meet your daily goal to keep it going">
+          <span aria-hidden="true">🔥</span> {streak}
+        </span>
+        <span class="xpgoal" title={`${xp} of ${goal} XP today`}>
+          <span class="xpbar">
+            <span class={`xpfill ${goalMet ? "met" : ""}`} style={{ width: `${pct}%` }} />
+          </span>
+          <span class="xptext">
+            {xp}/{goal} XP
+          </span>
+        </span>
+        <a class="iconlink" href={href("settings")} aria-label="Settings">
+          ⚙︎
+        </a>
+      </div>
+    </header>
+  );
+}
