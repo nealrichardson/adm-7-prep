@@ -1,0 +1,243 @@
+# Implementation plan: ADM Advanced Math 7 prep app
+
+Companion to [PLAN.md](PLAN.md). This file records the design decisions and how the work is broken down.
+
+## Decisions made
+
+| Topic | Decision |
+|---|---|
+| Scope | The 37 standards listed in PLAN.md, plus review units for the 7 grade-7 standards the list leaves out: 7.RP.1–3, 7.NS.1–3 and 7.G.4. The list probably omits them because Advanced Math 6 already covers them, but they made up 40% of the released Grade 7 test. 8.G.5 (angle sums, parallel lines) stays out: it's a Math 8 standard that isn't part of Advanced Math 7. That makes 44 standards in all. |
+| Problems | Hybrid: 20 authored problems per standard (written by Claude, each one individually, and reviewed by an adult), checked into the source, plus seeded random generators for topics that suit them, so practice never runs out. |
+| Units | 30 units grouped by topic and ordered so earlier units build skills for later ones. Every problem is still tagged with its exact NC code. |
+| Stack | Vite + TypeScript + Preact (about 3 KB) on a static site; GitHub Actions builds it and deploys to GitHub Pages. KaTeX renders math. Visuals are drawn by custom SVG components (no charting library). |
+| State | One user per browser. All progress lives in `localStorage` under a versioned schema. |
+| Resume code | The home screen shows "You're on Unit 14" and a code such as `14-K7XQ2MB`. Typing just `14` also works. |
+| Gamification | Streak, XP with a daily goal, streak freezes, badges, and sounds and animations (can be muted). |
+| Mock exam | Available any time, including as a day-one diagnostic. |
+
+### Released tests are a style reference only
+The NCDPI PDFs say they "cannot be... uploaded into third-party applications." No item is copied from them. We use them only to match the style of the real test:
+- **Two answer formats.** Multiple choice (4 options, A–D) and *gridded response*: a typed number using only `0-9 . - /` and a space for mixed numbers (`1 3/4`).
+- **Two sections.** The test is split into a calculator-inactive part (about 15 items) and a calculator-active part (about 30 items). Every problem carries a `calculator` flag so the mock exam can copy this split.
+- **Depth of Knowledge (DOK) levels 1–3.** These are stored as `difficulty`.
+- **Wording and distractors.** All 90 released items are transcribed in `resources/question-style-reference.md`, with their diagrams described in words and notes on how each distractor is built. The file opens with a summary of the patterns to copy and a count of how often each standard appears. Every authored problem follows that guide, but no released item or its numbers is reused. The file is local-only: `resources/` is listed in `.gitignore`.
+
+## Unit map (teaching order)
+
+**Why this order.** The standards fall into a few topic chains that run side by side, such as arithmetic → algebra → functions, ratios → scale → similarity, and roots → the Pythagorean theorem. Within each chain, a grade-8 topic always comes after the grade-7 topic it builds on. That's why the order zig-zags between grades. The dependencies that matter:
+- Rational-number arithmetic (Unit 1) comes before multi-step problems with rational numbers (Unit 5).
+- Ratios and proportional relationships (Units 2–3) come before scale drawings (Unit 12) and slope (Units 27–28). They also underlie most word problems.
+- Writing and solving equations (Unit 6) comes before harder equations (Unit 11), which come before functions (Units 26–28) and systems of equations (Unit 29).
+- Square roots and irrational numbers (Unit 8) come before the Pythagorean theorem (Unit 24).
+- Exponents (Unit 7) come before scientific notation (Units 9–10).
+- Scale drawings (Unit 12) come before dilations and similarity (Unit 23).
+- Circles (Unit 15) come before area and volume (Unit 16) and before cylinders, cones and spheres (Unit 25).
+- Slope and intercept (Units 27–28) come before scatter plots and lines of fit (Unit 30).
+
+Two placements are judgment calls rather than dependencies:
+- **Part E (grade-7 statistics and probability)** depends on nothing else. It sits in the middle to break up a long run of algebra and geometry, and could be moved anywhere.
+- **Part C before Part D** is a convenience. Grade-7 geometry doesn't need exponents.
+
+**Review units (Part A, and Unit 15)** cover the grade-7 standards that Advanced Math 6 has probably already taught. They have 1–2 lesson cards instead of 2–5, and they offer **"Test out"**: the student can take the unit check right away and, by passing it, skip the practice. For a student who already knows the material, that makes the start quick and doubles as a placement check. If they don't pass, they get the normal lesson-and-practice path. Review units still have 20 authored problems per standard, so they appear in review quizzes and the mock exam like any other unit.
+
+| # | Unit | Standards |
+|---|---|---|
+| **Part A: Number & ratio review** (review units) |||
+| 1 | Operations with rational numbers (adding, subtracting, multiplying and dividing with negatives, fractions and decimals) | 7.NS.1, 7.NS.2, 7.NS.3 |
+| 2 | Ratios, unit rates, and proportional relationships (tables, graphs, equations y = kx) | 7.RP.1, 7.RP.2 |
+| 3 | Percents and multi-step ratio problems (tax, tip, discount, markup, percent change) | 7.RP.3 |
+| **Part B: Expressions & equations** |||
+| 4 | Linear expressions: combine, expand, factor | 7.EE.1, 7.EE.2 |
+| 5 | Multi-step problems with rational numbers | 7.EE.3 |
+| 6 | Writing & solving equations and inequalities from words; graphing solutions | 7.EE.4 |
+| **Part C: Numbers & exponents** |||
+| 7 | Integer exponent rules | 8.EE.1 |
+| 8 | Square roots, cube roots, and irrational numbers | 8.EE.2, 8.NS.1, 8.NS.2 |
+| 9 | Scientific notation: estimating and comparing | 8.EE.3 |
+| 10 | Scientific notation: operations | 8.EE.4 |
+| 11 | Solving linear equations & inequalities (variables on both sides, distribution, one/none/infinitely many solutions) | 8.EE.7 |
+| **Part D: Geometry (grade 7)** |||
+| 12 | Scale drawings | 7.G.1 |
+| 13 | Building triangles (triangle inequality, unique / many / no triangle) | 7.G.2 |
+| 14 | Angle relationships: supplementary, complementary, vertical, adjacent | 7.G.5 |
+| 15 | Circles: circumference and area (review unit) | 7.G.4 |
+| 16 | Area, surface area, and volume | 7.G.6 |
+| **Part E: Statistics & probability (grade 7)** |||
+| 17 | Sampling and inference | 7.SP.1, 7.SP.2 |
+| 18 | Comparing populations (mean/MAD, median/IQR, box & dot plots) | 7.SP.3, 7.SP.4 |
+| 19 | Probability and relative frequency | 7.SP.5, 7.SP.6 |
+| 20 | Probability models | 7.SP.7 |
+| 21 | Compound events (lists, tables, tree diagrams, simulations) | 7.SP.8 |
+| **Part F: Geometry (grade 8)** |||
+| 22 | Rigid transformations & congruence | 8.G.2, 8.G.3 |
+| 23 | Dilations & similarity | 8.G.3, 8.G.4 |
+| 24 | Pythagorean theorem: why it works, converse, applications, distance on the coordinate plane | 8.G.6, 8.G.7, 8.G.8 |
+| 25 | Volume of cylinders, cones, and spheres | 8.G.9 |
+| **Part G: Functions & systems** |||
+| 26 | What is a function? | 8.F.1 |
+| 27 | Linear functions in tables, graphs, and equations; comparing them | 8.F.2, 8.F.3 |
+| 28 | Modeling with linear functions; qualitative graphs | 8.F.4, 8.F.5 |
+| 29 | Systems of equations by graphing | 8.EE.8 |
+| **Part H: Bivariate data** |||
+| 30 | Scatter plots, lines of fit, two-way tables | 8.SP.1–8.SP.4 |
+
+Units with several standards still need 20 authored problems *per standard*.
+
+## Learning loop
+
+```
+Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶ Mixed review quiz ─▶ next unit
+                  ▲                │ wrong answer ⇒ show correct answer + explanation
+                  └── revisit any time (unit map shows every unit, even mastered ones)
+```
+
+- **Lesson cards.** Each unit has 2–5 short cards in the style of Brilliant: a concept, a worked example, and an inline "quick check" question. Lessons are stored as Markdown with KaTeX math and visual directives.
+- **Practice.** Problems come from the unit's authored pool plus its generators. Every answer gives immediate feedback. A wrong answer shows the correct answer, a step-by-step explanation and, for multiple choice, *why the chosen distractor is tempting but wrong* (`distractorNotes`).
+- **Readiness and auto-advance.** The student is *ready* when they get at least 9 of the last 10 practice problems right, including at least one DOK-2 or harder. The app then offers the **unit check** (10 problems, never seen before, across all the unit's standards). Scoring at least 90% (9 of 10) marks the unit **mastered** and moves the student on automatically. Below 90%, the app shows which standards were missed and sends them to targeted practice.
+- **Mixed review quiz after each unit.** 10 questions: about 40% from the unit just finished and about 60% from earlier units. Earlier units are chosen by weakness and by time since last seen (a simple Leitner-style weighting). A low score on an old standard sends that unit back to *needs review* on the map.
+- **Mastery per standard.** Each standard keeps an exponentially weighted accuracy (α≈0.3) and a last-seen date. The unit map, review sampling and exam report all read from this.
+
+## Mock exam
+- 45 questions: a calculator-inactive section of 15, then a calculator-active section of 30, with questions spread across all standards.
+- Optional timer. No feedback until the end. The report breaks the score down by standard and links straight to each weak unit.
+- The app does not include a calculator. The calculator-active section just shows a banner saying a calculator is allowed.
+
+## Gamification
+- **XP:** 10 per correct answer, plus a bonus for a correct first try, finishing a unit check, and finishing the exam.
+- **Daily goal:** 50 XP by default (can be changed). Meeting it extends the **streak**.
+- **Streak freeze:** earn one per 7-day streak, hold at most 2. A freeze is used automatically on a missed day.
+- **Badges:** unit mastered, part complete (A–H), 3/7/30-day streaks, a 10-question perfect run, mock exam ≥ 80%, and comebacks (fixing a standard that had slipped to *needs review*).
+- **Sounds and animations:** correct/incorrect sounds, confetti when a unit is mastered, a streak flame animation. A mute toggle is stored in settings.
+- **Dates** use the browser's local calendar day (`YYYY-MM-DD`, not UTC), so the streak doesn't break at 7 pm in the evening.
+
+## Data model
+
+### Problems (TypeScript, validated at build time)
+```ts
+type Problem = {
+  id: string;                    // "7.EE.1-03" or "gen:8.G.7:pyth-ladder:<seed>"
+  standard: StandardCode;        // "NC.7.EE.1"
+  type: "mc" | "numeric";
+  calculator: boolean;
+  difficulty: 1 | 2 | 3;         // DOK
+  prompt: string;                // Markdown + KaTeX
+  visual?: VisualSpec;           // declarative; rendered to SVG
+  choices?: string[];            // mc only, 4 options
+  answer: string;                // mc: "B"; numeric: canonical value, e.g. "7/4"
+  explanation: string;
+  distractorNotes?: Partial<Record<"A"|"B"|"C"|"D", string>>;
+};
+type Generator = { id: string; standard: StandardCode; make(rng: Rng): Problem };
+```
+- **Generators** use a seeded RNG, so any problem instance can be reproduced from its ID (useful for "report a problem").
+- **Numeric answer checking** parses integers, decimals, fractions and mixed numbers into exact rationals and accepts any equivalent form (`1/4` = `0.25` = `2/8`). A problem may set a tolerance or rounding rule when the answer has to be rounded (for example π problems).
+
+### Visuals (`VisualSpec` → SVG components)
+Coordinate plane (points, lines, segments, polygons, shading), number line (inequality graphs with open/closed dots), dot plot, box plot, histogram, scatter plot with optional fit line, triangle/angle diagrams with labeled measures, 3D solids (prism, pyramid, cylinder, cone, sphere), transformation on a grid (pre-image and image), tree diagram, two-way table, scale drawing with ruler. A `/dev/visuals` gallery page renders every type for visual QA.
+
+### `localStorage` (key `adm7:v1`, with migrations)
+```ts
+{
+  schema: 1,
+  currentUnit: number,
+  units: Record<UnitId, { status: "locked"|"open"|"mastered"|"review"; bestCheck?: number; lessonSeen: boolean }>,
+  standards: Record<StandardCode, { ewma: number; attempts: number; correct: number; lastSeen: string }>,
+  problems: Record<ProblemId, { seen: number; correct: number; lastSeen: string }>,  // capped, LRU-pruned
+  xp: { total: number; byDay: Record<string, number> },
+  streak: { current: number; longest: number; lastDay: string; freezes: number },
+  badges: Record<BadgeId, string /* date earned */>,
+  exams: { date: string; score: number; byStandard: Record<StandardCode, [number, number]> }[],
+  settings: { sound: boolean; dailyGoal: number; examTimer: boolean },
+}
+```
+
+### Resume code
+The code looks like `<unit>-<7 chars>`. The 7 characters are Crockford base32 (no I/L/O/U, so it's easy to read aloud). They pack the 30 "mastered" bits plus a 5-bit checksum (35 bits in all). Entering a code marks the listed units mastered and gives their standards a moderate starting mastery score. A bare number `N` marks units 1…N−1 mastered. Streak and XP are not restored, because the code is only for progress.
+
+## Project layout
+```
+index.html
+vite.config.ts                 # base: "/<repo>/" for Pages
+src/
+  main.tsx, router.ts          # hash router (#/unit/12/practice), so Pages needs no rewrite rules
+  screens/                     # Home, UnitMap, Lesson, Practice, UnitCheck, Review, Exam, Report, Badges, Settings
+  components/                  # ProblemView, ChoiceList, NumericInput, Feedback, StreakFlame, XPBar, Confetti
+  engine/                      # checker, rational, rng, mastery, scheduler, streak, xp, badges, resumeCode
+  storage/                     # schema, store, migrations
+  visuals/                     # one file per VisualSpec kind
+  content/
+    units.ts                   # ordered unit list → standards
+    u04-linear-expressions/
+      lesson.md
+      problems.ts              # 20 authored per standard
+      generators.ts
+    ...
+  assets/sounds/
+scripts/validate-content.ts    # also runs in CI
+tests/                         # vitest
+.github/workflows/deploy.yml
+```
+
+## Content quality checks
+Writing about 880 authored problems (44 standards × 20), and the generators, is the biggest and riskiest part of the work. Checks:
+1. **Automated validator** (runs in CI and blocks deploy):
+   - exactly 20 authored problems per standard; unique IDs;
+   - every multiple-choice problem has 4 distinct choices and its answer is one of them;
+   - every numeric answer parses;
+   - every problem has an explanation and a valid visual spec;
+   - every generator is run with 1,000 seeds and must produce valid, non-duplicate-choice, and checkable problems;
+   - the share of calculator-inactive problems is reasonable in each unit.
+2. **Style check.** Each unit's problems are compared against the patterns in `resources/question-style-reference.md`: bulleted givens, the stock question phrasings, the mix of difficulty levels, and distractors that each come from a specific, nameable mistake.
+3. **Double-solve.** While writing, every authored problem is solved a second time on its own, separately from the stated answer, and any disagreement is flagged.
+4. **Adult review pass** of each unit's lesson and problems before it unlocks in production (a `reviewed: true` flag on each unit; unreviewed units appear only in dev builds).
+5. **"Report a problem" button** on every problem. It saves the problem ID or seed, the student's answer and a note in `localStorage`, and a Settings screen lets an adult see and copy them.
+
+## MVP: test the whole idea on Units 4–5
+
+Before building the full system, ship a thin end-to-end version to GitHub Pages and have the student use it for a few days. The MVP covers **Unit 4 (7.EE.1, 7.EE.2) and Unit 5 (7.EE.3)**. In the MVP build these are the only two units, so the student starts at Unit 4. Two units are the minimum needed to test moving on to the next unit and a review quiz that pulls in earlier material. Neither unit needs diagrams, so the visual library can wait. The review units in Part A come later; their "Test out" path reuses the unit check, so it adds little extra work.
+
+**Included in the MVP:**
+- Vite + TS + Preact scaffold, deployed to Pages by GitHub Actions.
+- Lesson cards for both units.
+- 60 authored problems (20 each for 7.EE.1, 7.EE.2 and 7.EE.3), plus one or two generators (for example, combining like terms).
+- Multiple-choice and numeric input with the rational-number answer checker. A wrong answer shows the correct answer and an explanation.
+- The full mastery loop: practice → readiness (at least 9 of the last 10) → unit check (at least 9 of 10) → auto-advance → mixed review quiz.
+- `localStorage` persistence, XP, a daily goal and a streak.
+- A minimal content validator in CI.
+
+**Deferred:**
+- visuals
+- badges
+- streak freezes
+- sounds and animations
+- mock exam
+- resume code
+- "report a problem"
+
+**What the MVP should answer:**
+- Is the lesson and practice length right?
+- Does the student actually come back the next day?
+- Do the explanations land?
+- Does 90% feel achievable or punishing?
+- Does the review quiz feel useful?
+
+The answers may change the milestones below.
+
+## Milestones (after the MVP)
+The MVP delivers milestones 1–2 and the core of milestones 4 and 6. Pilot content (milestone 5) then reduces to Unit 24, the first unit with many diagrams.
+
+1. **Scaffold:** Vite + TS + Preact, vitest, ESLint, GitHub Actions Pages deploy, hash router, an empty home screen live on Pages.
+2. **Core engine:** problem schema, rational-number answer checker, MC and numeric input (mimicking gridded response), KaTeX, feedback and explanation view, storage layer and migrations. Unit tests for the checker and storage.
+3. **Visual library:** all `VisualSpec` renderers and the `/dev/visuals` gallery.
+4. **Learning loop:** unit map, lesson cards, adaptive practice, unit check, mastery and auto-advance, "Test out" for review units, mixed review quiz with weakness-weighted sampling. Unit tests for the mastery and scheduling logic.
+5. **Pilot content:** fully write units 4 (algebra) and 24 (Pythagorean, visual-heavy), then **have the student try them** and adjust lesson length, difficulty and feel before writing everything else.
+6. **Gamification:** XP, daily goal, streak and freezes (tested across local midnight and missed days), badges, sounds and animations, mute.
+7. **Remaining content:** in batches of Parts A–H. Each batch goes through the validator, the double-solve and adult review.
+8. **Mock exam and report.**
+9. **Resume code, settings, polish:** mobile and tablet layout, keyboard navigation, accessible color contrast, alt text and descriptions for every visual.
+
+## Defaults chosen (easy to change)
+- Readiness = at least 9 of the last 10; unit check pass = 90% (9 of 10); review quiz = 10 questions split 40/60.
+- Daily goal = 50 XP; at most 2 freezes.
+- No built-in calculator.
+- Lessons and problems are written by Claude and reviewed by an adult before release.
