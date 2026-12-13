@@ -20,7 +20,10 @@ export function migrate(raw: unknown): State {
     streak: { ...base.streak, ...s.streak },
     settings: { ...base.settings, ...s.settings },
     units: Object.fromEntries(
-      Object.entries(s.units ?? {}).map(([k, u]) => [k, { lessonSeen: false, recent: [], ...u }]),
+      Object.entries(s.units ?? {}).map(([k, u]) => [
+        k,
+        { ...u, lessonSeen: u.lessonSeen ?? false, recent: u.recent ?? [] },
+      ]),
     ),
   };
 }
