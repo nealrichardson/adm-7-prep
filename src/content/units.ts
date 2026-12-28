@@ -17,6 +17,7 @@ import { unit19 } from "./u19-probability";
 import { unit20 } from "./u20-probability-models";
 import { unit21 } from "./u21-compound-events";
 import { unit25 } from "./u25-round-volumes";
+import { unit26 } from "./u26-functions";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -94,6 +95,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   20: unit20,
   21: unit21,
   25: unit25,
+  26: unit26,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -134,6 +136,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.G.2": "Measures that make one, many, or no triangles",
   "NC.7.G.1": "Scale drawings & scale factors",
   "NC.8.G.9": "Volume of cylinders, cones & spheres",
+  "NC.8.F.1": "Functions: exactly one output for each input",
 };
 
 export function shortCode(code: StandardCode): string {
