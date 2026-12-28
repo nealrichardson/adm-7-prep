@@ -5,7 +5,11 @@
  */
 import type { State, UnitProgress, PracticeAttempt } from "../storage/schema";
 import type { Problem, StandardCode } from "./types";
+import { countRun } from "./badges";
 import { addDays, type Day } from "./dates";
+import { extendStreak } from "./streak";
+
+export { displayStreak } from "./streak";
 
 export const EWMA_ALPHA = 0.3;
 export const EWMA_PRIOR = 0.5;
@@ -93,6 +97,7 @@ export function recordAnswer(
     pp.correct += correct ? 1 : 0;
     pp.lastSeen = today;
     pruneProblems(state);
+    countRun(state, correct);
   }
 
   if (problem && opts.mode === "practice" && opts.unitId !== undefined) {
@@ -105,7 +110,10 @@ export function recordAnswer(
     };
     up.recent = [...up.recent, attempt].slice(-READY_WINDOW);
     // Comeback: a unit flagged for review is restored once the student is ready again.
-    if (up.status === "review" && isReady(up)) up.status = "mastered";
+    if (up.status === "review" && isReady(up)) {
+      up.status = "mastered";
+      state.comebacks += 1;
+    }
   }
 
   const earned = correct ? XP.correct : 0;
@@ -159,18 +167,7 @@ export function addXp(state: State, amount: number, today: Day): void {
   const cutoff = addDays(today, -60);
   for (const day of Object.keys(state.xp.byDay)) if (day < cutoff) delete state.xp.byDay[day];
 
-  const s = state.streak;
-  if (state.xp.byDay[today]! >= state.settings.dailyGoal && s.lastDay !== today) {
-    s.current = s.lastDay === addDays(today, -1) ? s.current + 1 : 1;
-    s.longest = Math.max(s.longest, s.current);
-    s.lastDay = today;
-  }
-}
-
-/** Streak as the student should see it today (0 if a day was missed). */
-export function displayStreak(state: State, today: Day): number {
-  const { lastDay, current } = state.streak;
-  return lastDay === today || lastDay === addDays(today, -1) ? current : 0;
+  if (state.xp.byDay[today]! >= state.settings.dailyGoal) extendStreak(state, today);
 }
 
 export function xpToday(state: State, today: Day): number {
@@ -193,6 +190,7 @@ export function finishCheck(
   const passed = score >= CHECK_PASS;
   if (!passed) return { passed, nextUnit: null };
 
+  if (up.status === "review") state.comebacks += 1;
   up.status = "mastered";
   addXp(state, XP.checkPassed, today);
   const idx = orderedUnitIds.indexOf(unitId);

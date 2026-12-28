@@ -13,10 +13,15 @@ import { Lesson } from "./screens/Lesson";
 import { Practice } from "./screens/Practice";
 import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
+import { Badges } from "./screens/Badges";
 import { Settings } from "./screens/Settings";
 import { ContentReview } from "./screens/ContentReview";
 import { Figures } from "./screens/Figures";
+import { BADGES } from "./content/badges";
 import { availableUnits } from "./content/units";
+import { awardBadges, unawardedBadges } from "./engine/badges";
+import { localDay } from "./engine/dates";
+import { settleStreak } from "./engine/streak";
 import type { StandardCode } from "./engine/types";
 
 function App() {
@@ -28,6 +33,16 @@ function App() {
   useEffect(() => {
     update((s) => ensureUnits(s, units.map((u) => u.id)));
   }, [unitKey]);
+
+  const today = localDay();
+  useEffect(() => {
+    update((s) => settleStreak(s, today));
+  }, [today]);
+
+  // The one place badges are awarded: whatever changed, see if it earned any.
+  useEffect(() => {
+    if (unawardedBadges(state, BADGES).length > 0) update((s) => awardBadges(s, BADGES, localDay()));
+  }, [state]);
 
   const [section, id, sub, arg] = route.path;
   let screen;
@@ -46,6 +61,8 @@ function App() {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
   } else if (section === "figures") {
     screen = <Figures />;
+  } else if (section === "badges") {
+    screen = <Badges state={state} units={units} />;
   } else if (section === "settings") {
     screen = <Settings state={state} />;
   } else if (!section) {

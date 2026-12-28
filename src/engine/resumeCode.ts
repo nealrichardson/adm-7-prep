@@ -142,7 +142,6 @@ export function applyResume(
   for (const id of plan.mastered) {
     const up = unitProgress(state, id);
     up.status = "mastered";
-    up.lessonSeen = true;
     for (const s of units.find((u) => u.id === id)?.standards ?? []) {
       state.standards[s] ??= { ewma: RESUME_EWMA, attempts: 0, correct: 0, lastSeen: today };
     }

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { News } from "../components/News";
 import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList, type QuizResult } from "../components/Quiz";
 import { practiceMessage } from "../engine/messages";
@@ -90,6 +91,7 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
             Home
           </a>
         </section>
+        <News state={state} />
         {up?.status === "review" && (
           <section class="card">
             <h2>Keep going!</h2>

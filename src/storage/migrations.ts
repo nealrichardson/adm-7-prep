@@ -1,3 +1,5 @@
+import { PERFECT_RUN } from "../engine/badges";
+import { FREEZE_EVERY, MAX_FREEZES } from "../engine/streak";
 import { defaultState, SCHEMA_VERSION, type State, type UnitProgress } from "./schema";
 
 /**
@@ -17,7 +19,10 @@ export function migrate(raw: unknown): State {
     ...base,
     ...s,
     xp: { ...base.xp, ...s.xp },
-    streak: { ...base.streak, ...s.streak },
+    // Saves from before freezes get the ones their streak has already earned.
+    streak: { ...base.streak, freezes: Math.min(MAX_FREEZES, Math.floor((s.streak?.current ?? 0) / FREEZE_EVERY)), ...s.streak },
+    answerRun: s.answerRun ?? { current: 0, best: pastPerfectRun(s) ? PERFECT_RUN : 0 },
+    news: { ...base.news, ...s.news },
     settings: { ...base.settings, ...s.settings },
     reports: s.reports ?? [],
     units: Object.fromEntries(
@@ -34,4 +39,11 @@ export function migrate(raw: unknown): State {
       ]),
     ),
   };
+}
+
+/** Saves from before runs were counted: a perfect unit check, or 10 right in a row in a unit's practice. */
+function pastPerfectRun(s: Partial<State>): boolean {
+  return Object.values(s.units ?? {}).some(
+    (u) => (u.bestCheck ?? 0) >= PERFECT_RUN || ((u.recent?.length ?? 0) >= PERFECT_RUN && u.recent.every((a) => a.correct)),
+  );
 }

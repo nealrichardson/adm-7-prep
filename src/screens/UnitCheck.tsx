@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { News } from "../components/News";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
 import { checkAccess } from "../engine/lessons";
 import { CHECK_PASS, finishCheck, recordAnswer, XP } from "../engine/progress";
@@ -112,6 +113,7 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
           </>
         )}
       </section>
+      <News state={state} />
       <h2>Your answers</h2>
       <ResultList results={done.results} />
       <a class="btn" href={href("unit", unit.id)}>

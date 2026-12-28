@@ -53,6 +53,30 @@ describe("migrate", () => {
     s.reports = [{ problemId: "7.EE.1-01", day: "2026-12-28", answer: "B", note: "typo", prompt: "p" }];
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
+  it("gives saves from before badges and freezes what they had already earned", () => {
+    const old = (streak: number, unit: object) =>
+      migrate({ schema: 1, streak: { current: streak, longest: 20, lastDay: "2026-12-27" }, units: { 4: { status: "mastered", ...unit } } });
+    const s = old(8, {});
+    expect(s.streak).toEqual({ current: 8, longest: 20, lastDay: "2026-12-27", freezes: 1 });
+    expect(s).toMatchObject({ badges: {}, comebacks: 0, news: { badges: [], freeze: null }, answerRun: { current: 0, best: 0 } });
+    expect([0, 6, 7, 14, 30].map((n) => old(n, {}).streak.freezes)).toEqual([0, 0, 1, 2, 2]);
+
+    const recent = (right: number, n: number) => Array.from({ length: n }, (_, i) => ({ correct: i < right }));
+    expect(old(0, { bestCheck: 10 }).answerRun.best).toBe(10);
+    expect(old(0, { bestCheck: 9 }).answerRun.best).toBe(0);
+    expect(old(0, { recent: recent(10, 10) }).answerRun.best).toBe(10);
+    expect(old(0, { recent: recent(9, 10) }).answerRun.best).toBe(0);
+    expect(old(0, { recent: recent(9, 9) }).answerRun.best).toBe(0);
+  });
+  it("keeps saved badges, freezes and unread news", () => {
+    const s = defaultState();
+    s.streak = { current: 14, longest: 14, lastDay: "2026-12-27", freezes: 0 };
+    s.badges = { "unit-4": "2026-12-20" };
+    s.answerRun = { current: 3, best: 8 };
+    s.comebacks = 2;
+    s.news = { badges: ["unit-4"], freeze: { days: ["2026-12-26"], saved: true } };
+    expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
+  });
   it("round-trips through JSON", () => {
     const s = defaultState();
     s.xp.total = 120;

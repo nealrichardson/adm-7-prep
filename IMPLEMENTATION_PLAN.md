@@ -221,14 +221,9 @@ Before building the full system, ship a thin end-to-end version to GitHub Pages 
 - `localStorage` persistence, XP, a daily goal and a streak.
 - A minimal content validator in CI.
 
-**Deferred:**
-- visuals
-- badges
-- streak freezes
+**Left out of the MVP** (since built: visuals, badges, streak freezes, resume code, "report a problem"):
 - sounds and animations
 - mock exam
-- resume code
-- "report a problem"
 
 **What the MVP should answer:**
 - Is the lesson and practice length right?

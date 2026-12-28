@@ -288,12 +288,12 @@ describe("entering a code on a browser that already has progress", () => {
     s.units[1]!.bestCheck = 10;
     s.units[2]!.status = "review";
     const attempt = { pid: "7.EE.1-01", standard: "NC.7.EE.1", correct: true, difficulty: 2 } as const;
-    s.units[4] = { status: "open", lessonSeen: false, recent: [attempt], lessons: { x: { asked: 4, run: 3, passed: true } }, sinceQuiz: 4, quizPassed: false };
+    s.units[4] = { status: "open", recent: [attempt], lessons: { x: { asked: 4, run: 3, passed: true } }, sinceQuiz: 4, quizPassed: false };
     s.units[6]!.status = "open";
     s.standards["NC.7.EE.1"] = { ewma: 0.4, attempts: 9, correct: 3, lastSeen: "2026-12-01" };
     s.problems["7.EE.1-01"] = { seen: 1, correct: 1, lastSeen: "2026-12-01" };
     s.xp = { total: 500, byDay: { [today]: 60 } };
-    s.streak = { current: 4, longest: 9, lastDay: today };
+    s.streak = { current: 4, longest: 9, lastDay: today, freezes: 1 };
     s.pendingReview = 5;
     s.badges = { first: today };
     s.exams = [{ date: today, score: 30, byStandard: {} }];
@@ -310,7 +310,7 @@ describe("entering a code on a browser that already has progress", () => {
     expect(masteredIn(s)).toEqual([1, 3, 4, 5, 7]);
     expect(s.units[1]).toEqual(before.units[1]);
     expect(s.units[2]).toEqual(before.units[2]); // still flagged for review
-    expect(s.units[4]).toEqual({ ...before.units[4], status: "mastered", lessonSeen: true });
+    expect(s.units[4]).toEqual({ ...before.units[4], status: "mastered" });
     expect(s.standards["NC.7.EE.1"]).toEqual(before.standards["NC.7.EE.1"]); // real answers beat the starting score
     expect(s.standards["NC.7.EE.2"]!.ewma).toBe(RESUME_EWMA);
     for (const k of ["problems", "xp", "streak", "pendingReview", "badges", "exams", "reports", "settings"] as const) expect(s[k]).toEqual(before[k]);

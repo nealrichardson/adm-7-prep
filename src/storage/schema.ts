@@ -52,10 +52,18 @@ export type State = {
   standards: Partial<Record<StandardCode, StandardProgress>>;
   problems: Record<string, ProblemProgress>;
   xp: { total: number; byDay: Record<Day, number> };
-  streak: { current: number; longest: number; lastDay: Day | null };
+  /** `lastDay` is the last day the goal was met or a freeze covered. */
+  streak: { current: number; longest: number; lastDay: Day | null; freezes: number };
   /** Unit whose post-mastery review quiz hasn't been taken yet. */
   pendingReview: number | null;
+  /** Badge id → day earned. */
   badges: Record<string, Day>;
+  /** Right answers in a row, not counting lesson questions. */
+  answerRun: { current: number; best: number };
+  /** Times a unit that needed review was mastered again. */
+  comebacks: number;
+  /** What the student hasn't been told yet: new badge ids, and days covered by streak freezes. */
+  news: { badges: string[]; freeze: { days: Day[]; saved: boolean } | null };
   exams: { date: Day; score: number; byStandard: Partial<Record<StandardCode, [number, number]>> }[];
   /** Questions the student flagged with "Report a problem", oldest first. */
   reports: ProblemReport[];
@@ -76,9 +84,12 @@ export function defaultState(): State {
     standards: {},
     problems: {},
     xp: { total: 0, byDay: {} },
-    streak: { current: 0, longest: 0, lastDay: null },
+    streak: { current: 0, longest: 0, lastDay: null, freezes: 0 },
     pendingReview: null,
     badges: {},
+    answerRun: { current: 0, best: 0 },
+    comebacks: 0,
+    news: { badges: [], freeze: null },
     exams: [],
     reports: [],
     settings: { sound: true, dailyGoal: 50, examTimer: false, showUnreviewed: false },

@@ -10,6 +10,7 @@ export function Header({ state }: { state: State }) {
   const goal = state.settings.dailyGoal;
   const pct = Math.min(100, Math.round((xp / goal) * 100));
   const goalMet = xp >= goal;
+  const newBadges = state.news.badges.length;
   return (
     <header class="topbar">
       <a class="brand" href={href()}>
@@ -27,6 +28,9 @@ export function Header({ state }: { state: State }) {
             {xp}/{goal} XP
           </span>
         </span>
+        <a class="badgelink" href={href("badges")} aria-label={newBadges > 0 ? `Badges, ${newBadges} new` : "Badges"}>
+          🏅{newBadges > 0 && <span class="count">{newBadges}</span>}
+        </a>
         <a class="iconlink" href={href("settings")} aria-label="Settings">
           ⚙︎
         </a>

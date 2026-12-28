@@ -4,6 +4,7 @@ import { checkAccess, lessonsPassed, lessonUnitStep } from "../engine/lessons";
 import { displayStreak, xpToday } from "../engine/progress";
 import { localDay } from "../engine/dates";
 import type { State, UnitStatus } from "../storage/schema";
+import { News } from "../components/News";
 import { href } from "../router";
 import { ResumeCode } from "../components/ResumeCode";
 
@@ -55,6 +56,7 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
 
   return (
     <main class="screen home">
+      <News state={state} />
       <section class="hero card">
         <div class="eyebrow">{allMastered ? "All available units mastered!" : "You're on"}</div>
         <h1>

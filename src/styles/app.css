@@ -988,3 +988,90 @@ h3 {
 .choice .figure {
   margin: 0;
 }
+
+/* ---------- badges ---------- */
+/* The news card appears at the top just after Home loads. Don't let the browser scroll past it. */
+.home {
+  overflow-anchor: none;
+}
+
+.news {
+  border-left: 5px solid var(--flame);
+}
+
+.news p {
+  margin: 0 0 10px;
+}
+
+.badgelink {
+  position: relative;
+  margin-right: 4px;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.badgelink .count {
+  position: absolute;
+  top: -7px;
+  right: -11px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--bad);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 17px;
+  text-align: center;
+}
+
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.badge {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px dashed var(--line);
+}
+
+.badge.earned {
+  border: 2px solid transparent;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.badge-icon {
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.badge:not(.earned) .badge-icon {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.badge .muted,
+.badge-status {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.badge .chip {
+  margin-left: 6px;
+}
+
+.badge-status {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.badge.earned .badge-status {
+  color: var(--good);
+}
