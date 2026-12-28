@@ -35,14 +35,19 @@ export const problems: Problem[] = [
     type: "mc",
     calculator: true,
     difficulty: 1,
-    prompt: md`A store sells a pack of 12 markers for $8.28. It also sells single markers for $0.95 each. How much less does each marker cost when it is bought in the pack?`,
-    choices: [md`$0.26`, md`$0.69`, md`$1.64`, md`$3.12`],
-    answer: "A",
-    explanation: md`Each marker in the pack costs \(8.28 \div 12 = 0.69\) dollars. A single marker costs $0.95, so the difference is \(0.95 - 0.69 = 0.26\) dollars.`,
+    prompt: md`Marcus buys these items.
+
+- 3 shirts that cost $14.95 each
+- 1 hat that costs $11.50
+
+He pays with a $100 bill. How much change does he get back?`,
+    choices: [md`$73.55`, md`$56.35`, md`$55.15`, md`$43.65`],
+    answer: "D",
+    explanation: md`Shirts: \(3 \times 14.95 = 44.85\). Total: \(44.85 + 11.50 = 56.35\). Change: \(100 - 56.35 = 43.65\).`,
     distractorNotes: {
-      B: md`$0.69 is what each marker in the pack **costs**. The question asks how much **less** that is than $0.95.`,
-      C: md`This **adds** the two prices. "How much less" means subtract.`,
-      D: md`This is how much you save on all 12 markers: \(12 \times 0.95 - 8.28\). The question asks about **each** marker.`,
+      A: md`He bought **3** shirts: \(3 \times 14.95 = 44.85\), not 14.95.`,
+      B: md`$56.35 is what he **spent**. The change is \(100 - 56.35\).`,
+      C: md`Don't forget the hat: the total is \(44.85 + 11.50\).`,
     },
   },
   {
@@ -79,14 +84,20 @@ export const problems: Problem[] = [
     type: "mc",
     calculator: true,
     difficulty: 2,
-    prompt: md`A swim club has 418 members this year. That is 12% fewer members than it had last year. How many members did the club have last year?`,
-    choices: [md`368 members`, md`430 members`, md`468 members`, md`475 members`],
+    prompt: md`Tasha had some money.
+
+- She spent \(\tfrac{1}{4}\) of the money on a book.
+- She spent 30% of the money on lunch.
+- She has $28.80 left.
+
+How much money did Tasha start with?`,
+    choices: [md`$12.96`, md`$38.40`, md`$52.36`, md`$64.00`],
     answer: "D",
-    explanation: md`12% fewer means this year's number is 88% of last year's. So 418 is 88% of the number you want: \(418 \div 0.88 = 475\). Check: 12% of 475 is 57, and \(475 - 57 = 418\). ✓`,
+    explanation: md`She spent \(\tfrac14 = 25\%\) and 30%, a total of 55%. So 45% is left, and 45% of the total is $28.80. The total is \(28.80 \div 0.45 = 64\). Check: \(\tfrac14\) of 64 is 16, 30% of 64 is 19.20, and \(64 - 16 - 19.20 = 28.80\). ✓`,
     distractorNotes: {
-      A: md`This takes **another** 12% off 418. The club was bigger last year, so the answer must be more than 418.`,
-      B: md`This adds 12 members. The change is 12 **percent**.`,
-      C: md`This adds 12% of 418. But the 12% was taken from **last year's** number, so divide 418 by 0.88.`,
+      A: md`This is 45% **of** $28.80. The $28.80 is 45% of the starting amount, so divide.`,
+      B: md`This uses only the \(\tfrac14\) for the book and ignores lunch: \(28.80 \div 0.75\).`,
+      C: md`This divides by 55%, the part she **spent**. The $28.80 is the 45% that's left.`,
     },
   },
   {

@@ -21,7 +21,7 @@ npm run build      # production build to dist/
 
 ## Rules
 
-- **Never copy released test items.** `resources/` holds NCDPI released forms and a transcription (`question-style-reference.md`). It is a style reference only, is gitignored, and must never be committed, shipped, or quoted in content. Don't reuse a released item's numbers or near-paraphrase it.
+- **Never copy released test items.** `resources/` holds NCDPI released forms and a transcription (`question-style-reference.md`). It is a style reference only, is gitignored, and must never be committed, shipped, or quoted in content. Matching a released item's question type and solution steps is encouraged: that is what the student needs to practice. The story, wording and numbers must be our own, so don't reuse an item's numbers or lightly reword it.
 - **Engine functions stay pure.** They take `State` plus an explicit `today` (local `YYYY-MM-DD` from `localDay()`, never UTC) and mutate the state they are given. The UI calls them inside `update(...)`.
 - **Schema changes need a migration.** If you change `State`, update `defaultState()` and `migrate()`, and add a storage test.
 - Keep tests green and add tests for new engine logic.

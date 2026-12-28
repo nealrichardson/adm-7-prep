@@ -14,7 +14,7 @@ Fractions, decimals, and percents are different ways to write the **same** numbe
 | \(\tfrac35\) | 0.6 | 60% |
 | \(\tfrac18\) | 0.125 | 12.5% |
 
-In a multi-step problem, pick whichever form makes the math easiest. To find "\(\tfrac35\) of 40," it's easy to do \(40 \div 5 \times 3 = 24\). To compare \(\tfrac15\) and 18%, change both to percents: 20% is more than 18%.
+In a multi-step problem, pick whichever form makes the math easiest. To find "\(\tfrac35\) of 40," it's easy to do \(40 \div 5 \times 3 = 24\). To add "\(\tfrac15\) of the time" and "40% of the time," change both to percents: 20% + 40% = 60%.
 
 **"Of" means multiply.** 15% of 80 is \(0.15 \times 80 = 12\).
 `,
@@ -53,15 +53,14 @@ The parentheses keep you from losing a negative sign. Subtracting a negative is 
     id: "parts-of-a-whole",
     title: "Parts of a whole",
     body: md`
-Many problems take out one part and then ask about what's **left**.
+Many problems split something into parts and ask about what's **left**.
 
-> A jar has 80 beads. \(\tfrac25\) of the beads are red. Of the beads that are **not** red, 25% are blue. How many beads are blue?
+> Ari has 2 hours. He spends \(\tfrac14\) of the time reading and 35% of the time on chores. How many minutes are left?
 
-1. The part that's not red: \(1 - \tfrac25 = \tfrac35\).
-2. The number not red: \(\tfrac35 \times 80 = 48\) beads.
-3. Take 25% of **those**: \(0.25 \times 48 = 12\) blue beads.
-
-Watch what each percent is a percent **of**. Here, 25% is of the 48 beads that are left, not of all 80.
+1. Make the units match: 2 hours = 120 minutes.
+2. Add up the parts as percents: \(\tfrac14 = 25\%\), and 25% + 35% = 60%.
+3. What's left: 100% − 60% = 40%.
+4. \(0.40 \times 120 = 48\) minutes.
 
 **Working backwards.** If you know the leftover *amount* and want the total, divide:
 
@@ -69,14 +68,14 @@ Watch what each percent is a percent **of**. Here, 25% is of the 48 beads that a
 `,
     check: {
       type: "mc",
-      prompt: md`Theo has read 40% of a book. He has 90 pages left to read. How many pages are in the book?`,
-      choices: [md`54 pages`, md`126 pages`, md`150 pages`, md`225 pages`],
-      answer: "C",
-      explanation: md`He has \(100\% - 40\% = 60\%\) of the book left. 60% of the book is 90 pages, so the book has \(90 \div 0.60 = 150\) pages.`,
+      prompt: md`Theo read \(\tfrac{1}{2}\) of a book on Monday and 30% of it on Tuesday. He has 40 pages left. How many pages are in the book?`,
+      choices: [md`32 pages`, md`50 pages`, md`80 pages`, md`200 pages`],
+      answer: "D",
+      explanation: md`He has read 50% + 30% = 80%, so 20% is left. 20% of the book is 40 pages, so the book has \(40 \div 0.20 = 200\) pages.`,
       distractorNotes: {
-        A: md`This is 60% **of** 90. But 90 pages is only part of the book, so the book must be longer than that.`,
-        B: md`This adds 40% of 90. The 40% is of the **whole book**, not of the pages that are left.`,
-        D: md`This divides by 40%, the part he has **read**. The 90 pages are the 60% that's left.`,
+        A: md`This is 80% of 40. But 40 pages is the part that's **left**, and the book is bigger than that.`,
+        B: md`This divides 40 by 80%, the part he **read**. The 40 pages are the 20% that's left.`,
+        C: md`This treats the 40 pages as half the book. Only 20% is left.`,
       },
     },
   },
