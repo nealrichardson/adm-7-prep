@@ -97,6 +97,12 @@ describe("unit 10 generators", () => {
     }
   });
 
+  it("reading a display and changing units need no calculator: they only move the decimal point", () => {
+    for (const g of [readCalculator, changeUnits]) {
+      each(g, (p, where) => expect(p.calculator, where).toBe(false));
+    }
+  });
+
   it("read-calculator", () => {
     each(readCalculator, (p, where) => {
       const [, c, minus, e] = /shows ([\d.]+)E(⁻?)(\d+)\./.exec(p.prompt)!;

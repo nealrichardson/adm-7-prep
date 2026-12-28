@@ -372,7 +372,6 @@ export const readCalculator: Generator = {
     return {
       ...base,
       type: "numeric",
-      calculator: true,
       difficulty: 1,
       prompt: md`A calculator shows ${display}. What number is this in standard form?`,
       answer: plain(value),
@@ -411,7 +410,6 @@ export const changeUnits: Generator = {
     return {
       ...base,
       type: "numeric",
-      calculator: true,
       difficulty: 2,
       prompt: md`A ${what} is \(${tex(given)}\) ${from}s. What is this ${what} in ${to}s? (1 ${large} = \(${pow(power)}\) ${small}s)`,
       unit: `${to}s`,

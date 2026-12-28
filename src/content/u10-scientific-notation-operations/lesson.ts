@@ -142,7 +142,7 @@ Subtracting works the same way:
 
 E does **not** mean "raise 5.8 to a power." It means "times 10 to this power."
 
-**Choosing a unit.** A good unit gives a number that's easy to picture. The distance from Raleigh to Asheville is about \(4 \times 10^8\) millimeters. That's true, but nobody says it! In kilometers it's about 400.
+**Choosing a unit.** A good unit gives a number that's easy to picture. The drive from Raleigh to Asheville is about \(4 \times 10^8\) millimeters. That's true, but nobody says it! In kilometers it's about 400.
 
 To change units, use how many small units make one large unit. Here, 1 kilometer = \(10^6\) millimeters.
 
