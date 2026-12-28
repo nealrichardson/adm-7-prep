@@ -7,6 +7,7 @@ import { unit06 } from "./u06-equations-inequalities";
 import { unit07 } from "./u07-exponents";
 import { unit09 } from "./u09-scientific-notation";
 import { unit11 } from "./u11-linear-equations";
+import { unit17 } from "./u17-sampling";
 import { unit20 } from "./u20-probability-models";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
@@ -75,6 +76,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   7: unit07,
   9: unit09,
   11: unit11,
+  17: unit17,
   20: unit20,
 };
 
@@ -101,6 +103,8 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.RP.1": "Unit rates with fractions",
   "NC.7.RP.2": "Proportional relationships",
   "NC.7.EE.4": "Write & solve equations and inequalities",
+  "NC.7.SP.1": "Populations, samples & valid conclusions",
+  "NC.7.SP.2": "Estimating from random samples",
 };
 
 export function shortCode(code: StandardCode): string {
