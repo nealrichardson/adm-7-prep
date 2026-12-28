@@ -33,7 +33,7 @@ You can only **combine** like terms, by adding their coefficients:
       answer: "B",
       explanation: md`Combine the \(x\)-terms: \(4x - x = 3x\). Combine the constants: \(7 + 2 = 9\). So the expression is \(3x + 9\).`,
       distractorNotes: {
-        A: md`This subtracts 2 instead of adding it. The +2 belongs to the 2.`,
+        A: md`The 2 is added, not subtracted: \(7 + 2 = 9\).`,
         C: md`The minus sign belongs to \(x\), so \(4x - x = 3x\), not \(5x\).`,
         D: md`\(x\)-terms and constants are not like terms, so they can't be added together.`,
       },
@@ -164,7 +164,7 @@ The first shows "the price **plus** 5% of the price." The second shows "105% of 
 - **15** is the one-time fee (it doesn't change with \(h\)),
 - **2.5** is the cost for each hour.
 
-**Perimeter.** For a rectangle, \(2(\ell + w)\) and \(2\ell + 2w\) are equivalent. One says "double the length plus width," the other "two lengths plus two widths."
+**Perimeter.** For a rectangle, \(2(\ell + w)\) and \(2\ell + 2w\) are equivalent. The first says "add the length and width, then double." The second says "two lengths plus two widths."
 `,
     check: {
       type: "mc",

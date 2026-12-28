@@ -57,7 +57,7 @@ export const distributing: LessonQuestion[] = [
     prompt: md`Which expression is equivalent to \(\tfrac{1}{3}(12x - 9)\)?`,
     choices: [md`\(4x - 9\)`, md`\(4x - 3\)`, md`\(4x + 3\)`, md`\(36x - 27\)`],
     answer: "B",
-    explanation: md`Taking \(\tfrac13\) of each term: \(\tfrac13 \cdot 12x = 4x\) and \(\tfrac13 \cdot 9 = 3\). The answer is \(4x - 3\).`,
+    explanation: md`Take \(\tfrac13\) of each term: \(\tfrac13 \cdot 12x = 4x\) and \(\tfrac13 \cdot 9 = 3\). The answer is \(4x - 3\).`,
     distractorNotes: {
       A: md`The \(\tfrac13\) has to multiply the 9 as well.`,
       C: md`The 9 is subtracted, so the 3 is subtracted too.`,
@@ -183,7 +183,7 @@ export const stories: LessonQuestion[] = [
     distractorNotes: {
       A: md`The 4 multiplies the \(s\) as well as the 2.`,
       B: md`The 4 multiplies the 2 as well as the \(s\).`,
-      D: md`\(4s\) and 8 aren't like terms, so they can't be combined.`,
+      D: md`\(s\) and 2 aren't like terms, so \(s + 2\) can't be combined into \(2s\).`,
     },
   },
   {
