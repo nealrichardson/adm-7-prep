@@ -112,6 +112,11 @@ Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶
 - 45 questions: a calculator-inactive section of 15, then a calculator-active section of 30, with questions spread across all standards.
 - Optional timer. No feedback until the end. The report breaks the score down by standard and links straight to each weak unit.
 - The app does not include a calculator. The calculator-active section just shows a banner saying a calculator is allowed.
+- Until every unit is written, the 45 questions are spread over the standards that have content, and the start page and report say how many of the test's standards are covered. The unit map holds 47 distinct standards, so even the finished app leaves two out of each exam, chosen at random.
+- The no-calculator part uses only `calculator: false` problems. The calculator part prefers `calculator: true` ones but fills in with others, because some standards have only a few.
+- The exam in progress is saved in `State.exam`, so it survives a reload. Students can skip questions and go back within a part, but can't return to the no-calculator part once they leave it.
+- The timer is 120 minutes and only counts while the exam is on screen. Running out shows a message but doesn't end the exam.
+- Finishing earns XP (10 per right answer, plus 100 if at least half are answered) and updates each standard's mastery score; a skipped question counts as wrong. It never changes a unit's status, readiness, lessons or unit check. Exam questions count as seen from the start, so unit checks avoid them.
 
 ## Gamification
 - **XP:** 10 per correct answer, plus a bonus for a correct first try, finishing a unit check, and finishing the exam.
@@ -221,9 +226,8 @@ Before building the full system, ship a thin end-to-end version to GitHub Pages 
 - `localStorage` persistence, XP, a daily goal and a streak.
 - A minimal content validator in CI.
 
-**Left out of the MVP** (since built: visuals, badges, streak freezes, resume code, "report a problem"):
+**Left out of the MVP** (since built: visuals, mock exam, badges, streak freezes, resume code, "report a problem"):
 - sounds and animations
-- mock exam
 
 **What the MVP should answer:**
 - Is the lesson and practice length right?

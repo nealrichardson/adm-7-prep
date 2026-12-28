@@ -54,7 +54,7 @@ function weightedPick<T>(rng: Rng, items: T[], weight: (t: T) => number): T {
   return items[items.length - 1]!;
 }
 
-function freshGenerated(rng: Rng, gens: Generator[], difficulty?: Difficulty): Problem | null {
+export function freshGenerated(rng: Rng, gens: Generator[], difficulty?: Difficulty): Problem | null {
   if (gens.length === 0) return null;
   const gen = rng.pick(gens);
   // Try a few seeds to land on the wanted difficulty (generators may vary it).
@@ -66,7 +66,7 @@ function freshGenerated(rng: Rng, gens: Generator[], difficulty?: Difficulty): P
 }
 
 /** Closest difficulty first, then least seen, then random. */
-function rankAuthored(state: State, rng: Rng, pool: Problem[], difficulty: Difficulty): Problem[] {
+export function rankAuthored(state: State, rng: Rng, pool: Problem[], difficulty: Difficulty): Problem[] {
   return rng
     .shuffle(pool)
     .sort(

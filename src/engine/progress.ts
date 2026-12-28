@@ -28,9 +28,10 @@ export const XP = {
   correct: 10,
   checkPassed: 50,
   reviewFinished: 20,
+  examFinished: 100,
 } as const;
 
-export type Mode = "practice" | "check" | "review" | "lesson";
+export type Mode = "practice" | "check" | "review" | "exam" | "lesson";
 
 export function unitProgress(state: State, unitId: number): UnitProgress {
   return (state.units[unitId] ??= {

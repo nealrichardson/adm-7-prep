@@ -45,6 +45,25 @@ export type StandardProgress = {
 
 export type ProblemProgress = { seen: number; correct: number; lastSeen: Day };
 
+/** A finished mock exam. `score` is the number right; `byStandard` holds [right, total]. */
+export type ExamRecord = { date: Day; score: number; byStandard: Partial<Record<StandardCode, [number, number]>> };
+
+/** The mock exam being taken, or the last one finished (kept so its answers can be looked over). */
+export type ExamSession = {
+  started: Day;
+  /** Null while the exam is being taken. */
+  finished: Day | null;
+  /** Problem ids: part 1 is without a calculator, part 2 with. */
+  parts: Record<1 | 2, string[]>;
+  part: 1 | 2;
+  /** Question in the current part (0-based); past the last one is the overview page. */
+  at: number;
+  /** By problem id. Skipped questions have no entry. */
+  answers: Record<string, string>;
+  /** Time spent, counted only while the timer is on and the exam is on screen. */
+  seconds: number;
+};
+
 export type State = {
   schema: 1;
   currentUnit: number;
@@ -64,7 +83,9 @@ export type State = {
   comebacks: number;
   /** What the student hasn't been told yet: new badge ids, and days covered by streak freezes. */
   news: { badges: string[]; freeze: { days: Day[]; saved: boolean } | null };
-  exams: { date: Day; score: number; byStandard: Partial<Record<StandardCode, [number, number]>> }[];
+  /** Finished mock exams, oldest first. */
+  exams: ExamRecord[];
+  exam: ExamSession | null;
   /** Questions the student flagged with "Report a problem", oldest first. */
   reports: ProblemReport[];
   settings: {
@@ -91,6 +112,7 @@ export function defaultState(): State {
     comebacks: 0,
     news: { badges: [], freeze: null },
     exams: [],
+    exam: null,
     reports: [],
     settings: { sound: true, dailyGoal: 50, examTimer: false, showUnreviewed: false },
   };

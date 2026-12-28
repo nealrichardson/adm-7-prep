@@ -14,6 +14,7 @@ import { Practice } from "./screens/Practice";
 import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
 import { Badges } from "./screens/Badges";
+import { Exam } from "./screens/Exam";
 import { Settings } from "./screens/Settings";
 import { ContentReview } from "./screens/ContentReview";
 import { Figures } from "./screens/Figures";
@@ -57,6 +58,8 @@ function App() {
     else screen = <UnitPage state={state} unit={unit} units={units} />;
   } else if (section === "review") {
     screen = <Review key={id ?? "mixed"} state={state} units={units} justFinished={id ? Number(id) : null} />;
+  } else if (section === "exam") {
+    screen = <Exam state={state} units={units} page={id} num={Number(sub)} />;
   } else if (section === "content-review") {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
   } else if (section === "figures") {

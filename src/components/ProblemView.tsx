@@ -18,6 +18,10 @@ type Props = {
   onContinue: () => void;
   continueLabel?: string;
   showCalculatorBadge?: boolean;
+  /** An answer given earlier, to look at or change. */
+  initialInput?: string;
+  /** Called with whatever is picked or typed so far, before it is submitted. */
+  onInput?: (input: string) => void;
 };
 
 /** Numeric answers are shown with the raised minus, like the test prints them. */
@@ -30,15 +34,18 @@ export function ProblemView({
   onContinue,
   continueLabel = "Continue",
   showCalculatorBadge = false,
+  initialInput = "",
+  onInput,
 }: Props) {
-  const [choice, setChoice] = useState<Letter | null>(null);
-  const [text, setText] = useState("");
+  const [choice, setChoice] = useState<Letter | null>(problem.type === "mc" ? ((initialInput || null) as Letter | null) : null);
+  const [text, setText] = useState(problem.type === "numeric" ? initialInput : "");
   const [invalid, setInvalid] = useState<string | null>(null);
   const [result, setResult] = useState<{ correct: boolean; xp: number } | null>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const input = problem.type === "mc" ? (choice ?? "") : text;
+  useEffect(() => onInput?.(input), [input]);
   const canSubmit = input.trim() !== "" && !result;
 
   function submit() {

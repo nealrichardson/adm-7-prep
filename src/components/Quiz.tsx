@@ -78,13 +78,14 @@ export function ResultList({ results }: { results: QuizResult[] }) {
             <Md text={p.prompt} />
             {p.type === "mc" ? (
               <p>
-                Your answer: {input}. <Md text={p.choices![LETTERS.indexOf(input as Letter)] ?? ""} inline />
+                Your answer: {input ? `${input}. ` : "skipped"}
+                <Md text={p.choices![LETTERS.indexOf(input as Letter)] ?? ""} inline />
                 <br />
                 Correct answer: {p.answer}. <Md text={p.choices![LETTERS.indexOf(p.answer as Letter)]!} inline />
               </p>
             ) : (
               <p>
-                Your answer: {input}
+                Your answer: {input || "skipped"}
                 <br />
                 Correct answer: {p.answer.replace(/^-/, "⁻")}
               </p>

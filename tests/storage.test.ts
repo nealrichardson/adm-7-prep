@@ -77,6 +77,13 @@ describe("migrate", () => {
     s.news = { badges: ["unit-4"], freeze: { days: ["2026-12-26"], saved: true } };
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
+  it("adds an empty exam to older saves and keeps their exam scores", () => {
+    const exams = [{ date: "2026-12-28", score: 1, byStandard: { "NC.7.EE.1": [1, 2] } }];
+    const s = migrate({ schema: 1, currentUnit: 4, exams });
+    expect(s.exam).toBeNull();
+    expect(s.exams).toEqual(exams);
+    expect(migrate({ schema: 1, currentUnit: 4 }).exams).toEqual([]);
+  });
   it("round-trips through JSON", () => {
     const s = defaultState();
     s.xp.total = 120;

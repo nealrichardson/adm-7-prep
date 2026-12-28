@@ -1,0 +1,32 @@
+/* ---------- mock exam ---------- */
+.exam-timer {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+}
+
+.exam-grid .btn {
+  padding: 10px 0;
+}
+
+.exam-grid .btn.done {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.exam-standard {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exam-standard .all {
+  color: var(--good);
+}
