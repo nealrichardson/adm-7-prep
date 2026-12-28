@@ -33,13 +33,15 @@ export function ContentReview({ units, unitId }: { units: Unit[]; unitId?: numbe
           <h2>
             Unit {u.id}: {u.title} {u.content.reviewed ? "✓ reviewed" : "(not reviewed)"}
           </h2>
-          <h3>Lesson</h3>
+          <h3>Lessons</h3>
           {u.content.cards.map((c, i) => (
             <article class="card">
-              <div class="eyebrow">Card {i + 1}</div>
+              <div class="eyebrow">Lesson {i + 1}</div>
               <h3>{c.title}</h3>
               <Md text={c.body} />
-              {c.check && <ProblemDetail p={{ ...c.check, id: `card ${i + 1} quick check` }} />}
+              {[...(c.check ? [c.check] : []), ...(c.practice?.questions ?? [])].map((q, j) => (
+                <ProblemDetail p={{ ...q, id: `lesson ${i + 1} question ${j + 1}` }} />
+              ))}
             </article>
           ))}
           <h3>Authored problems</h3>

@@ -49,12 +49,29 @@ export type Generator = {
   make(rng: Rng): Omit<Problem, "id">;
 };
 
+/** A question inside a lesson. Earns XP but isn't scored for mastery. */
+export type LessonQuestion = Omit<Problem, "id" | "standard" | "calculator" | "difficulty">;
+
 export type LessonCard = {
+  /** Stable, kebab-case, unique in the unit. Saved progress refers to it, so don't change it. */
+  id: string;
   title: string;
   /** Markdown + KaTeX. */
   body: string;
-  /** Optional inline check; not scored for mastery. */
-  check?: Omit<Problem, "id" | "standard" | "calculator" | "difficulty">;
+  /** Optional inline check, and the first question of a lesson with `practice`. */
+  check?: LessonQuestion;
+  /**
+   * What the student works through to pass the lesson. Either every card in a
+   * unit has this (the unit is taught lesson by lesson) or none does.
+   */
+  practice?: {
+    /** Easy, single-skill questions asked after `check`, separate from the unit's problems. */
+    questions: LessonQuestion[];
+    /** Unlimited extra questions, also used in quizzes. Must be in the unit's `generators` too. */
+    generators: Generator[];
+    /** Ids of the unit problems a student can do after this lesson and the ones before it. Used in quizzes. */
+    quiz: string[];
+  };
 };
 
 export type UnitContent = {

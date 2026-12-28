@@ -1,8 +1,15 @@
 import type { LessonCard } from "../../engine/types";
 import { md } from "../helpers";
+import { combineLikeTerms, distribute, distributeAndCombine, factorGcf, subtractExpressions } from "./generators";
+import { distributing, factoring, likeTerms, stories, subtracting } from "./lesson-questions";
+
+/** "7.EE.1-01" and so on. */
+const ee1 = (...ns: number[]) => ns.map((n) => `7.EE.1-${String(n).padStart(2, "0")}`);
+const ee2 = (...ns: number[]) => ns.map((n) => `7.EE.2-${String(n).padStart(2, "0")}`);
 
 export const cards: LessonCard[] = [
   {
+    id: "like-terms",
     title: "Terms and like terms",
     body: md`
 An **expression** is built from **terms** joined by + and −. In \(5x - 2 + 3x\), the terms are \(5x\), \(\ng 2\), and \(3x\).
@@ -31,8 +38,14 @@ You can only **combine** like terms, by adding their coefficients:
         D: md`\(x\)-terms and constants are not like terms, so they can't be added together.`,
       },
     },
+    practice: {
+      questions: likeTerms,
+      generators: [combineLikeTerms],
+      quiz: ee1(1, 4),
+    },
   },
   {
+    id: "distributive-property",
     title: "The distributive property",
     body: md`
 To **expand** \(a(b + c)\), multiply the number outside by **every** term inside:
@@ -61,8 +74,14 @@ Fractions and decimals work the same way:
         D: md`The first term is \((\ng 2)(3x) = \ng 6x\). The negative can't be dropped.`,
       },
     },
+    practice: {
+      questions: distributing,
+      generators: [distribute, distributeAndCombine],
+      quiz: ee1(2, 3, 7, 9, 13, 14, 17, 19),
+    },
   },
   {
+    id: "subtracting-expressions",
     title: "Subtracting an expression",
     body: md`
 A minus sign in front of parentheses means "subtract **everything** inside." It works like multiplying by \(\ng 1\), so every sign inside flips:
@@ -87,8 +106,14 @@ Fraction coefficients combine the usual way. Find a common denominator:
         D: md`The minus sign applies to \(3x\) too: \(7x - 3x = 4x\).`,
       },
     },
+    practice: {
+      questions: subtracting,
+      generators: [subtractExpressions],
+      quiz: ee1(6, 8, 12, 15, 18, 20),
+    },
   },
   {
+    id: "factoring",
     title: "Factoring: distributing in reverse",
     body: md`
 **Factoring** undoes the distributive property. Find the **greatest common factor (GCF)** of the terms and pull it out:
@@ -115,8 +140,14 @@ The same expression can be factored more than one way. \(2(6x + 9)\) also equals
         D: md`Expanding gives \(20x - 12\), not \(20x - 15\).`,
       },
     },
+    practice: {
+      questions: factoring,
+      generators: [factorGcf],
+      quiz: ee1(5, 10, 11, 16),
+    },
   },
   {
+    id: "stories",
     title: "Expressions that tell a story",
     body: md`
 Two equivalent expressions can show the **same situation in different ways**. Each form can reveal something.
@@ -146,6 +177,11 @@ The first shows "the price **plus** 5% of the price." The second shows "105% of 
         C: md`\(1.3s\) is a 30% **increase**.`,
         D: md`This takes $30 off, not 30%.`,
       },
+    },
+    practice: {
+      questions: stories,
+      generators: [],
+      quiz: ee2(...Array.from({ length: 20 }, (_, i) => i + 1)),
     },
   },
 ];

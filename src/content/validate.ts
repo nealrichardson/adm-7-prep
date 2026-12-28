@@ -12,6 +12,8 @@ import type { UnitContent } from "../engine/types";
 
 export const AUTHORED_PER_STANDARD = 20;
 export const GENERATOR_SEEDS = 1000;
+/** Authored questions a lesson needs (including `check`): fewer if a generator can supply more. */
+export const LESSON_QUESTIONS = { withGenerator: 4, withoutGenerator: 10 } as const;
 const NO_CALC_SHARE = [0.15, 0.85] as const;
 
 type Text = { where: string; text: string };
@@ -98,12 +100,52 @@ function checkGenerator(g: Generator, unit: UnitMeta): string[] {
   return errors;
 }
 
+/** Lessons with `practice`: enough questions, and every unit problem belongs to exactly one lesson. */
+function checkLessonPractice(content: UnitContent, unit: UnitMeta): string[] {
+  const { cards, problems, generators } = content;
+  if (cards.every((c) => !c.practice)) return [];
+  const errors: string[] = [];
+  const e = (msg: string) => errors.push(`unit ${unit.id}: ${msg}`);
+  const quizCount = new Map<string, number>(problems.map((p) => [p.id, 0]));
+  for (const c of cards) {
+    if (!c.practice || !c.check) {
+      e(`lesson "${c.id}" needs check and practice, like the unit's other lessons`);
+      continue;
+    }
+    const { questions, generators: gens, quiz } = c.practice;
+    const all = [c.check, ...questions];
+    const want = gens.length ? LESSON_QUESTIONS.withGenerator : LESSON_QUESTIONS.withoutGenerator;
+    if (all.length < want) e(`lesson "${c.id}" has ${all.length} questions (want at least ${want})`);
+    if (new Set(all.map((q) => q.prompt)).size !== all.length) e(`lesson "${c.id}" repeats a question`);
+    if (all.some((q) => problems.some((p) => p.prompt === q.prompt))) e(`lesson "${c.id}" reuses a unit problem`);
+    questions.forEach((q, i) =>
+      errors.push(
+        ...checkProblem(
+          { ...q, standard: unit.standards[0]!, calculator: false, difficulty: 1 },
+          `unit ${unit.id} lesson "${c.id}" question ${i + 2}`,
+          true,
+        ),
+      ),
+    );
+    for (const g of gens) if (!generators.includes(g)) e(`lesson "${c.id}" generator ${g.id} is not in the unit's generators`);
+    if (quiz.length === 0 && gens.length === 0) e(`lesson "${c.id}" has nothing to quiz`);
+    for (const id of quiz) {
+      if (!quizCount.has(id)) e(`lesson "${c.id}" quiz lists unknown problem ${id}`);
+      else quizCount.set(id, quizCount.get(id)! + 1);
+    }
+  }
+  for (const [id, n] of quizCount) if (n !== 1) e(`${id} is in ${n} lesson quizzes (want exactly 1)`);
+  return errors;
+}
+
 function checkCards(cards: LessonCard[], unit: UnitMeta): string[] {
   const errors: string[] = [];
+  if (new Set(cards.map((c) => c.id)).size !== cards.length) errors.push(`unit ${unit.id}: duplicate lesson card ids`);
   const [lo, hi] = unit.reviewUnit ? [1, 2] : [2, 5];
   if (cards.length < lo || cards.length > hi) errors.push(`unit ${unit.id}: ${cards.length} lesson cards (want ${lo}–${hi})`);
   cards.forEach((c, i) => {
     const where = `unit ${unit.id} card ${i + 1}`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) errors.push(`${where}: id "${c.id}" should be kebab-case`);
     if (!c.title.trim()) errors.push(`${where}: empty title`);
     errors.push(...checkText({ where, text: c.body }));
     if (c.check)
@@ -118,7 +160,7 @@ export function validateContent(units: { meta: UnitMeta; content: UnitContent }[
   const errors: string[] = [];
   const ids = new Set<string>();
   for (const { meta, content } of units) {
-    errors.push(...checkCards(content.cards, meta));
+    errors.push(...checkCards(content.cards, meta), ...checkLessonPractice(content, meta));
     for (const p of content.problems) {
       if (ids.has(p.id)) errors.push(`duplicate problem id ${p.id}`);
       ids.add(p.id);

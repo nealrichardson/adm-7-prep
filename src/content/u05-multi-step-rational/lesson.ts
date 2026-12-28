@@ -3,6 +3,7 @@ import { md } from "../helpers";
 
 export const cards: LessonCard[] = [
   {
+    id: "one-number-many-forms",
     title: "One number, many forms",
     body: md`
 Fractions, decimals, and percents are different ways to write the **same** number:
@@ -25,6 +26,7 @@ In a multi-step problem, pick whichever form makes the math easiest. To find "\(
     },
   },
   {
+    id: "evaluating-with-negatives",
     title: "Evaluating expressions with negatives",
     body: md`
 To **evaluate** an expression, substitute each value **in parentheses**, then follow the order of operations.
@@ -48,6 +50,7 @@ The parentheses keep you from losing a negative sign. Subtracting a negative is 
     },
   },
   {
+    id: "parts-of-a-whole",
     title: "Parts of a whole",
     body: md`
 Many problems take out one part and then ask about what's **left**.
@@ -78,6 +81,7 @@ Watch what each percent is a percent **of**. Here, 25% is of the 48 beads that a
     },
   },
   {
+    id: "multi-step-money",
     title: "Money problems with many steps",
     body: md`
 Shopping problems stack several steps. Write each step down.
@@ -100,6 +104,7 @@ The order matters: tax is figured on what you actually pay, after the discount. 
     },
   },
   {
+    id: "reasonable-answers",
     title: "Is my answer reasonable?",
     body: md`
 Before you pick an answer, **estimate** it. Round to friendly numbers and do the math in your head.
