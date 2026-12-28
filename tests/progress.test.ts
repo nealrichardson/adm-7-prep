@@ -37,6 +37,28 @@ describe("readiness", () => {
   });
 });
 
+describe("lesson checks", () => {
+  const lesson = { mode: "lesson", today } as const;
+
+  it("earn XP toward the daily goal and streak, without touching mastery", () => {
+    const s = defaultState();
+    ensureUnits(s, [4, 5]);
+    const { units, standards, problems } = structuredClone(s);
+    for (let i = 0; i < 4; i++) expect(recordAnswer(s, null, true, lesson)).toBe(10);
+    expect(s.streak.current).toBe(0);
+    recordAnswer(s, null, true, lesson);
+    expect(s.xp).toEqual({ total: 50, byDay: { [today]: 50 } });
+    expect(s.streak.current).toBe(1);
+    expect({ units: s.units, standards: s.standards, problems: s.problems }).toEqual({ units, standards, problems });
+  });
+
+  it("earn nothing for a wrong answer", () => {
+    const s = defaultState();
+    expect(recordAnswer(s, null, false, lesson)).toBe(0);
+    expect(s).toEqual(defaultState());
+  });
+});
+
 describe("mastery ewma", () => {
   it("moves toward 1 with correct answers and toward 0 with misses", () => {
     const s = defaultState();

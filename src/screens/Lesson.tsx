@@ -1,8 +1,9 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { Md } from "../components/Md";
 import { ProblemView } from "../components/ProblemView";
-import { unitProgress } from "../engine/progress";
+import { localDay } from "../engine/dates";
+import { recordAnswer, unitProgress } from "../engine/progress";
 import { update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href, navigate } from "../router";
@@ -13,8 +14,19 @@ export function Lesson({ state, unit, cardNum }: { state: State; unit: Unit; car
   const card = cards[i]!;
   const last = i === cards.length - 1;
   const [checkDone, setCheckDone] = useState(false);
+  // XP earned by this card's check, or null if unanswered. A ref, so a repeated submit before re-render can't earn twice.
+  const checkXp = useRef<number | null>(null);
   const locked = (state.units[unit.id]?.status ?? "locked") === "locked";
 
+  const recordCheck = (correct: boolean) => {
+    if (checkXp.current === null) {
+      update((s) => {
+        checkXp.current = recordAnswer(s, null, correct, { mode: "lesson", today: localDay() });
+      });
+      setCheckDone(true);
+    }
+    return checkXp.current ?? 0;
+  };
   const go = (n: number) => {
     setCheckDone(false);
     navigate(href("unit", unit.id, "lesson", n));
@@ -49,7 +61,7 @@ export function Lesson({ state, unit, cardNum }: { state: State; unit: Unit; car
             problem={card.check}
             feedback
             onContinue={() => (last ? finish() : go(i + 2))}
-            onAnswer={() => setCheckDone(true)}
+            onAnswer={recordCheck}
             continueLabel={last ? (locked ? "Done" : "Start practicing") : "Next card"}
           />
         </section>

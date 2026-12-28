@@ -49,15 +49,25 @@ export function ensureUnits(state: State, unitIds: number[]): void {
   }
 }
 
-/** Record one answered problem. Returns XP earned. */
+/**
+ * Record one answered problem. Returns XP earned. Lesson checks have no id or
+ * standard, so they pass `null`: they earn XP but never affect mastery.
+ */
+export function recordAnswer(state: State, problem: null, correct: boolean, opts: { mode: "lesson"; today: Day }): number;
 export function recordAnswer(
   state: State,
   problem: Problem,
   correct: boolean,
+  opts: { mode: Exclude<Mode, "lesson">; unitId?: number; today: Day },
+): number;
+export function recordAnswer(
+  state: State,
+  problem: Problem | null,
+  correct: boolean,
   opts: { mode: Mode; unitId?: number; today: Day },
 ): number {
   const { today } = opts;
-  if (opts.mode !== "lesson") {
+  if (problem) {
     const sp = (state.standards[problem.standard] ??= {
       ewma: EWMA_PRIOR,
       attempts: 0,
@@ -76,7 +86,7 @@ export function recordAnswer(
     pruneProblems(state);
   }
 
-  if (opts.mode === "practice" && opts.unitId !== undefined) {
+  if (problem && opts.mode === "practice" && opts.unitId !== undefined) {
     const up = unitProgress(state, opts.unitId);
     const attempt: PracticeAttempt = {
       pid: problem.id,
