@@ -282,7 +282,7 @@ What is the new balance, in dollars?`,
       md`\(p - q\) is negative.`,
     ],
     answer: "D",
-    explanation: md`\(p - q = p + (\ng q)\). Since \(q\) is positive, \(\ng q\) is negative. That makes the sum of two negative numbers, which is always negative. For example, \(\ng 2 - 5 = \ng 7\).`,
+    explanation: md`\(p - q = p + (\ng q)\). Since \(q\) is positive, \(\ng q\) is negative. So this is the sum of two negative numbers, which is always negative. For example, \(\ng 2 - 5 = \ng 7\).`,
     distractorNotes: {
       A: md`This is true only when \(q\) has the bigger size. If \(p = \ng 5\) and \(q = 2\), the sum is \(\ng 3\).`,
       B: md`This is true only when \(p\) has the bigger size. If \(p = \ng 2\) and \(q = 5\), the sum is 3.`,

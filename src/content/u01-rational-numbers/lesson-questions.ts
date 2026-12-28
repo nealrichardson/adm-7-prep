@@ -89,10 +89,16 @@ export const multiplyingAndDividing: LessonQuestion[] = [
     },
   },
   {
-    type: "numeric",
-    prompt: md`Write \(\tfrac{11}{20}\) as a decimal.`,
-    answer: "0.55",
+    type: "mc",
+    prompt: md`Which decimal is equivalent to \(\tfrac{11}{20}\)?`,
+    choices: [md`0.055`, md`0.11`, md`0.55`, md`\(1.\overline{81}\)`],
+    answer: "C",
     explanation: md`Divide: \(11 \div 20 = 0.55\). Or use hundredths: \(\tfrac{11}{20} = \tfrac{55}{100} = 0.55\).`,
+    distractorNotes: {
+      A: md`The decimal point is one place too far to the left. \(\tfrac{55}{100}\) is 0.55.`,
+      B: md`This is \(\tfrac{11}{100}\). The bottom number is 20, so divide 11 by 20.`,
+      D: md`This divides the bottom by the top. Find \(11 \div 20\), not \(20 \div 11\).`,
+    },
   },
   {
     type: "mc",

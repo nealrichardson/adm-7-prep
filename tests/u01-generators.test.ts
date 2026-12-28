@@ -118,7 +118,9 @@ describe("unit 1 generators", () => {
       const n = (re: RegExp) => read(re.exec(prompt)![1]!);
       if (prompt.includes("temperature")) {
         seen.add("temperature");
-        return sub(n(/was (\S+)°C\./), mul(n(/dropped (\S+)°C/), n(/next (\d+) hours/)));
+        const drop = mul(n(/dropped (\S+)°C/), n(/next (\d+) hours/));
+        expect(sub(drop, rat(15)).n <= 0n, prompt).toBe(true); // a believable drop for one night
+        return sub(n(/was (\S+)°C\./), drop);
       }
       if (prompt.includes("game")) {
         seen.add("game");
@@ -144,6 +146,15 @@ describe("unit 1 generators", () => {
       const values = p.choices!.map((c) => decimal(math(c)));
       expect(LETTERS.filter((_, i) => eq(values[i]!, target)), `seed ${seed}: ${p.prompt}`).toEqual([p.answer]);
       for (let i = 1; i < 4; i++) expect(sub(values[i]!, values[i - 1]!).n > 0n, `seed ${seed} order`).toBe(true);
+    }
+  });
+
+  it("fraction-to-decimal explanations end at the keyed answer", () => {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const p = makeGenerated(fractionToDecimal, seed);
+      const keyed = math(p.choices![LETTERS.indexOf(p.answer as (typeof LETTERS)[number])]!);
+      const last = [...p.explanation.matchAll(/\\\((.*?)\\\)/g)].at(-1)![1]!;
+      expect(last.split(" = ").at(-1), `seed ${seed}: ${p.prompt}`).toBe(keyed);
     }
   });
 

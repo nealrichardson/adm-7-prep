@@ -295,7 +295,7 @@ export const fractionToDecimal: Generator = {
       // Two choices with the same value, or too close to tell apart
       if (keys.some((k, i) => keys.slice(i + 1).some((m) => Math.abs(k - m) < 1e-6))) continue;
       const answer = decimalTex(0, lead, loop);
-      const signNote = negative ? " The fraction is negative, so the decimal is too." : "";
+      const signNote = negative ? md` The fraction is negative, so the answer is \(${s}${answer}\).` : "";
       return {
         standard: "NC.7.NS.2",
         type: "mc",
@@ -304,7 +304,7 @@ export const fractionToDecimal: Generator = {
         prompt: md`Which decimal is equivalent to \(${s}\tfrac{${n}}{${d}}\)?`,
         ...mcFields({ text: md`\(${s}${answer}\)`, key }, distractors),
         explanation: loop
-          ? md`Divide the top by the bottom: \(${n} \div ${d} = 0.${lead}${loop.repeat(loop.length === 1 ? 3 : 2)}\ldots\) The ${loop.length === 1 ? "digit" : "digits"} ${loop} ${loop.length === 1 ? "repeats" : "repeat"}, so write \(${answer}\).${signNote}`
+          ? md`Divide the top by the bottom: \(${n} \div ${d} = 0.${lead}${loop.repeat(loop.length === 1 ? 3 : 2)}\ldots\) The ${loop.length === 1 ? "digit" : "digits"} ${loop} ${loop.length === 1 ? "repeats" : "repeat"}, so the decimal is \(${answer}\).${signNote}`
           : md`Divide the top by the bottom: \(${n} \div ${d} = ${answer}\). The remainder reaches 0, so the decimal terminates.${signNote}`,
       };
     }
@@ -358,7 +358,7 @@ export const changeStory: Generator = {
     let unit: string;
     if (story === "cold") {
       start = rng.int(-6, 12);
-      change = -rng.int(2, 9) / 2;
+      change = -rng.int(2, Math.min(9, Math.floor(30 / n))) / 2; // at most 15 degrees in all
       unit = "°C";
       prompt = md`At sunset, the temperature on a mountain was ${start < 0 ? `⁻${-start}` : start}°C. It dropped ${-change}°C each hour for the next ${n} hours. What was the temperature then, in degrees Celsius?`;
     } else if (story === "game") {
