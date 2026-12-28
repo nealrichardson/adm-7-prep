@@ -38,7 +38,7 @@ Two placements are judgment calls rather than dependencies:
 - **Part E (grade-7 statistics and probability)** depends on nothing else. It sits in the middle to break up a long run of algebra and geometry, and could be moved anywhere.
 - **Part C before Part D** is a convenience. Grade-7 geometry doesn't need exponents.
 
-**Review units (Part A, and Unit 15)** cover the grade-7 standards that Advanced Math 6 has probably already taught. They have 1–2 lesson cards instead of 2–5, and they offer **"Test out"**: the student can take the unit check right away and, by passing it, skip the practice. For a student who already knows the material, that makes the start quick and doubles as a placement check. If they don't pass, they get the normal lesson-and-practice path. Review units still have 20 authored problems per standard, so they appear in review quizzes and the mock exam like any other unit.
+**Review units (Part A, and Unit 15)** cover the grade-7 standards that Advanced Math 6 has probably already taught. They have 1–3 lesson cards instead of 2–5, and they offer **"Test out"**: the student can take the unit check right away and, by passing it, skip the practice. For a student who already knows the material, that makes the start quick and doubles as a placement check. If they don't pass, they get the normal lesson-and-practice path. Review units still have 20 authored problems per standard, so they appear in review quizzes and the mock exam like any other unit.
 
 | # | Unit | Standards |
 |---|---|---|

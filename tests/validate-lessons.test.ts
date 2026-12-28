@@ -41,6 +41,9 @@ describe("lesson rules in the validator", () => {
     expect(errorsWith(0, withPractice({ questions: [...q, q[0]!] }))).toMatch(/repeats a question/);
     expect(errorsWith(0, withPractice({ questions: [...q, unit04.problems[0]!] }))).toMatch(/reuses a unit problem/);
   });
+  it("rejects a lesson with nothing to quiz", () => {
+    expect(errorsWith(0, withPractice({ quiz: [], generators: [] }))).toMatch(/has nothing to quiz/);
+  });
   it("puts each unit problem in exactly one lesson", () => {
     expect(errorsWith(0, withPractice({ quiz: ["7.EE.1-01"] }))).toMatch(/7\.EE\.1-04 is in 0 lesson quizzes/);
     expect(errorsWith(0, withPractice({ quiz: ["7.EE.1-01", "7.EE.1-04", "7.EE.1-02"] }))).toMatch(/7\.EE\.1-02 is in 2/);
