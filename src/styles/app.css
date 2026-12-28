@@ -625,10 +625,17 @@ h3 {
   font-size: 1.3rem;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   letter-spacing: 0.08em;
-  width: 12ch;
+  /* Room for the 10 characters of the test's answer grid, plus padding, border and cursor. */
+  width: calc(10 * (1ch + 0.08em) + 34px);
   padding: 10px 12px;
   border: 2px solid var(--line);
   border-radius: 12px;
+}
+
+.numeric input::placeholder {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: normal;
 }
 
 .numeric input:focus {
