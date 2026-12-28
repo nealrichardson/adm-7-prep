@@ -192,10 +192,13 @@ export const theoryOrExperiment: Generator = {
     const n = cube ? 6 : rng.pick([4, 5, 8, 10]);
     const good = cube ? rng.int(1, 2) : rng.int(1, Math.ceil(n / 2) - 1);
     const trials = rng.pick([40, 50, 60, 80, 100, 120]);
+    // Stay within 2 standard deviations, so a fair cube or equal sections stay believable.
+    const p = good / n;
+    const gap = Math.floor(2 * Math.sqrt(trials * p * (1 - p)));
     let hits = 0;
     // Different from the theoretical probability, and not half (so hits and misses differ).
     while (hits < 2 || hits * n === good * trials || hits * 2 === trials)
-      hits = Math.round((good * trials) / n) + rng.int(-10, 10);
+      hits = Math.round(p * trials) + rng.int(-gap, gap);
     const color = rng.pick(COLORS);
     const target = rng.int(1, 6);
     const event = !cube ? color : good === 1 ? `a ${target}` : rng.pick(["a number greater than 4", "a number less than 3"]);
@@ -209,7 +212,7 @@ export const theoryOrExperiment: Generator = {
     return {
       standard: "NC.7.SP.7",
       type: "mc",
-      calculator: true,
+      calculator: false,
       difficulty: 2,
       prompt: `${setup}\n\nWhich choice gives the theoretical and experimental probabilities of landing on ${event}?`,
       ...mcFields({ text: text(theory, seen), key: keys[0]! }, [

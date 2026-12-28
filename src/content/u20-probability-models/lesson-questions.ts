@@ -136,7 +136,7 @@ export const fromData: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`A shop sold 50 hats. 13 of the hats were blue. Based on this, what is the probability that the next hat sold is blue?`,
+    prompt: md`A shop sold 50 hats, and 13 of them were blue. Based on these sales, what is the probability that the next hat sold is blue?`,
     answer: "0.26",
     explanation: md`\(\tfrac{13}{50} = 0.26\). You can write the answer as a fraction or a decimal.`,
   },
@@ -195,7 +195,7 @@ export const theoryAndResults: LessonQuestion[] = [
     explanation: md`The coin doesn't remember earlier tosses. Each toss of a fair coin has a probability of \(\tfrac12\) of landing on tails.`,
     distractorNotes: {
       A: md`Heads is not "due." The coin has no memory.`,
-      B: md`The 4 earlier tosses don't make tails less likely on the next one.`,
+      B: md`This counts 1 out of 5 tosses. Only the next toss matters, and it has 2 equally likely outcomes.`,
       D: md`A streak doesn't mean tails will keep coming up. The coin is fair.`,
     },
   },

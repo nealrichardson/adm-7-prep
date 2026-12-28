@@ -121,6 +121,19 @@ describe("unit 20 generators", () => {
     }
   });
 
+  it("theory-or-experiment keeps the results believable for a fair cube or equal sections", () => {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const { prompt } = makeGenerated(theoryOrExperiment, seed);
+      const trials = Number(/(?:rolled|spun) (\d+) times/.exec(prompt)![1]);
+      const hits = Number(/In (\d+) of the/.exec(prompt)![1]);
+      const spinner = /has (\d+) equal sections[^]*?(\d+) sections? (?:is|are)/.exec(prompt);
+      const p = spinner ? Number(spinner[2]) / Number(spinner[1]) : /lands on a \d\./.test(prompt) ? 1 / 6 : 2 / 6;
+      // 2 standard deviations, plus half a hit for rounding the expected count.
+      const limit = 2 * Math.sqrt(trials * p * (1 - p)) + 0.5;
+      expect(Math.abs(hits - trials * p), `seed ${seed}: ${prompt}`).toBeLessThanOrEqual(limit + 1e-9);
+    }
+  });
+
   it("theory-or-experiment puts the answer in each position about equally often", () => {
     const answers = Array.from({ length: 2000 }, (_, i) => makeGenerated(theoryOrExperiment, i + 1).answer);
     for (const l of LETTERS) {
