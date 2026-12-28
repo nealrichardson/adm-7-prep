@@ -37,7 +37,7 @@ export const problems: Problem[] = [
     id: "8.EE.7-03",
     standard: "NC.8.EE.7",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Priya and Owen both collect stickers.
 
@@ -130,7 +130,7 @@ Which statement is true?`,
     id: "8.EE.7-08",
     standard: "NC.8.EE.7",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A rectangle and an equilateral triangle have the same perimeter.
 
@@ -283,7 +283,7 @@ Which values of \(a\) and \(b\) give an equation with ***no*** solutions?`,
     id: "8.EE.7-16",
     standard: "NC.8.EE.7",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 3,
     prompt: md`In the equation shown below, \(a\) and \(b\) are constants.
 
@@ -353,22 +353,22 @@ What is the ***least*** number of mugs he can order so that Company A costs less
     difficulty: 2,
     prompt: md`Leo's tablet is charging while Ava's laptop runs on its battery.
 
-- The tablet is at 20% and gains 3 percentage points each minute.
-- The laptop is at 92% and loses 1 percentage point each minute.
+- The tablet is at 20% and gains 1 percentage point each minute.
+- The laptop is at 56% and loses 0.5 percentage point each minute.
 
 When will the tablet have a ***higher*** battery percentage than the laptop?`,
     choices: [
-      md`before 18 minutes have passed`,
-      md`before 36 minutes have passed`,
-      md`after more than 18 minutes`,
-      md`after more than 36 minutes`,
+      md`before 24 minutes have passed`,
+      md`before 72 minutes have passed`,
+      md`after more than 24 minutes`,
+      md`after more than 72 minutes`,
     ],
     answer: "C",
-    explanation: md`After \(m\) minutes, the tablet is at \(20 + 3m\) percent and the laptop is at \(92 - m\) percent. The tablet is higher when \(20 + 3m > 92 - m\). Add \(m\) to both sides: \(20 + 4m > 92\). Subtract 20: \(4m > 72\). Divide by 4: \(m > 18\).`,
+    explanation: md`After \(m\) minutes, the tablet is at \(20 + m\) percent and the laptop is at \(56 - 0.5m\) percent. The tablet is higher when \(20 + m > 56 - 0.5m\). Add \(0.5m\) to both sides: \(20 + 1.5m > 56\). Subtract 20: \(1.5m > 36\). Divide by 1.5: \(m > 24\).`,
     distractorNotes: {
-      A: md`The tablet starts out lower and has to catch up, so it is higher **after** 18 minutes, not before.`,
-      B: md`Add \(m\) to both sides to get \(4m\), not \(2m\). Also, the tablet is higher **after** it catches up, not before.`,
-      D: md`This uses \(3m - m = 2m\). To cancel \(\ng m\) on the right, **add** \(m\) to both sides: \(3m + m = 4m\).`,
+      A: md`The tablet starts out lower and has to catch up, so it is higher **after** 24 minutes, not before.`,
+      B: md`Add \(0.5m\) to both sides to get \(1.5m\), not \(0.5m\). Also, the tablet is higher **after** it catches up, not before.`,
+      D: md`This uses \(m - 0.5m = 0.5m\). To cancel \(\ng 0.5m\) on the right, **add** \(0.5m\) to both sides: \(m + 0.5m = 1.5m\).`,
     },
   },
 ];
