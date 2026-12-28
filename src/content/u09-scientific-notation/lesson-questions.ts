@@ -152,13 +152,13 @@ export const comparing: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`How many times as much is \(8 \times 10^{\ng 3}\) as \(4 \times 10^{\ng 5}\)?`,
+    prompt: md`\(8 \times 10^{\ng 3}\) is how many times as much as \(4 \times 10^{\ng 5}\)?`,
     answer: "200",
     explanation: md`Divide the digits: \(8 \div 4 = 2\). Subtract the exponents: \(\ng 3 - (\ng 5) = 2\). So the answer is \(2 \times 10^2 = 200\).`,
   },
   {
     type: "mc",
-    prompt: md`How many times as much is \(2 \times 10^5\) as \(5 \times 10^2\)?`,
+    prompt: md`\(2 \times 10^5\) is how many times as much as \(5 \times 10^2\)?`,
     choices: [md`4,000 times`, md`2,500 times`, md`400 times`, md`40 times`],
     answer: "C",
     explanation: md`Divide the digits: \(2 \div 5 = 0.4\). Subtract the exponents: \(5 - 2 = 3\). So the answer is \(0.4 \times 10^3 = 0.4 \times 1{,}000 = 400\).`,

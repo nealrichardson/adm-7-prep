@@ -130,7 +130,7 @@ const SMALL_STORIES: Story[] = [
   (big, small) => md`Speck A has a mass of \(${big}\) gram. Speck B has a mass of \(${small}\) gram. How many times as much mass does Speck A have as Speck B?`,
   (big, small) => md`Strand A is \(${big}\) meter wide. Strand B is \(${small}\) meter wide. How many times as wide is Strand A as Strand B?`,
 ];
-const PLAIN: Story = (big, small) => md`How many times as much is \(${big}\) as \(${small}\)?`;
+const PLAIN: Story = (big, small) => md`\(${big}\) is how many times as much as \(${small}\)?`;
 
 /** Pairs of single digits [big, small] whose quotient ends up as a single digit times a power of 10. */
 function digitPair(rng: Rng, needsBorrow: boolean): [number, number, number] {

@@ -145,19 +145,19 @@ export const problems: Problem[] = [
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`The whale tank at an aquarium holds \(2 \times 10^6\) liters of water. This is 5 times as much water as the seal tank holds. How much water does the seal tank hold?`,
+    prompt: md`The whale tank at an aquarium holds \(2 \times 10^6\) liters of water, which is 4 times as much as the seal tank holds. How much water does the seal tank hold?`,
     choices: [
-      md`\(4 \times 10^7\) liters`,
-      md`\(1 \times 10^7\) liters`,
-      md`\(4 \times 10^6\) liters`,
-      md`\(4 \times 10^5\) liters`,
+      md`\(5 \times 10^7\) liters`,
+      md`\(8 \times 10^6\) liters`,
+      md`\(5 \times 10^6\) liters`,
+      md`\(5 \times 10^5\) liters`,
     ],
     answer: "D",
-    explanation: md`The seal tank holds less, so divide by 5: \(2{,}000{,}000 \div 5 = 400{,}000\), which is \(4 \times 10^5\) liters. Check: \(5 \times 400{,}000 = 2{,}000{,}000\). ✓`,
+    explanation: md`The seal tank holds less, so divide by 4: \(2{,}000{,}000 \div 4 = 500{,}000\), which is \(5 \times 10^5\) liters. Check: \(4 \times 500{,}000 = 2{,}000{,}000\). ✓`,
     distractorNotes: {
-      A: md`\(2 \div 5 = 0.4\). To change 0.4 to 4, the exponent goes **down** by 1, not up.`,
-      B: md`This **multiplies** by 5. The whale tank holds more, so divide to find the seal tank.`,
-      C: md`\(2 \div 5\) is 0.4, not 4. \(0.4 \times 10^6\) is 400,000.`,
+      A: md`\(2 \div 4 = 0.5\). To change 0.5 to 5, the exponent goes **down** by 1, not up.`,
+      B: md`This **multiplies** by 4. The whale tank holds more, so divide to find the seal tank.`,
+      C: md`\(2 \div 4\) is 0.5, not 5. \(0.5 \times 10^6\) is 500,000.`,
     },
   },
   {
@@ -169,7 +169,7 @@ export const problems: Problem[] = [
     prompt: md`Two objects are measured under a microscope.
 
 - A red blood cell is about \(8 \times 10^{\ng 6}\) meter wide.
-- A virus is about \(2 \times 10^{\ng 7}\) meter wide.
+- A large virus is about \(2 \times 10^{\ng 7}\) meter wide.
 
 About how many times as wide is the red blood cell as the virus?`,
     answer: "40",
@@ -179,7 +179,7 @@ About how many times as wide is the red blood cell as the virus?`,
     id: "8.EE.3-12",
     standard: "NC.8.EE.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The table shows the ***approximate*** speeds of light and sound.
 
@@ -250,7 +250,7 @@ About how many times as fast as sound does light travel?`,
     id: "8.EE.3-16",
     standard: "NC.8.EE.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The table shows the number of times four apps were downloaded.
 
@@ -282,15 +282,15 @@ Which statement is true?`,
     type: "numeric",
     calculator: true,
     difficulty: 2,
-    prompt: md`A city library system has 5,940,000 books. A school library has 19,800 books. Estimate each number as a single digit times a power of 10. Based on your estimates, about how many times as many books does the city library system have as the school library?`,
-    answer: "300",
-    explanation: md`5,940,000 is about \(6 \times 10^6\), and 19,800 is about \(2 \times 10^4\). Divide: \(6 \div 2 = 3\) and \(6 - 4 = 2\). So the city has about \(3 \times 10^2 = 300\) times as many books.`,
+    prompt: md`A city library system has 7,120,000 books. A school library has 7,960 books. Estimate each number as a single digit times a power of 10. Based on your estimates, about how many times as many books does the city library system have as the school library?`,
+    answer: "875",
+    explanation: md`7,120,000 is about \(7 \times 10^6\), and 7,960 is about \(8 \times 10^3\). Divide the digits: \(7 \div 8 = 0.875\). Subtract the exponents: \(6 - 3 = 3\). So the city has about \(0.875 \times 10^3 = 875\) times as many books.`,
   },
   {
     id: "8.EE.3-18",
     standard: "NC.8.EE.3",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`One sheet of paper is \(1 \times 10^{\ng 4}\) meter thick. What is the height, in meters, of a stack of 1,000 sheets of this paper?`,
     unit: "meters",
@@ -305,13 +305,13 @@ Which statement is true?`,
     difficulty: 3,
     prompt: md`Three farms grow blueberries.
 
-- Farm A grew \(6 \times 10^4\) pounds of blueberries.
-- Farm A grew 30 times as many pounds as Farm B.
+- Farm A grew \(9 \times 10^4\) pounds of blueberries.
+- Farm A grew 36 times as many pounds as Farm B.
 - Farm C grew \(8 \times 10^6\) pounds of blueberries.
 
 How many times as many pounds of blueberries did Farm C grow as Farm B?`,
-    answer: "4000",
-    explanation: md`Find Farm B first: \(60{,}000 \div 30 = 2{,}000\), or \(2 \times 10^3\) pounds. Then compare Farm C to Farm B. Divide the digits: \(8 \div 2 = 4\). Subtract the exponents: \(6 - 3 = 3\). So Farm C grew \(4 \times 10^3 = 4{,}000\) times as many pounds.`,
+    answer: "3200",
+    explanation: md`Find Farm B first: \(90{,}000 \div 36 = 2{,}500\) pounds. Then compare Farm C to Farm B: \(8 \times 10^6 = 8{,}000{,}000\), and \(8{,}000{,}000 \div 2{,}500 = 3{,}200\). So Farm C grew 3,200 times as many pounds.`,
   },
   {
     id: "8.EE.3-20",

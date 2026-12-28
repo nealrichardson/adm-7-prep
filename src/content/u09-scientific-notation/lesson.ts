@@ -87,7 +87,7 @@ A **negative exponent** on 10 means divide by 10 that many times. It makes a sma
     id: "estimating",
     title: "Estimating with one digit",
     body: md`
-Real numbers usually aren't as neat as 400,000. When you only need to know **about** how big a number is, round it so that only the first digit isn't 0. Then write it as a single digit times a power of 10.
+Real numbers usually aren't as neat as 400,000. When you only need to know **about** how big a number is, round it so that every digit after the first one is 0. Then write it as a single digit times a power of 10.
 
 > The Sun is about 92,960,000 miles from Earth. Estimate this distance.
 
@@ -134,7 +134,7 @@ Small numbers work the same way. Skip the zeros at the front.
 
 **How many times as much?** Divide. Do the digits and the powers of 10 separately.
 
-> How many times as much is \(9 \times 10^8\) as \(3 \times 10^6\)?
+> \(9 \times 10^8\) is how many times as much as \(3 \times 10^6\)?
 
 1. Divide the digits: \(9 \div 3 = 3\).
 2. Subtract the exponents: \(8 - 6 = 2\).
@@ -142,7 +142,7 @@ Small numbers work the same way. Skip the zeros at the front.
 
 Sometimes the digits divide to a decimal. That's fine:
 
-> How many times as much is \(1 \times 10^6\) as \(2 \times 10^3\)?
+> \(1 \times 10^6\) is how many times as much as \(2 \times 10^3\)?
 
 \(1 \div 2 = 0.5\), and \(6 - 3 = 3\). So the answer is \(0.5 \times 10^3 = 0.5 \times 1{,}000 = 500\).
 
@@ -154,7 +154,7 @@ Sometimes the digits divide to a decimal. That's fine:
 `,
     check: {
       type: "numeric",
-      prompt: md`How many times as much is \(6 \times 10^5\) as \(3 \times 10^2\)?`,
+      prompt: md`\(6 \times 10^5\) is how many times as much as \(3 \times 10^2\)?`,
       answer: "2000",
       explanation: md`Divide the digits: \(6 \div 3 = 2\). Subtract the exponents: \(5 - 2 = 3\). So the answer is \(2 \times 10^3 = 2{,}000\).`,
     },

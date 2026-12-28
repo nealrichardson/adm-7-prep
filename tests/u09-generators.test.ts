@@ -60,6 +60,7 @@ describe("unit 9 generators", () => {
     for (const seed of SEEDS) {
       const p = makeGenerated(timesAsMuch, seed);
       const [big, small] = mathIn(p.prompt).map(scientific);
+      expect(p.prompt, `seed ${seed}`).not.toContain("How many times as much is");
       expect(BigInt(p.answer) * small!, `seed ${seed}: ${p.prompt}`).toBe(big);
       expect(Number(p.answer), `seed ${seed}`).toBeGreaterThan(1);
     }
