@@ -8,6 +8,7 @@ import { unit06 } from "./u06-equations-inequalities";
 import { unit07 } from "./u07-exponents";
 import { unit08 } from "./u08-roots-irrationals";
 import { unit09 } from "./u09-scientific-notation";
+import { unit10 } from "./u10-scientific-notation-operations";
 import { unit11 } from "./u11-linear-equations";
 import { unit17 } from "./u17-sampling";
 import { unit19 } from "./u19-probability";
@@ -81,6 +82,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   7: unit07,
   8: unit08,
   9: unit09,
+  10: unit10,
   11: unit11,
   17: unit17,
   19: unit19,
@@ -122,6 +124,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.EE.2": "Square roots, cube roots & solving x² = p and x³ = p",
   "NC.8.NS.1": "Rational & irrational numbers",
   "NC.8.NS.2": "Estimating & comparing irrational numbers",
+  "NC.8.EE.4": "Operations with scientific notation",
 };
 
 export function shortCode(code: StandardCode): string {
