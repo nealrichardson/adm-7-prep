@@ -85,7 +85,7 @@ Units with several standards still need 20 authored problems *per standard*.
 
 ## Learning loop
 
-**Changed after the first beta test (December 2026).** Units are now taught lesson by lesson. Unit 4 works this way; Unit 5 still uses the original flow described below until the new one has been tried.
+**Changed after the first beta test (December 2026).** Units are now taught lesson by lesson. New units should all work this way.
 - Each lesson card is followed by questions. Three right in a row passes the lesson and opens the next one.
 - After 10 lesson questions, or once every lesson is passed, comes a 10-question quiz on all the lessons seen so far in the unit. If question 10 is right but doesn't finish the lesson, the student keeps going (at most 2 more questions) until a miss or a pass, like the 10th frame in bowling.
 - Passing every lesson and then scoring at least 9 of 10 on a quiz unlocks the unit check, which works as before.
@@ -233,6 +233,8 @@ Before building the full system, ship a thin end-to-end version to GitHub Pages 
 The answers may change the milestones below.
 
 ## Milestones (after the MVP)
+**Order changed December 2026.** Next come units that need few or no diagrams, so the student gets new material sooner: Units 1 and 3 with "Test out", then Units 7, 9, 10 and 11. The visual library and Unit 24 come after that. The live order of work is in kata.
+
 The MVP delivers milestones 1–2 and the core of milestones 4 and 6. Pilot content (milestone 5) then reduces to Unit 24, the first unit with many diagrams.
 
 1. **Scaffold:** Vite + TS + Preact, vitest, ESLint, GitHub Actions Pages deploy, hash router, an empty home screen live on Pages.

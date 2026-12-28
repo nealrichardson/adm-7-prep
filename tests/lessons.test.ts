@@ -12,11 +12,12 @@ import {
   quizCards,
   recordLessonAnswer,
 } from "../src/engine/lessons";
-import { ensureUnits, finishCheck } from "../src/engine/progress";
+import { ensureUnits, finishCheck, unitProgress } from "../src/engine/progress";
 import { makeRng } from "../src/engine/rng";
 import { pickCheck, pickQuiz } from "../src/engine/scheduler";
 import { defaultState } from "../src/storage/schema";
 import type { StandardCode } from "../src/engine/types";
+import { mkUnit } from "./fixtures";
 
 const today = "2026-12-28";
 const standards: StandardCode[] = ["NC.7.EE.1", "NC.7.EE.2"];
@@ -125,13 +126,18 @@ describe("the cap and the quiz", () => {
 
   it("units without lesson practice still use the readiness rule", () => {
     const { s } = setup();
-    expect(checkReady(s.units[5], unit05)).toBe(false);
+    const { content } = mkUnit(5, ["NC.7.EE.3"]);
+    const up = unitProgress(s, 5);
+    up.quizPassed = true;
+    expect(checkReady(up, content)).toBe(false);
+    up.recent = Array.from({ length: 10 }, () => ({ pid: "x", standard: "NC.7.EE.3", correct: true, difficulty: 2 }));
+    expect(checkReady(up, content)).toBe(true);
   });
 });
 
 describe("choosing questions", () => {
   it("starts with the authored questions and has at least 10 different ones per lesson", () => {
-    for (const card of cards) {
+    for (const card of [...cards, ...unit05.cards]) {
       const rng = makeRng(1);
       const qs = Array.from({ length: 10 }, (_, n) => pickLessonQuestion(card, n, rng));
       expect(qs[0]).toBe(card.check);
@@ -139,8 +145,12 @@ describe("choosing questions", () => {
     }
   });
 
-  it("quizzes only the lessons seen, evenly, without repeats", () => {
+  it.each([
+    ["unit 4", unit],
+    ["unit 5", { id: 5, standards: ["NC.7.EE.3"] as StandardCode[], content: unit05 }],
+  ])("%s quizzes only the lessons seen, evenly, without repeats", (_, unit) => {
     const { s } = setup();
+    const { cards } = unit.content;
     for (let seed = 1; seed <= 200; seed++) {
       for (let n = 1; n <= cards.length; n++) {
         const seen = cards.slice(0, n);

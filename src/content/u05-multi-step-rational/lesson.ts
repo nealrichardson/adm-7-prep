@@ -1,5 +1,10 @@
 import type { LessonCard } from "../../engine/types";
 import { md } from "../helpers";
+import { discountThenTax, evaluateExpression, partOfNumber } from "./generators";
+import { evaluating, manyForms, money, partsOfAWhole, reasonable } from "./lesson-questions";
+
+/** "7.EE.3-01" and so on. */
+const ee3 = (...ns: number[]) => ns.map((n) => `7.EE.3-${String(n).padStart(2, "0")}`);
 
 export const cards: LessonCard[] = [
   {
@@ -24,6 +29,11 @@ In a multi-step problem, pick whichever form makes the math easiest. To find "\(
       answer: "27",
       explanation: md`\(36 \div 4 = 9\), and \(9 \times 3 = 27\).`,
     },
+    practice: {
+      questions: manyForms,
+      generators: [partOfNumber],
+      quiz: ee3(12),
+    },
   },
   {
     id: "evaluating-with-negatives",
@@ -47,6 +57,11 @@ The parentheses keep you from losing a negative sign. Subtracting a negative is 
       prompt: md`What is the value of \(4 - 2y\) when \(y = \ng 3\)?`,
       answer: "10",
       explanation: md`\(4 - 2(\ng 3) = 4 - (\ng 6) = 4 + 6 = 10\).`,
+    },
+    practice: {
+      questions: evaluating,
+      generators: [evaluateExpression],
+      quiz: ee3(1, 2, 4, 8, 14, 20),
     },
   },
   {
@@ -78,6 +93,11 @@ Many problems split something into parts and ask about what's **left**.
         C: md`This treats the 40 pages as half the book. Only 20% is left.`,
       },
     },
+    practice: {
+      questions: partsOfAWhole,
+      generators: [],
+      quiz: ee3(6, 7, 10, 13, 18),
+    },
   },
   {
     id: "multi-step-money",
@@ -100,6 +120,11 @@ The order matters: tax is figured on what you actually pay, after the discount. 
       prompt: md`A book costs $18. Sales tax is 6%. What is the total cost, in dollars?`,
       answer: "19.08",
       explanation: md`\(18 \times 1.06 = 19.08\). Or find the tax, \(18 \times 0.06 = 1.08\), and add it: \(18 + 1.08 = 19.08\).`,
+    },
+    practice: {
+      questions: money,
+      generators: [discountThenTax],
+      quiz: ee3(3, 9, 15, 16, 17, 19),
     },
   },
   {
@@ -127,6 +152,11 @@ Exact: \(9.875 \div 1.25 = 7.9\). You can only cut **7** whole pieces.
         C: md`60 is the estimate for \(19.6 \times 3\tfrac{1}{10}\). Don't forget to subtract 41.2.`,
         D: md`That's the estimate if you add 41.2 instead of subtracting it.`,
       },
+    },
+    practice: {
+      questions: reasonable,
+      generators: [],
+      quiz: ee3(5, 11),
     },
   },
 ];
