@@ -467,6 +467,11 @@ h3 {
 }
 
 .md table {
+  /* Scrolls sideways when it's wider than the card, as on a phone. */
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   margin: 10px 0;
 }
