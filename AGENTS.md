@@ -38,7 +38,8 @@ Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Ea
   - emphasis in `***bold italic***`;
   - units in every multiple-choice choice;
   - numeric choices in numeric order.
-- Mix of difficulty: about 30% DOK 1, 60% DOK 2, 10% DOK 3. Set `calculator` the way the real test would.
+- Mix of difficulty: about 30% DOK 1, 60% DOK 2, 10% DOK 3.
+- Set `calculator: true` only where a calculator genuinely helps: money to the cent, awkward percents or decimals, or rounded answers. Simplifying with easy numbers, writing an expression, and arithmetic with friendly numbers are `calculator: false`. If a unit needs more calculator problems, make the numbers awkward instead of just setting the flag.
 - Every multiple-choice distractor must come from a specific, nameable mistake, and its `distractorNotes` entry says what the mistake is. Every problem has a step-by-step `explanation`.
 - Numeric answers must fit the 10-character gridded box (`0-9 . - /`, space for mixed numbers). Any equivalent form is accepted.
 - **Double-solve** every problem before committing. Recompute each answer independently (a throwaway script that recomputes the values is good) and confirm that exactly one choice is correct.

@@ -66,12 +66,12 @@ He pays with a $100 bill. How much change does he get back?`,
     id: "7.EE.3-05",
     standard: "NC.7.EE.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A recipe uses \(2\tfrac{3}{4}\) cups of flour for each batch. Nina has 10 cups of flour. How many ***full*** batches can she make?`,
     choices: [md`3 batches`, md`3.6 batches`, md`4 batches`, md`27 batches`],
     answer: "A",
-    explanation: md`\(10 \div 2\tfrac34 = 10 \div 2.75 \approx 3.6\). She has enough for 3 full batches but not a 4th.`,
+    explanation: md`Divide: \(10 \div 2\tfrac34 = 10 \div \tfrac{11}{4} = \tfrac{40}{11} = 3\tfrac{7}{11}\). She has enough for 3 full batches but not a 4th. Check: 3 batches use \(8\tfrac14\) cups, and 4 batches would use 11 cups.`,
     distractorNotes: {
       B: md`About 3.6 batches is right, but the question asks for **full** batches.`,
       C: md`Rounding up to 4 would need \(4 \times 2.75 = 11\) cups, and she has only 10.`,
@@ -88,23 +88,23 @@ He pays with a $100 bill. How much change does he get back?`,
 
 - She spent \(\tfrac{1}{4}\) of the money on a book.
 - She spent 30% of the money on lunch.
-- She has $18 left.
+- She has $28.80 left.
 
 How much money did Tasha start with?`,
-    choices: [md`$8.10`, md`$32.73`, md`$40.00`, md`$72.00`],
-    answer: "C",
-    explanation: md`She spent \(\tfrac14 = 25\%\) and 30%, a total of 55%. So 45% is left, and 45% of the total is $18. The total is \(18 \div 0.45 = 40\). Check: \(\tfrac14\) of 40 is 10, 30% of 40 is 12, and \(40 - 10 - 12 = 18\). ✓`,
+    choices: [md`$12.96`, md`$38.40`, md`$52.36`, md`$64.00`],
+    answer: "D",
+    explanation: md`She spent \(\tfrac14 = 25\%\) and 30%, a total of 55%. So 45% is left, and 45% of the total is $28.80. The total is \(28.80 \div 0.45 = 64\). Check: \(\tfrac14\) of 64 is 16, 30% of 64 is 19.20, and \(64 - 16 - 19.20 = 28.80\). ✓`,
     distractorNotes: {
-      A: md`This is 45% **of** $18. The $18 is 45% of the starting amount, so divide.`,
-      B: md`This divides by 55%, the part she **spent**. The $18 is the 45% that's left.`,
-      D: md`This uses only the \(\tfrac14\) for the book and ignores lunch.`,
+      A: md`This is 45% **of** $28.80. The $28.80 is 45% of the starting amount, so divide.`,
+      B: md`This uses only the \(\tfrac14\) for the book and ignores lunch: \(28.80 \div 0.75\).`,
+      C: md`This divides by 55%, the part she **spent**. The $28.80 is the 45% that's left.`,
     },
   },
   {
     id: "7.EE.3-07",
     standard: "NC.7.EE.3",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Devon has 3 hours to work on a project.
 
@@ -121,7 +121,7 @@ He uses the rest of the time to practice his presentation. How many minutes does
     id: "7.EE.3-08",
     standard: "NC.7.EE.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The temperature at 6 a.m. was ⁻4.5°F. By noon it had risen 12.75°F. By 9 p.m. it had dropped 10.5°F from the noon temperature. What was the temperature at 9 p.m.?`,
     choices: [md`⁻27.75°F`, md`⁻2.25°F`, md`2.25°F`, md`6.75°F`],
@@ -191,7 +191,7 @@ He uses the rest of the time to practice his presentation. How many minutes does
     id: "7.EE.3-13",
     standard: "NC.7.EE.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A water tank holds 120 gallons when it is full. Right now it is \(\tfrac{3}{8}\) full. Water is being added at a rate of 4.5 gallons per minute. How long will it take to fill the tank?`,
     choices: [md`\(337\tfrac12\) minutes`, md`\(26\tfrac23\) minutes`, md`\(16\tfrac23\) minutes`, md`10 minutes`],
