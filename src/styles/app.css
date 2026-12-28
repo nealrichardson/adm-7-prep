@@ -949,3 +949,16 @@ h3 {
   font-size: 0.8rem;
   white-space: pre-wrap;
 }
+
+/* ---------- figures ---------- */
+.figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto;
+  font-family: system-ui, sans-serif;
+}
+
+.choice .figure {
+  margin: 0;
+}

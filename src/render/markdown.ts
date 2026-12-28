@@ -1,10 +1,11 @@
 import { marked } from "marked";
+import { renderFigure, replaceFigures } from "../visuals/figure";
 import { renderTex, splitMath } from "./math";
 
 const cache = new Map<string, string>();
 
 /**
- * Content Markdown + KaTeX → HTML. Math is rendered first and swapped back in
+ * Content Markdown + KaTeX + figures → HTML. Math and figures are rendered first and swapped back in
  * after Markdown, so Markdown never sees (or mangles) TeX.
  * Content is authored in this repo, so the HTML is trusted.
  */
@@ -14,7 +15,11 @@ export function renderContent(text: string, inline = false): string {
   if (hit !== undefined) return hit;
 
   const rendered: string[] = [];
-  const withTokens = splitMath(text)
+  const withFigures = replaceFigures(text, (spec) => {
+    rendered.push(renderFigure(spec));
+    return `@@M${rendered.length - 1}@@`;
+  });
+  const withTokens = splitMath(withFigures)
     .map((seg) => {
       if (seg.kind === "text") return seg.value;
       rendered.push(renderTex(seg.value, seg.display));

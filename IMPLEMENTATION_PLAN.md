@@ -130,7 +130,6 @@ type Problem = {
   calculator: boolean;
   difficulty: 1 | 2 | 3;         // DOK
   prompt: string;                // Markdown + KaTeX
-  visual?: VisualSpec;           // declarative; rendered to SVG
   choices?: string[];            // mc only, 4 options
   answer: string;                // mc: "B"; numeric: canonical value, e.g. "7/4"
   explanation: string;
@@ -141,8 +140,10 @@ type Generator = { id: string; standard: StandardCode; make(rng: Rng): Problem }
 - **Generators** use a seeded RNG, so any problem instance can be reproduced from its ID (useful for "report a problem").
 - **Numeric answer checking** parses integers, decimals, fractions and mixed numbers into exact rationals and accepts any equivalent form (`1/4` = `0.25` = `2/8`). A problem may set a tolerance or rounding rule when the answer has to be rounded (for example π problems).
 
-### Visuals (`VisualSpec` → SVG components)
-Coordinate plane (points, lines, segments, polygons, shading), number line (inequality graphs with open/closed dots), dot plot, box plot, histogram, scatter plot with optional fit line, triangle/angle diagrams with labeled measures, 3D solids (prism, pyramid, cylinder, cone, sphere), transformation on a grid (pre-image and image), tree diagram, two-way table, scale drawing with ruler. A `/dev/visuals` gallery page renders every type for visual QA.
+### Visuals (`FigureSpec` → SVG)
+Figures are typed data placed in content text with `fig({...})`, so prompts, choices, lessons and explanations can all have them. Types and options are in `src/visuals/types.ts`. Two-way tables are Markdown tables. The original list of kinds:
+
+Coordinate plane (points, lines, segments, polygons, shading), number line (inequality graphs with open/closed dots), dot plot, box plot, histogram, scatter plot with optional fit line, triangle/angle diagrams with labeled measures, 3D solids (prism, pyramid, cylinder, cone, sphere), transformation on a grid (pre-image and image), tree diagram, two-way table, scale drawing with ruler. A gallery page (`#/figures`) shows every type, and `scripts/figures.ts` draws a unit's figures to images.
 
 ### `localStorage` (key `adm7:v1`, with migrations)
 ```ts

@@ -7,6 +7,7 @@ import { checkAnswer } from "../engine/checker";
 import { LETTERS, type Generator, type LessonCard, type Problem } from "../engine/types";
 import { makeGenerated } from "../engine/scheduler";
 import { renderTex, splitMath } from "../render/math";
+import { checkFigure, replaceFigures } from "../visuals/figure";
 import type { UnitMeta } from "./units";
 import type { UnitContent } from "../engine/types";
 
@@ -27,8 +28,13 @@ function problemTexts(p: Pick<Problem, "prompt" | "explanation" | "choices" | "d
   ];
 }
 
-export function checkText({ where, text }: Text): string[] {
+export function checkText({ where, text: withFigures }: Text): string[] {
   const errors: string[] = [];
+  const text = replaceFigures(withFigures, (spec) => {
+    errors.push(...checkFigure(spec).map((m) => `${where}: ${m}`));
+    return "";
+  });
+  if (/@@/.test(text)) errors.push(`${where}: stray @@, or a broken figure`);
   if (/\\\(|\\\)|\\\[|\\\]/.test(splitMath(text).filter((s) => s.kind === "text").map((s) => s.value).join("")))
     errors.push(`${where}: unbalanced math delimiters`);
   for (const seg of splitMath(text)) {

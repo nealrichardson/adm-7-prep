@@ -15,6 +15,7 @@ import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
 import { Settings } from "./screens/Settings";
 import { ContentReview } from "./screens/ContentReview";
+import { Figures } from "./screens/Figures";
 import { availableUnits } from "./content/units";
 import type { StandardCode } from "./engine/types";
 
@@ -43,6 +44,8 @@ function App() {
     screen = <Review key={id ?? "mixed"} state={state} units={units} justFinished={id ? Number(id) : null} />;
   } else if (section === "content-review") {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
+  } else if (section === "figures") {
+    screen = <Figures />;
   } else if (section === "settings") {
     screen = <Settings state={state} />;
   } else if (!section) {

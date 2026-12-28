@@ -17,6 +17,7 @@ npm run build      # production build to dist/
 - `src/storage/`: `schema.ts` (the `State` type, key `adm7:v1`), `migrations.ts`, `store.ts` (tiny global store + `useAppState`).
 - `src/content/`: `units.ts` (all 30 units' metadata + `UNIT_CONTENT` registry), `helpers.ts` (authoring helpers), `validate.ts`, one folder per unit (`uNN-slug/` with `lesson.ts`, `problems.ts`, `generators.ts`, `index.ts`).
 - `src/screens/`, `src/components/`: Preact UI. `src/render/`: Markdown + KaTeX rendering.
+- `src/visuals/`: figures as plain data (`types.ts`) drawn as SVG. `examples.ts` has every kind, shown at `#/figures`.
 - `tests/`: vitest. `tests/content.test.ts` runs the validator.
 
 ## Rules
@@ -45,6 +46,11 @@ Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Ea
 
 - **Lessons.** Give every card a stable `id` and a `practice` block (see Units 4 and 5). A lesson needs `check` plus at least 3 easy, single-skill `questions` if it has a generator, or at least 9 if it doesn't. These are separate from the 20 per standard. `practice.quiz` lists the unit problems a student can do after that lesson, and each unit problem belongs to exactly one lesson.
 - Text is Markdown. Math goes in `\( … \)` or `\[ … \]`; `$` is **not** a math delimiter (write money as `$4.50`). Use the `md` tag (`String.raw`) so backslashes need no escaping.
+- **Figures.** Put `${fig({ kind: "plane", alt: "…", … })}` on its own line in a prompt, lesson or explanation, or as a whole choice. The kinds and their options are in `src/visuals/types.ts`; copy from `src/visuals/examples.ts`.
+  - `alt` says what a student needs to know to answer without seeing the figure. It must not give the answer away.
+  - Figure text is plain: `⁻5`, `x²`, `(3x + 10)°`, no TeX. Lone lowercase letters become italic.
+  - Geometry is drawn to scale from real coordinates. Set `notToScale` only when the question needs it.
+  - The validator catches overlapping labels, wrong angles and things off the grid, but not everything. Draw the unit with `npx tsx scripts/figures.ts <unit> <dir>` and **look at every image**.
 - Negative numbers use the test's **raised minus**: `\ng 5` inside math, `⁻5` in plain text. The validator rejects `-5`.
 - Follow the style patterns in `resources/question-style-reference.md`:
   - bulleted givens;

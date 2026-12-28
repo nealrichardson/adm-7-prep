@@ -2,6 +2,7 @@
 import { checkAnswer } from "../src/engine/checker";
 import { lessonQuestions } from "../src/engine/lessons";
 import { makeGenerated } from "../src/engine/scheduler";
+import { replaceFigures } from "../src/visuals/figure";
 import { LETTERS, type LessonQuestion, type Problem, type UnitContent } from "../src/engine/types";
 
 export const GENERATOR_SAMPLES = 8;
@@ -21,15 +22,18 @@ export function unitItems(content: UnitContent): Item[] {
   ];
 }
 
+/** A figure as its description and data, for a proofreader who works from text. */
+const withFigureData = (text: string) => replaceFigures(text, (s) => `[Figure: ${s.alt}]\n[Figure data: ${JSON.stringify({ ...s, alt: undefined })}]`);
+
 /** Markdown with no answers, explanations or distractor notes. */
 export function questionSheet(items: Item[]): string {
   return items
     .map(({ id, calculator, question: q }) =>
       [
         `## ${id}${calculator === undefined ? "" : calculator ? " (calculator)" : " (no calculator)"}`,
-        q.prompt.trim(),
+        withFigureData(q.prompt.trim()),
         ...(q.type === "mc"
-          ? [q.choices!.map((c, i) => `${LETTERS[i]}. ${c}`).join("\n")]
+          ? [q.choices!.map((c, i) => `${LETTERS[i]}. ${withFigureData(c)}`).join("\n")]
           : [`Numeric answer${q.unit ? ` in ${q.unit}` : ""}${q.tolerance === undefined ? "" : ` (within ${q.tolerance})`}`]),
       ].join("\n\n"),
     )

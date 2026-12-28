@@ -52,6 +52,7 @@ Now read `lesson.ts`, `lesson-questions.ts`, `problems.ts` and `generators.ts`. 
 - **Wording:** short and natural; one possible reading; no awkward phrases; realistic people, prices and amounts. Read each question aloud in your head. ("Which expression shows that each notebook-and-folder pair costs $3?" is the kind of sentence to catch.)
 - **Explanation:** every step valid, and it ends at the keyed answer.
 - **Distractor notes:** do the mistake the note describes and confirm it gives that choice.
+- **Figures:** run `npx tsx scripts/figures.ts N <scratch>/uN-figures` and look at every image. Each must match the text and its data, be easy to read, and not give the answer away. `alt` must give enough to answer without the picture, but not the answer.
 - **Settings:** `calculator` follows the rule in AGENTS.md, difficulty is plausible, units are right, and the unit problem sits in the right lesson's `practice.quiz`.
 - **Variety:** no two questions nearly the same; correct letters spread over A–D.
 - **Released items:** if `resources/question-style-reference.md` exists, confirm nothing copies an item, reuses its numbers or lightly rewords it. Sharing a question type is fine. Never quote it.

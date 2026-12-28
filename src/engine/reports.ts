@@ -1,4 +1,5 @@
 /** "Report a problem": what a student flags, and the text an adult copies out of Settings. */
+import { figuresAsText } from "../visuals/figure";
 import type { State } from "../storage/schema";
 import type { Day } from "./dates";
 import type { LessonQuestion } from "./types";
@@ -28,7 +29,7 @@ export function addReport(
     day: today,
     answer: answer.trim(),
     note: note.trim().slice(0, REPORT_NOTE_MAX),
-    prompt: problem.prompt,
+    prompt: figuresAsText(problem.prompt),
   });
 }
 
