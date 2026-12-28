@@ -156,14 +156,20 @@ export function checkCards(cards: LessonCard[], unit: UnitMeta): string[] {
   return errors;
 }
 
+/** Problem and lesson ids name one question in saved progress and problem reports, so no two units may share one. */
+export function checkUniqueIds(units: { content: Pick<UnitContent, "cards" | "problems"> }[]): string[] {
+  const repeats = (ids: string[]) => [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  return [
+    ...repeats(units.flatMap((u) => u.content.problems.map((p) => p.id))).map((id) => `duplicate problem id ${id}`),
+    ...repeats(units.flatMap((u) => [...new Set(u.content.cards.map((c) => c.id))])).map((id) => `lesson id "${id}" is in two units`),
+  ];
+}
+
 export function validateContent(units: { meta: UnitMeta; content: UnitContent }[]): string[] {
-  const errors: string[] = [];
-  const ids = new Set<string>();
+  const errors = checkUniqueIds(units);
   for (const { meta, content } of units) {
     errors.push(...checkCards(content.cards, meta), ...checkLessonPractice(content, meta));
     for (const p of content.problems) {
-      if (ids.has(p.id)) errors.push(`duplicate problem id ${p.id}`);
-      ids.add(p.id);
       if (!meta.standards.includes(p.standard)) errors.push(`${p.id}: standard ${p.standard} is not in unit ${meta.id}`);
       if (!new RegExp(`^${p.standard.slice(3).replace(/\./g, "\\.")}-\\d{2}$`).test(p.id))
         errors.push(`${p.id}: id should look like "${p.standard.slice(3)}-NN"`);

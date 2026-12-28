@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { UNIT_META } from "../src/content/units";
 import { unit04 } from "../src/content/u04-linear-expressions";
-import { checkCards, checkLessonPractice } from "../src/content/validate";
+import { checkCards, checkLessonPractice, checkUniqueIds } from "../src/content/validate";
 import type { LessonCard } from "../src/engine/types";
 
 const meta = UNIT_META.find((m) => m.id === 4)!;
@@ -54,5 +54,20 @@ describe("lesson rules in the validator", () => {
     expect(errorsWith(0, withPractice({ generators: [g] }))).toMatch(/is not in the unit's generators/);
     expect(errorsWith(0, (c) => ({ ...c, id: "Like Terms" }))).toMatch(/should be kebab-case/);
     expect(errorsWith(0, (c) => ({ ...c, id: last!.id }))).toMatch(/duplicate lesson card ids/);
+  });
+});
+
+describe("ids across units", () => {
+  const { cards, problems } = unit04;
+  it("rejects a problem or lesson id used in two units", () => {
+    expect(checkUniqueIds([{ content: { cards, problems: [] } }, { content: { cards: [cards[1]!], problems: [] } }])).toEqual([
+      `lesson id "${cards[1]!.id}" is in two units`,
+    ]);
+    expect(checkUniqueIds([{ content: { cards: [], problems } }, { content: { cards: [], problems: [problems[0]!] } }])).toEqual([
+      `duplicate problem id ${problems[0]!.id}`,
+    ]);
+  });
+  it("rejects a problem id used twice in one unit", () => {
+    expect(checkUniqueIds([{ content: { cards: [], problems: [problems[0]!, problems[0]!] } }])).toHaveLength(1);
   });
 });

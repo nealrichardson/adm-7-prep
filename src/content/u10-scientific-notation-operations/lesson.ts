@@ -88,7 +88,7 @@ Division works the same way. Divide the coefficients, and **subtract** the expon
     },
   },
   {
-    id: "adding-and-subtracting",
+    id: "matching-powers",
     title: "Adding and subtracting: match the powers",
     body: md`
 3 million + 4 million = 7 million. You add the 3 and the 4, and it's still millions. Scientific notation works the same way when the powers of 10 **match**:
