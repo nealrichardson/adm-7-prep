@@ -29,7 +29,14 @@ export const XP = {
 export type Mode = "practice" | "check" | "review" | "lesson";
 
 export function unitProgress(state: State, unitId: number): UnitProgress {
-  return (state.units[unitId] ??= { status: "locked", lessonSeen: false, recent: [] });
+  return (state.units[unitId] ??= {
+    status: "locked",
+    lessonSeen: false,
+    recent: [],
+    lessons: {},
+    sinceQuiz: 0,
+    quizPassed: false,
+  });
 }
 
 /**

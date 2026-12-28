@@ -22,7 +22,14 @@ export function migrate(raw: unknown): State {
     units: Object.fromEntries(
       Object.entries(s.units ?? {}).map(([k, u]) => [
         k,
-        { ...u, lessonSeen: u.lessonSeen ?? false, recent: u.recent ?? [] },
+        {
+          ...u,
+          lessonSeen: u.lessonSeen ?? false,
+          recent: u.recent ?? [],
+          lessons: u.lessons ?? {},
+          sinceQuiz: u.sinceQuiz ?? 0,
+          quizPassed: u.quizPassed ?? false,
+        },
       ]),
     ),
   };

@@ -5,24 +5,37 @@ import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList, type QuizResult } from "../components/Quiz";
 import { ReadinessMeter } from "../components/ReadinessMeter";
 import { practiceMessage } from "../engine/messages";
-import { isReady, PRACTICE_LENGTH, READY_MIN_CORRECT, READY_WINDOW, recordAnswer } from "../engine/progress";
-import { pickPractice } from "../engine/scheduler";
+import { checkReady, finishQuiz, hasLessons, lessonsPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
+import { PRACTICE_LENGTH, READY_MIN_CORRECT, READY_WINDOW, recordAnswer } from "../engine/progress";
+import { pickPractice, pickQuiz } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
 import { localDay } from "../engine/dates";
 import type { Problem, StandardCode } from "../engine/types";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
+import { nextStep } from "./Home";
 
-/** One practice session: PRACTICE_LENGTH adaptive questions, then a summary. */
+/**
+ * One practice session: PRACTICE_LENGTH questions, then a summary. In a unit
+ * taught lesson by lesson this is the quiz, drawn from the lessons worked on so
+ * far; otherwise (or with a focus) the questions adapt to the student.
+ */
 export function Practice({ state, unit, focus }: { state: State; unit: Unit; focus: StandardCode[] }) {
   const rng = useMemo(() => makeRng(randomSeed()), []);
-  const [problem, setProblem] = useState<Problem>(() => pickPractice(getState(), unit, rng, { focus }));
+  const byLesson = hasLessons(unit.content);
+  const [quiz] = useState<Problem[] | null>(() => {
+    const progress = getState().units[unit.id];
+    if (!byLesson || focus.length > 0 || !progress) return null;
+    const cards = quizCards(progress, unit.content.cards);
+    return cards.length ? pickQuiz(getState(), unit, cards, rng) : null;
+  });
+  const [problem, setProblem] = useState<Problem>(() => quiz?.[0] ?? pickPractice(getState(), unit, rng, { focus }));
   const [results, setResults] = useState<QuizResult[]>([]);
   const [index, setIndex] = useState(0);
   const startStatus = useRef(state.units[unit.id]?.status);
   const up = state.units[unit.id];
-  const ready = up ? isReady(up) : false;
+  const ready = checkReady(up, unit.content);
   const wasMastered = up?.status === "mastered";
 
   if ((up?.status ?? "locked") === "locked") {
@@ -33,10 +46,22 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
     );
   }
 
+  if (byLesson && !quiz && focus.length === 0) {
+    return (
+      <main class="screen">
+        <p>The quiz covers lessons you've worked on, so start one first.</p>
+        <a class="btn primary" href={nextStep(state, unit).to}>
+          {nextStep(state, unit).label}
+        </a>
+      </main>
+    );
+  }
+
   const next = () => {
     if (index + 1 < PRACTICE_LENGTH) {
-      setProblem(pickPractice(getState(), unit, rng, { avoidIds: results.map((r) => r.problem.id), focus }));
+      setProblem(quiz?.[index + 1] ?? pickPractice(getState(), unit, rng, { avoidIds: results.map((r) => r.problem.id), focus }));
     }
+    if (quiz && index + 1 === PRACTICE_LENGTH) update((s) => finishQuiz(s, unit, right));
     setIndex(index + 1);
     window.scrollTo(0, 0);
   };
@@ -67,7 +92,16 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
             Home
           </a>
         </section>
-        {!wasMastered && (
+        {byLesson && !wasMastered && !ready && (
+          <section class="card">
+            <h2>Up next: {nextStep(state, unit).label.toLowerCase()}</h2>
+            <p class="muted">
+              {lessonsPassed(up, unit.content.cards)} of {unit.content.cards.length} lessons passed. Once they're all passed, get {QUIZ_PASS}/
+              {PRACTICE_LENGTH} on a quiz to unlock the unit check.
+            </p>
+          </section>
+        )}
+        {!byLesson && !wasMastered && (
           <section class="card">
             <h2>Unit check progress</h2>
             <ReadinessMeter recent={up?.recent ?? []} />
@@ -92,7 +126,7 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
       </div>
       <QuizProgress index={index} total={PRACTICE_LENGTH} />
       {focus.length > 0 && <p class="banner">Focused practice: {focus.map(shortCode).join(", ")}</p>}
-      {ready && !wasMastered && (
+      {!byLesson && ready && !wasMastered && (
         <div class="banner good ready">
           <span>🎯 You're ready for the unit check!</span>
           <a class="btn primary" href={href("unit", unit.id, "check")}>

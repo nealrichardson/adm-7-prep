@@ -1,5 +1,6 @@
 import type { Unit } from "../content/units";
 import { PARTS, shortCode } from "../content/units";
+import { hasLessons, lessonsPassed, lessonUnitStep } from "../engine/lessons";
 import { displayStreak, isReady, xpToday } from "../engine/progress";
 import { localDay } from "../engine/dates";
 import type { State, UnitStatus } from "../storage/schema";
@@ -15,6 +16,21 @@ const STATUS_LABEL: Record<UnitStatus, string> = {
 /** Where "Continue" should take the student in a unit. */
 export function nextStep(state: State, unit: Unit): { label: string; to: string } {
   const up = state.units[unit.id];
+  if (hasLessons(unit.content)) {
+    const step = lessonUnitStep(up, unit.content.cards);
+    switch (step.kind) {
+      case "lesson": {
+        const started = up?.lessons[unit.content.cards[step.index]!.id];
+        return { label: `${started ? "Continue" : "Start"} lesson ${step.index + 1}`, to: href("unit", unit.id, "lesson", step.index + 1) };
+      }
+      case "quiz":
+        return { label: "Take a quiz", to: href("unit", unit.id, "practice") };
+      case "check":
+        return { label: "Take the unit check", to: href("unit", unit.id, "check") };
+      case "practice":
+        return { label: up?.status === "review" ? "Review practice" : "Keep practicing", to: href("unit", unit.id, "practice") };
+    }
+  }
   if (!up?.lessonSeen) return { label: "Start the lesson", to: href("unit", unit.id, "lesson") };
   if (up.status !== "mastered" && isReady(up)) return { label: "Take the unit check", to: href("unit", unit.id, "check") };
   return { label: up.status === "review" ? "Review practice" : "Keep practicing", to: href("unit", unit.id, "practice") };
@@ -48,6 +64,11 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
         <h1>
           Unit {current.id}: {current.title}
         </h1>
+        {hasLessons(current.content) && (
+          <p class="muted">
+            {lessonsPassed(state.units[current.id], current.content.cards)} of {current.content.cards.length} lessons passed
+          </p>
+        )}
         <div class="resume" title="Remember this number to pick up where you left off on another device">
           Progress number: <strong>{current.id}</strong>
         </div>
@@ -100,7 +121,11 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
                         </span>
                         <span class="codes">{u.standards.map(shortCode).join(" · ")}</span>
                       </span>
-                      <span class={`chip ${status}`}>{STATUS_LABEL[status]}</span>
+                      <span class={`chip ${status}`}>
+                        {status === "open" && hasLessons(u.content)
+                          ? `${lessonsPassed(state.units[u.id], u.content.cards)}/${u.content.cards.length} lessons`
+                          : STATUS_LABEL[status]}
+                      </span>
                     </a>
                   </li>
                 );

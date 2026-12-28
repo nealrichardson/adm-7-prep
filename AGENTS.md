@@ -13,7 +13,7 @@ npm run build      # production build to dist/
 
 ## Layout
 
-- `src/engine/`: pure logic, no DOM. `rational.ts` + `checker.ts` (exact answer checking), `progress.ts` (mastery EWMA, readiness, XP, streak, unit status), `scheduler.ts` (picks practice / unit check / review problems), `rng.ts`, `dates.ts`.
+- `src/engine/`: pure logic, no DOM. `rational.ts` + `checker.ts` (exact answer checking), `progress.ts` (mastery EWMA, readiness, XP, streak, unit status), `lessons.ts` (units taught lesson by lesson: three in a row to pass, the 10-question cap, quizzes), `scheduler.ts` (picks practice / unit check / review problems), `rng.ts`, `dates.ts`.
 - `src/storage/`: `schema.ts` (the `State` type, key `adm7:v1`), `migrations.ts`, `store.ts` (tiny global store + `useAppState`).
 - `src/content/`: `units.ts` (all 30 units' metadata + `UNIT_CONTENT` registry), `helpers.ts` (authoring helpers), `validate.ts`, one folder per unit (`uNN-slug/` with `lesson.ts`, `problems.ts`, `generators.ts`, `index.ts`).
 - `src/screens/`, `src/components/`: Preact UI. `src/render/`: Markdown + KaTeX rendering.
@@ -30,6 +30,7 @@ npm run build      # production build to dist/
 
 Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Each unit also has 2–5 lesson cards (1–2 for review units) and, optionally, generators. The validator enforces the mechanics; you are responsible for the math.
 
+- **Lessons.** Give every card a stable `id` and a `practice` block (see Unit 4; Unit 5 still uses the older card flow). A lesson needs `check` plus at least 3 easy, single-skill `questions` if it has a generator, or at least 9 if it doesn't. These are separate from the 20 per standard. `practice.quiz` lists the unit problems a student can do after that lesson, and each unit problem belongs to exactly one lesson.
 - Text is Markdown. Math goes in `\( … \)` or `\[ … \]`; `$` is **not** a math delimiter (write money as `$4.50`). Use the `md` tag (`String.raw`) so backslashes need no escaping.
 - Negative numbers use the test's **raised minus**: `\ng 5` inside math, `⁻5` in plain text. The validator rejects `-5`.
 - Follow the style patterns in `resources/question-style-reference.md`:

@@ -2,20 +2,22 @@ import { useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
-import { CHECK_PASS, finishCheck, isReady, recordAnswer, XP } from "../engine/progress";
+import { checkReady } from "../engine/lessons";
+import { CHECK_PASS, finishCheck, recordAnswer, XP } from "../engine/progress";
 import { pickCheck } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
 import { localDay } from "../engine/dates";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
+import { nextStep } from "./Home";
 import type { StandardCode } from "../engine/types";
 
 export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
   const [problems] = useState(() => pickCheck(getState(), unit, makeRng(randomSeed())));
   const [done, setDone] = useState<{ results: QuizResult[]; passed: boolean; nextUnit: number | null } | null>(null);
   const up = state.units[unit.id];
-  const allowed = up && (isReady(up) || up.status === "mastered");
+  const allowed = up && (checkReady(up, unit.content) || up.status === "mastered");
 
   if (!done && !allowed) {
     return (
@@ -23,9 +25,9 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
         <a class="back" href={href("unit", unit.id)}>
           ← Unit {unit.id}
         </a>
-        <p>Keep practicing to unlock the unit check.</p>
-        <a class="btn primary" href={href("unit", unit.id, "practice")}>
-          Practice
+        <p>The unit check is still locked. Keep going!</p>
+        <a class="btn primary" href={nextStep(state, unit).to}>
+          {nextStep(state, unit).label}
         </a>
       </main>
     );

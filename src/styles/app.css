@@ -879,3 +879,14 @@ h3 {
   border-radius: 10px;
   background: var(--bg);
 }
+
+.lesson-run {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lesson-run .meter {
+  margin: 0;
+}

@@ -1,6 +1,7 @@
 import type { Unit } from "../content/units";
 import { shortCode, STANDARD_NAMES } from "../content/units";
-import { CHECK_PASS, isReady, READY_WINDOW } from "../engine/progress";
+import { checkReady, hasLessons, LESSON_CAP, LESSON_PASS_RUN, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
+import { CHECK_PASS, READY_WINDOW } from "../engine/progress";
 import type { State } from "../storage/schema";
 import { href } from "../router";
 import { ReadinessMeter } from "../components/ReadinessMeter";
@@ -10,7 +11,10 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
   const up = state.units[unit.id];
   const status = up?.status ?? "locked";
   const locked = status === "locked";
-  const ready = up ? isReady(up) : false;
+  const cards = unit.content.cards;
+  const byLesson = hasLessons(unit.content);
+  const ready = checkReady(up, unit.content);
+  const canQuiz = !byLesson || (up !== undefined && quizCards(up, cards).length > 0);
   const prev = units[units.indexOf(unit) - 1];
   const step = nextStep(state, unit);
 
@@ -53,28 +57,61 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
       </section>
 
       <section class="card">
-        <h2>Lesson</h2>
+        <h2>{byLesson ? "Lessons" : "Lesson"}</h2>
         <ol class="lesson-list">
-          {unit.content.cards.map((c, i) => (
-            <li>
-              <a href={href("unit", unit.id, "lesson", i + 1)}>{c.title}</a>
-            </li>
-          ))}
+          {cards.map((c, i) => {
+            const link = <a href={href("unit", unit.id, "lesson", i + 1)}>{c.title}</a>;
+            if (!byLesson || locked || !up) return <li>{link}</li>;
+            const run = up.lessons[c.id]?.run ?? 0;
+            return (
+              <li>
+                {lessonOpen(up, cards, i) ? link : <span class="muted">{c.title} 🔒</span>}
+                {lessonPassed(up, c.id) ? " ✓" : run > 0 && <span class="muted"> · {run} in a row</span>}
+              </li>
+            );
+          })}
         </ol>
+        {byLesson && !locked && status !== "mastered" && (
+          <>
+            <p class="muted">
+              Get {LESSON_PASS_RUN} right in a row to pass a lesson. After {LESSON_CAP} lesson questions, you take a quiz.
+            </p>
+            {step.to.includes("/lesson") && (
+              <a class="btn primary" href={step.to}>
+                {step.label}
+              </a>
+            )}
+          </>
+        )}
       </section>
 
       {!locked && (
         <section class="card">
-          <h2>Practice</h2>
-          <ReadinessMeter recent={up?.recent ?? []} />
-          <p class="muted">
-            Get {READY_WINDOW - 1} of your last {READY_WINDOW} right, including some harder ones, to unlock the unit check. Pass the check
-            with {CHECK_PASS}/10 to master the unit.
-          </p>
+          <h2>{byLesson ? "Quiz" : "Practice"}</h2>
+          {byLesson ? (
+            <p class="muted">
+              10 questions from the lessons you've worked on. Pass every lesson, then get {QUIZ_PASS}/10 on a quiz to unlock the unit check. Pass the
+              check with {CHECK_PASS}/10 to master the unit.
+            </p>
+          ) : (
+            <>
+              <ReadinessMeter recent={up?.recent ?? []} />
+              <p class="muted">
+                Get {READY_WINDOW - 1} of your last {READY_WINDOW} right, including some harder ones, to unlock the unit check. Pass the check
+                with {CHECK_PASS}/10 to master the unit.
+              </p>
+            </>
+          )}
           <div class="row">
-            <a class={`btn ${step.to.endsWith("practice") ? "primary" : ""}`} href={href("unit", unit.id, "practice")}>
-              Practice
-            </a>
+            {canQuiz ? (
+              <a class={`btn ${step.to.endsWith("practice") ? "primary" : ""}`} href={href("unit", unit.id, "practice")}>
+                {byLesson ? "Take a quiz" : "Practice"}
+              </a>
+            ) : (
+              <button class="btn" disabled title="Start a lesson first">
+                Quiz 🔒
+              </button>
+            )}
             {ready || status === "mastered" ? (
               <a class={`btn ${step.to.endsWith("check") ? "primary" : ""}`} href={href("unit", unit.id, "check")}>
                 {status === "mastered" ? "Retake unit check" : "Take the unit check"}

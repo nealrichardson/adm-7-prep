@@ -85,6 +85,15 @@ Units with several standards still need 20 authored problems *per standard*.
 
 ## Learning loop
 
+**Changed after the first beta test (December 2026).** Units are now taught lesson by lesson. Unit 4 works this way; Unit 5 still uses the original flow described below until the new one has been tried.
+- Each lesson card is followed by questions. Three right in a row passes the lesson and opens the next one.
+- After 10 lesson questions, or once every lesson is passed, comes a 10-question quiz on all the lessons seen so far in the unit. A run of right answers carries over the quiz.
+- Passing every lesson and then scoring at least 9 of 10 on a quiz unlocks the unit check, which works as before.
+- Every correct answer earns XP, including in lessons and when repeating a passed lesson.
+- Every practice session or quiz is 10 questions and ends with a summary page.
+
+The original flow:
+
 ```
 Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶ Mixed review quiz ─▶ next unit
                   ▲                │ wrong answer ⇒ show correct answer + explanation

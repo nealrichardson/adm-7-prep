@@ -4,9 +4,9 @@
  * never runs out and unit checks can always be made of never-seen problems.
  */
 import type { State } from "../storage/schema";
-import type { Difficulty, Generator, Problem, Rng, StandardCode, UnitContent } from "./types";
+import type { Difficulty, Generator, LessonCard, Problem, Rng, StandardCode, UnitContent } from "./types";
 import { makeRng } from "./rng";
-import { CHECK_LENGTH, REVIEW_LENGTH, targetDifficulty, unitProgress } from "./progress";
+import { CHECK_LENGTH, PRACTICE_LENGTH, REVIEW_LENGTH, targetDifficulty, unitProgress } from "./progress";
 import { daysBetween, type Day } from "./dates";
 
 export type SchedUnit = { id: number; standards: StandardCode[]; content: UnitContent };
@@ -101,6 +101,39 @@ export function pickPractice(
   if (ranked.length > 0) return ranked[0]!;
   // Every authored problem for this standard is in the avoid list: fall back to anything.
   return freshGenerated(rng, gens) ?? rng.pick(unit.content.problems);
+}
+
+/** Difficulty mix for a 10-question lesson quiz: easier than the unit check. */
+const QUIZ_DOK: Difficulty[] = [1, 2, 1, 2, 1, 2, 1, 2, 2, 2];
+
+/** 10 different problems spread evenly across the given lessons, unseen ones first. */
+export function pickQuiz(state: State, unit: SchedUnit, cards: LessonCard[], rng: Rng): Problem[] {
+  const chosen: Problem[] = [];
+  const prompts = new Set<string>();
+  const order = rng.shuffle(cards);
+  for (let i = 0; i < PRACTICE_LENGTH; i++) {
+    const practice = order[i % order.length]!.practice!;
+    const difficulty = QUIZ_DOK[i]!;
+    const authored = unit.content.problems.filter((p) => practice.quiz.includes(p.id) && !prompts.has(p.prompt));
+    const unseen = authored.filter((p) => seenCount(state, p.id) === 0);
+    const generated = () => {
+      for (let tries = 0; tries < 20; tries++) {
+        const g = freshGenerated(rng, practice.generators, difficulty);
+        if (g && !prompts.has(g.prompt)) return g;
+      }
+      return null;
+    };
+    // Half from generators where there are any, to save unseen problems for the unit check.
+    const preferGenerated = unseen.length === 0 || rng.next() < 0.5;
+    const p =
+      (preferGenerated ? generated() : null) ??
+      rankAuthored(state, rng, unseen.length ? unseen : authored, difficulty)[0] ??
+      generated() ??
+      rng.pick(unit.content.problems);
+    prompts.add(p.prompt);
+    chosen.push(p);
+  }
+  return rng.shuffle(chosen);
 }
 
 /** DOK mix for a 10-question check: 3 × DOK1, 6 × DOK2, 1 × DOK3. */
