@@ -15,6 +15,9 @@ function simplestRatio(rng: Rng, hi: number): [number, number] {
 /** 38.5 → "38.50", 40 → "40". Amounts are always whole cents. */
 const cents = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2));
 
+/** "a 7%", but "an 8%", "an 11%", "an 18%". */
+const aPercent = (n: number) => `${n === 8 || n === 11 || n === 18 ? "an" : "a"} ${n}%`;
+
 /** 2400 → "2,400". */
 const commas = (n: number) => n.toLocaleString("en-US");
 
@@ -23,11 +26,11 @@ export const shareInRatio: Generator = {
   id: "7.RP.3:share-in-ratio",
   standard: "NC.7.RP.3",
   make(rng) {
-    const [place, first, second] = rng.pick([
-      ["A bakery tray", "muffins", "scones"],
-      ["A bin", "footballs", "soccer balls"],
-      ["A garden", "tulips", "daffodils"],
-      ["A drawer", "forks", "spoons"],
+    const [place, first, second, together] = rng.pick([
+      ["A bakery case has", "muffins", "scones", "baked goods"],
+      ["A sports shed has", "footballs", "soccer balls", "balls"],
+      ["A garden has", "tulips", "daffodils", "flowers"],
+      ["A cafeteria bin has", "forks", "spoons", "utensils"],
     ] as const);
     const [a, b] = simplestRatio(rng, 7);
     const groups = rng.int(3, 12);
@@ -40,10 +43,10 @@ export const shareInRatio: Generator = {
       type: "numeric",
       calculator: false,
       difficulty: 1,
-      prompt: md`${place} holds only ${first} and ${second}. The ratio of ${first} to ${second} is ${a} to ${b}. There are ${total} items in all. How many ${wanted} are there?`,
+      prompt: md`${place} only ${first} and ${second}. The ratio of ${first} to ${second} is ${a} to ${b}. There are ${total} ${together} in all. How many ${wanted} are there?`,
       unit: wanted,
       answer: String(part * groups),
-      explanation: md`One group has \(${a} + ${b} = ${a + b}\) items. The number of groups is \(${total} \div ${a + b} = ${groups}\). Each group has ${part} ${wanted}, so there are \(${groups} \times ${part} = ${part * groups}\) ${wanted}.`,
+      explanation: md`One group has \(${a} + ${b} = ${a + b}\) ${together}. The number of groups is \(${total} \div ${a + b} = ${groups}\). Each group has ${part} ${wanted}, so there are \(${groups} \times ${part} = ${part * groups}\) ${wanted}.`,
     };
   },
 };
@@ -57,7 +60,7 @@ export const chainedRatio: Generator = {
       ["An orchard has", "apple trees", "pear trees", "plum trees"],
       ["A farm has", "goats", "sheep", "chickens"],
       ["An art room has", "paintbrushes", "markers", "crayons"],
-      ["A toy chest has", "puzzles", "dolls", "blocks"],
+      ["A toy store has", "puzzles", "dolls", "blocks"],
     ] as const);
     let [a, b] = simplestRatio(rng, 6);
     let [m, c] = simplestRatio(rng, 6);
@@ -111,7 +114,7 @@ export const percentMoney: Generator = {
       const job = rng.pick(["car", "furniture", "carpet", "computer"]);
       return {
         ...base,
-        prompt: md`A ${job} salesperson earns a ${rate}% commission. She sells $${commas(sales)} worth of goods. How much commission does she earn, in dollars?`,
+        prompt: md`A ${job} salesperson earns ${aPercent(rate)} commission. She sells $${commas(sales)} worth of goods. How much commission does she earn, in dollars?`,
         answer: String(pay),
         explanation: md`A commission is a percent **of the sales**: \(${sales} \times ${rate / 100} = ${pay}\). She earns $${commas(pay)}.`,
       };
@@ -152,7 +155,7 @@ const taxText = (price: number, rate: number, item: string): PercentText => [
 ];
 const tipText = (price: number, rate: number): PercentText => [
   rate,
-  md`A family's dinner costs $${price}. They leave a ${rate}% tip. What is the total cost with the tip, in dollars?`,
+  md`A family's dinner costs $${price}. They leave ${aPercent(rate)} tip. What is the total cost with the tip, in dollars?`,
   "They pay for the whole dinner plus the tip.",
 ];
 const markupText = (price: number, rate: number, item: string): PercentText => [
@@ -282,21 +285,26 @@ export const percentError: Generator = {
   id: "7.RP.3:percent-error",
   standard: "NC.7.RP.3",
   make(rng) {
-    let actual: number;
+    let size: number;
     let percent: number;
     do {
-      actual = 10 * rng.int(2, 60);
+      size = 10 * rng.int(2, 60);
       percent = rng.int(2, 40);
-    } while ((actual * percent) % 100 !== 0);
-    const off = (actual * percent) / 100;
+    } while ((size * percent) % 100 !== 0);
     const over = rng.next() < 0.5;
-    const guess = over ? actual + off : actual - off;
-    const prompt = rng.pick([
-      md`Rosa guesses that a jar holds ${guess} marbles. The jar really holds ${actual} marbles.`,
-      md`A park ranger estimates that a trail is ${guess} meters long. The actual length is ${actual} meters.`,
-      md`A coach predicts that ${guess} people will come to a game. The actual number is ${actual} people.`,
-      md`A cook estimates that a bag of rice weighs ${guess} grams. The actual weight is ${actual} grams.`,
+    const guessSize = (size * (over ? 100 + percent : 100 - percent)) / 100;
+    // Grams and meters are 10 times as big, so that no trail is 20 meters long
+    // and those estimates are round numbers.
+    const [scale, text] = rng.pick<[number, (guess: string, actual: string) => string]>([
+      [1, (g, a) => md`Rosa guesses that a jar holds ${g} marbles. The jar really holds ${a} marbles.`],
+      [10, (g, a) => md`A park ranger estimates that a trail is ${g} meters long. The actual length is ${a} meters.`],
+      [1, (g, a) => md`A coach predicts that ${g} people will come to a game. The actual number is ${a} people.`],
+      [10, (g, a) => md`A cook estimates that a bag of rice weighs ${g} grams. The actual weight is ${a} grams.`],
     ]);
+    const actual = size * scale;
+    const guess = guessSize * scale;
+    const off = Math.abs(guess - actual);
+    const prompt = text(commas(guess), commas(actual));
     return {
       standard: "NC.7.RP.3",
       type: "numeric",

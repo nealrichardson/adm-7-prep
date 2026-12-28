@@ -34,7 +34,7 @@ describe("unit 3 generators", () => {
   it("share-in-ratio", () => {
     recompute(shareInRatio, (prompt) => {
       const [first, , a, b, total, wanted] = read(
-        /ratio of (.+) to (.+) is (\d+) to (\d+)\. There are (\d+) items in all\. How many (.+) are there/,
+        /ratio of (.+) to (.+) is (\d+) to (\d+)\. There are (\d+) (?:baked goods|balls|flowers|utensils) in all\. How many (.+) are there/,
         prompt,
       );
       const share = Number(wanted === first ? a : b) / (Number(a) + Number(b));
@@ -90,9 +90,46 @@ describe("unit 3 generators", () => {
 
   it("percent-error", () => {
     recompute(percentError, (prompt) => {
-      const [guess, actual] = [...prompt.matchAll(/\d+/g)].map((m) => Number(m[0]));
+      const [guess, actual] = [...prompt.matchAll(/\d[\d,]*/g)].map((m) => toNumber(m[0]));
       return (Math.abs(guess! - actual!) / actual!) * 100;
     });
+  });
+
+  it("percent-error uses realistic sizes and round estimates for grams and meters", () => {
+    let measured = 0;
+    for (const seed of SEEDS) {
+      const { prompt } = makeGenerated(percentError, seed);
+      if (!/grams|meters/.test(prompt)) continue;
+      measured++;
+      const [guess, actual] = [...prompt.matchAll(/\d[\d,]*/g)].map((m) => toNumber(m[0]));
+      expect(actual, prompt).toBeGreaterThanOrEqual(200);
+      expect(guess! % 10, prompt).toBe(0);
+    }
+    expect(measured).toBeGreaterThan(0);
+  });
+
+  it("share-in-ratio names what is being counted", () => {
+    const nouns = { muffins: "baked goods", footballs: "balls", tulips: "flowers", forks: "utensils" };
+    const seen = new Set<string>();
+    for (const seed of SEEDS) {
+      const { prompt } = makeGenerated(shareInRatio, seed);
+      const [first, noun] = read(/has only (.+) and .+ There are \d+ (.+) in all\./, prompt);
+      expect(noun, prompt).toBe(nouns[first as keyof typeof nouns]);
+      seen.add(first!);
+    }
+    expect(seen.size).toBe(4);
+  });
+
+  it("percent-money writes \"an\" before 8%, 11% and 18%", () => {
+    const seen = new Set<string>();
+    for (const seed of SEEDS) {
+      const { prompt } = makeGenerated(percentMoney, seed);
+      const m = /\b(an?) (\d+)% (?:tip|commission)/.exec(prompt);
+      if (!m) continue;
+      expect(m[1], prompt).toBe(["8", "11", "18"].includes(m[2]!) ? "an" : "a");
+      seen.add(m[2]!);
+    }
+    for (const rate of ["7", "8", "11", "12", "15", "18"]) expect(seen).toContain(rate);
   });
 
   it("percent-change has exactly one correct choice, in order, with the right word", () => {

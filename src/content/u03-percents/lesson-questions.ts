@@ -29,10 +29,10 @@ export const ratios: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`Every box holds 6 trays. Every 3 trays hold 10 rolls. How many boxes are needed for 80 rolls?`,
-    unit: "boxes",
+    prompt: md`At a banquet, there are 6 guests at every table. The kitchen bakes 10 rolls for every 3 guests. It bakes 80 rolls. How many tables are there?`,
+    unit: "tables",
     answer: "4",
-    explanation: md`First find the trays: \(80 \div 10 = 8\) groups of 3 trays, which is 24 trays. Then find the boxes: \(24 \div 6 = 4\).`,
+    explanation: md`First find the guests: \(80 \div 10 = 8\) groups of 3 guests, which is 24 guests. Then find the tables: \(24 \div 6 = 4\).`,
   },
   {
     type: "mc",
@@ -123,7 +123,7 @@ export const percentsOfMoney: LessonQuestion[] = [
 export const percentChanges: LessonQuestion[] = [
   {
     type: "mc",
-    prompt: md`The number of ducks on a pond went from 50 to 40. Which fraction shows the percent decrease?`,
+    prompt: md`The number of ducks on a pond went from 50 to 40. Which fraction is equal to the percent decrease?`,
     choices: [md`\(\tfrac{10}{50}\)`, md`\(\tfrac{10}{40}\)`, md`\(\tfrac{40}{50}\)`, md`\(\tfrac{50}{40}\)`],
     answer: "A",
     explanation: md`The change is 10 and the starting number is 50: \(\tfrac{10}{50} = 20\%\).`,

@@ -173,7 +173,7 @@ What is the sale price of the scooter, in dollars?`,
     id: "7.RP.3-12",
     standard: "NC.7.RP.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Miguel estimates that there are 230 jelly beans in a jar. The jar actually has 250 jelly beans. What is the percent error of his estimate?`,
     choices: [md`8%`, md`8.7%`, md`20%`, md`92%`],
@@ -263,7 +263,7 @@ Which statement is true?`,
     id: "7.RP.3-17",
     standard: "NC.7.RP.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Omar works at a mattress store.
 
@@ -295,7 +295,7 @@ This week, Omar sold $5,600 worth of mattresses. How much did he earn in all thi
     id: "7.RP.3-19",
     standard: "NC.7.RP.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 3,
     prompt: md`A flower shop has only roses, tulips, and daisies.
 
