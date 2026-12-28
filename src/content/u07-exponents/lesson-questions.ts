@@ -62,7 +62,7 @@ export const dividing: LessonQuestion[] = [
     prompt: md`Which power is equal to \(\dfrac{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}{2 \cdot 2}\)?`,
     choices: [md`\(1^4\)`, md`\(2^2\)`, md`\(2^3\)`, md`\(2^4\)`],
     answer: "D",
-    explanation: md`There are 6 twos on top and 2 on the bottom. Two pairs cancel, so 4 twos are left on top: \(2^4\).`,
+    explanation: md`There are 6 twos on top and 2 on the bottom. Each 2 on the bottom cancels one 2 on the top, so 4 twos are left on top: \(2^4\).`,
     distractorNotes: {
       A: md`The factors that are left on top are twos, not ones.`,
       B: md`This counts the twos that **cancel**. Count the twos that are left.`,
@@ -149,9 +149,9 @@ export const zeroAndNegative: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`What is the value of \(2^{\ng 4}\)?`,
-    answer: "1/16",
-    explanation: md`\(2^{\ng 4} = \dfrac{1}{2^4} = \dfrac{1}{16}\).`,
+    prompt: md`What is the value of \(3^{\ng 3}\)?`,
+    answer: "1/27",
+    explanation: md`\(3^{\ng 3} = \dfrac{1}{3^3} = \dfrac{1}{27}\).`,
   },
   {
     type: "mc",

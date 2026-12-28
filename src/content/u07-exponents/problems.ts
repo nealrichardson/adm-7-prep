@@ -104,17 +104,17 @@ export const problems: Problem[] = [
     difficulty: 2,
     prompt: md`Priya is saving video clips on a memory card.
 
-- The memory card has \(2^{34}\) bytes of free space.
+- The memory card has \(2^{37}\) bytes of free space.
 - Each video clip uses \(2^{26}\) bytes.
 
 How many video clips can Priya save on the memory card?`,
-    choices: [md`8 clips`, md`16 clips`, md`64 clips`, md`256 clips`],
+    choices: [md`11 clips`, md`22 clips`, md`121 clips`, md`2,048 clips`],
     answer: "D",
-    explanation: md`Divide the free space by the size of one clip: \(\dfrac{2^{34}}{2^{26}} = 2^{34 - 26} = 2^8 = 256\) clips.`,
+    explanation: md`Divide the free space by the size of one clip: \(\dfrac{2^{37}}{2^{26}} = 2^{37 - 26} = 2^{11} = 2{,}048\) clips.`,
     distractorNotes: {
-      A: md`8 is the **exponent** in the answer. The number of clips is \(2^8\).`,
-      B: md`This multiplies 2 by 8. The number of clips is \(2^8\), which is 8 twos multiplied together.`,
-      C: md`This finds \(8^2\). The base is 2 and the exponent is 8.`,
+      A: md`11 is the **exponent** in the answer. The number of clips is \(2^{11}\).`,
+      B: md`This multiplies 2 by 11. The number of clips is \(2^{11}\), which is 11 twos multiplied together.`,
+      C: md`This finds \(11^2\). The base is 2 and the exponent is 11.`,
     },
   },
   {
@@ -125,9 +125,9 @@ How many video clips can Priya save on the memory card?`,
     difficulty: 2,
     prompt: md`What value of \(n\) makes the equation true?
 
-\[\frac{4^{11}}{4^n} = 4^5\]`,
+\[\frac{4^{11}}{4^n} = 1{,}024\]`,
     answer: "6",
-    explanation: md`To divide powers, subtract the exponents. So \(11 - n = 5\), which means \(n = 6\). Check: \(\dfrac{4^{11}}{4^6} = 4^{11 - 6} = 4^5\). ✓`,
+    explanation: md`Write 1,024 as a power of 4: \(4^5 = 1{,}024\). To divide powers, subtract the exponents. So \(11 - n = 5\), which means \(n = 6\). Check: \(\dfrac{4^{11}}{4^6} = 4^{11 - 6} = 4^5 = 1{,}024\). ✓`,
   },
   {
     id: "8.EE.1-09",
@@ -244,7 +244,7 @@ How many video clips can Priya save on the memory card?`,
     id: "8.EE.1-17",
     standard: "NC.8.EE.1",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Mateo folds a sheet of paper in half again and again.
 
@@ -295,8 +295,8 @@ What is the thickness of the folded paper?`,
     difficulty: 3,
     prompt: md`What value of \(n\) makes the equation true?
 
-\[\frac{(3^n)^2}{3^{\ng 4}} = 3^{10}\]`,
+\[\frac{(3^n)^2}{3^{\ng 4}} = 59{,}049\]`,
     answer: "3",
-    explanation: md`On top, multiply the exponents: \((3^n)^2 = 3^{2n}\). To divide, subtract the exponents: \(2n - (\ng 4) = 2n + 4\). This has to equal 10, so \(2n = 6\) and \(n = 3\). Check: \(\dfrac{(3^3)^2}{3^{\ng 4}} = \dfrac{3^6}{3^{\ng 4}} = 3^{6 + 4} = 3^{10}\). ✓`,
+    explanation: md`Write 59,049 as a power of 3: \(3^{10} = 59{,}049\). On top, multiply the exponents: \((3^n)^2 = 3^{2n}\). To divide, subtract the exponents: \(2n - (\ng 4) = 2n + 4\). This has to equal 10, so \(2n = 6\) and \(n = 3\). Check: \(\dfrac{(3^3)^2}{3^{\ng 4}} = \dfrac{3^6}{3^{\ng 4}} = 3^{6 + 4} = 3^{10} = 59{,}049\). ✓`,
   },
 ];
