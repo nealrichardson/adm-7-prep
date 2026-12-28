@@ -1,4 +1,5 @@
 import type { StandardCode, UnitContent } from "../engine/types";
+import { unit01 } from "./u01-rational-numbers";
 import { unit02 } from "./u02-ratios-proportions";
 import { unit03 } from "./u03-percents";
 import { unit04 } from "./u04-linear-expressions";
@@ -70,6 +71,7 @@ export const UNIT_META: UnitMeta[] = [
 
 /** Units that have content written. Add new units here as they are authored. */
 export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
+  1: unit01,
   2: unit02,
   3: unit03,
   4: unit04,
@@ -112,6 +114,9 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.SP.5": "Probability as a number from 0 to 1",
   "NC.7.SP.6": "Relative frequency & predicting counts",
   "NC.7.SP.8": "Probability of compound events",
+  "NC.7.NS.1": "Add & subtract rational numbers",
+  "NC.7.NS.2": "Multiply & divide rational numbers",
+  "NC.7.NS.3": "Real-world problems with rational numbers",
 };
 
 export function shortCode(code: StandardCode): string {
