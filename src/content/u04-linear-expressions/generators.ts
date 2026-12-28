@@ -1,5 +1,5 @@
 import type { Generator, Rng } from "../../engine/types";
-import { linear, mcFields, md, num, type Option } from "../helpers";
+import { linear, mcFields, md, num } from "../helpers";
 
 const nonZero = (rng: Rng, lo: number, hi: number) => {
   let n = 0;
@@ -7,8 +7,8 @@ const nonZero = (rng: Rng, lo: number, hi: number) => {
   return n;
 };
 
-/** Sort key so options appear in order of coefficient, then constant. */
-const key = (a: number, b: number) => a * 1000 + b;
+type Choice = { text: string };
+type Distractor = Choice & { note: string };
 
 /** "a + b" as LaTeX with the second number in parentheses if negative. */
 const sum = (a: number, b: number) => `${num(a)} + ${b < 0 ? `(${num(b)})` : b}`;
@@ -16,10 +16,18 @@ const sum = (a: number, b: number) => `${num(a)} + ${b < 0 ? `(${num(b)})` : b}`
 /** " + 4x" / " - x" for appending a term to an expression. */
 const xTerm = (c: number) => ` ${c < 0 ? "-" : "+"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}x`;
 
-/** Options must be distinct; returns null on a collision (caller retries). */
-function tryMc(correct: Omit<Option, "note">, distractors: Option[]) {
+/**
+ * Build the choices in random order. (Numeric choices go in order, but these are
+ * expressions, and sorting them made the answer's position easy to guess.)
+ * Returns null if two choices are equal (caller retries).
+ */
+function tryMc(rng: Rng, correct: Choice, distractors: Distractor[]) {
+  const [first, ...rest] = rng.shuffle([0, 1, 2, 3]);
   try {
-    return mcFields(correct, distractors);
+    return mcFields(
+      { ...correct, key: first! },
+      distractors.map((d, i) => ({ ...d, key: rest[i]! })),
+    );
   } catch {
     return null;
   }
@@ -40,20 +48,17 @@ export const combineLikeTerms: Generator = {
       const signSlip = a - c; // added the subtracted x-term
       if (A === 0 || B === 0 || A + B === 0) continue;
 
-      const fields = tryMc({ text: md`\(${linear(A, B)}\)`, key: key(A, B) }, [
+      const fields = tryMc(rng, { text: md`\(${linear(A, B)}\)` }, [
         {
           text: md`\(${linear(signSlip, B)}\)`,
-          key: key(signSlip, B),
           note: md`The minus sign belongs to \(${linear(-c, 0)}\), so it is subtracted: \(${a}x - ${linear(-c, 0)} = ${linear(A, 0)}\).`,
         },
         {
           text: md`\(${linear(A, b - d)}\)`,
-          key: key(A, b - d),
           note: md`Check the constants: \(${sum(b, d)} = ${num(B)}\).`,
         },
         {
           text: md`\(${linear(A + B, 0)}\)`,
-          key: key(A + B, 0),
           note: md`\(x\)-terms and constants aren't like terms, so they can't be combined into one term.`,
         },
       ]);
@@ -89,23 +94,20 @@ export const distributeAndCombine: Generator = {
       const kx = md`(${num(k)})(${linear(a, 0)})`;
       const kb = md`(${num(k)})(${num(b)})`;
       // Third distractor: a sign error when a negative is involved, otherwise adding instead of multiplying.
-      const third: Option =
+      const third: Distractor =
         k < 0 || b < 0
-          ? { text: md`\(${linear(A, -B)}\)`, key: key(A, -B), note: md`Watch the sign: \(${kb} = ${num(B)}\).` }
+          ? { text: md`\(${linear(A, -B)}\)`, note: md`Watch the sign: \(${kb} = ${num(B)}\).` }
           : {
               text: md`\(${linear(A, k + b)}\)`,
-              key: key(A, k + b),
               note: md`Multiply, don't add: \(${kb} = ${num(B)}\).`,
             };
-      const fields = tryMc({ text: md`\(${linear(A, B)}\)`, key: key(A, B) }, [
+      const fields = tryMc(rng, { text: md`\(${linear(A, B)}\)` }, [
         {
           text: md`\(${linear(A, b)}\)`,
-          key: key(A, b),
           note: md`The number outside multiplies **every** term inside the parentheses, including \(${num(b)}\).`,
         },
         {
           text: md`\(${linear(forgotX, B)}\)`,
-          key: key(forgotX, B),
           note: md`The number outside multiplies the \(x\)-term too: \(${kx} = ${linear(k * a, 0)}\).`,
         },
         third,
@@ -124,17 +126,6 @@ export const distributeAndCombine: Generator = {
   },
 };
 
-/**
- * Like tryMc, but lists the choices in ascending or descending order at random
- * (the real test does both), so the answer's position can't be guessed from
- * the kind of mistake each choice shows.
- */
-function tryMcEitherOrder(rng: Rng, correct: Omit<Option, "note">, distractors: Option[]) {
-  const dir = rng.next() < 0.5 ? 1 : -1;
-  const flip = <T extends { key: number }>(o: T): T => ({ ...o, key: dir * o.key });
-  return tryMc(flip(correct), distractors.map(flip));
-}
-
 /** k(ax + b) → distribute only, nothing to combine. DOK 1. */
 export const distribute: Generator = {
   id: "7.EE.1:distribute",
@@ -150,23 +141,20 @@ export const distribute: Generator = {
       const kx = md`(${num(k)})(${linear(a, 0)})`;
       const kb = md`(${num(k)})(${num(b)})`;
       // Third distractor: a sign error when a negative is involved, otherwise adding instead of multiplying.
-      const third: Option =
+      const third: Distractor =
         k < 0 || b < 0
-          ? { text: md`\(${linear(A, -B)}\)`, key: key(A, -B), note: md`Watch the sign: \(${kb} = ${num(B)}\).` }
+          ? { text: md`\(${linear(A, -B)}\)`, note: md`Watch the sign: \(${kb} = ${num(B)}\).` }
           : {
               text: md`\(${linear(A, k + b)}\)`,
-              key: key(A, k + b),
               note: md`This adds \(${k} + ${b}\). Multiply instead: \(${kb} = ${num(B)}\).`,
             };
-      const fields = tryMcEitherOrder(rng, { text: md`\(${linear(A, B)}\)`, key: key(A, B) }, [
+      const fields = tryMc(rng, { text: md`\(${linear(A, B)}\)` }, [
         {
           text: md`\(${linear(A, b)}\)`,
-          key: key(A, b),
           note: md`The number outside multiplies **every** term inside the parentheses, including \(${num(b)}\).`,
         },
         {
           text: md`\(${linear(a, B)}\)`,
-          key: key(a, B),
           note: md`The number outside multiplies the \(x\)-term too: \(${kx} = ${linear(A, 0)}\).`,
         },
         third,
@@ -204,31 +192,27 @@ export const subtractExpressions: Generator = {
       const flipX = md`\(${ax} - ${cx} = ${linear(A, 0)}\)`;
       const flipD =
         d < 0 ? md`subtracting \(${num(d)}\) means adding ${-d}` : md`the ${d} is subtracted, not added`;
-      const distractors: Option[] = [
+      const distractors: Distractor[] = [
         {
           text: md`\(${linear(A, b + d)}\)`,
-          key: key(A, b + d),
           note: md`The minus sign applies to **both** terms in the second parentheses, so ${flipD}.`,
         },
         {
           text: md`\(${linear(a + c, B)}\)`,
-          key: key(a + c, B),
           note: md`The minus sign applies to \(${cx}\) too: ${flipX}.`,
         },
         {
           text: md`\(${linear(a + c, b + d)}\)`,
-          key: key(a + c, b + d),
           note: md`This adds the two expressions. The minus sign flips every sign in the second parentheses.`,
         },
         {
           text: md`\(${linear(-A, -B)}\)`,
-          key: key(-A, -B),
           note: md`This subtracts in the wrong order. Start with \(${linear(a, b)}\) and take away \(${linear(c, d)}\).`,
         },
       ];
-      const fields = tryMcEitherOrder(
+      const fields = tryMc(
         rng,
-        { text: md`\(${linear(A, B)}\)`, key: key(A, B) },
+        { text: md`\(${linear(A, B)}\)` },
         rng.shuffle(distractors).slice(0, 3),
       );
       if (!fields) continue;
@@ -266,12 +250,11 @@ export const factorGcf: Generator = {
 
       const factored = (f: number, p: number, q: number) => ({
         text: md`\(${f}(${linear(p, q)})\)`,
-        key: f * 1e6 + key(p, q),
       });
       const smaller = [2, 3].filter((f) => f < g && g % f === 0);
       const askGreatest = smaller.length > 0 && rng.next() < 0.5;
 
-      const mistakes: Option[] = [
+      const mistakes: Distractor[] = [
         {
           ...factored(g, m, Q),
           note: md`The ${Math.abs(Q)} has to be divided by ${g} too. Expanding this gives \(${linear(P, g * Q)}\).`,
@@ -299,7 +282,7 @@ export const factorGcf: Generator = {
           note: md`This is equivalent, but ${f} is not the ***greatest*** common factor. The terms inside still share a factor of ${g / f}.`,
         };
       }
-      const fields = tryMcEitherOrder(rng, factored(g, m, n), distractors);
+      const fields = tryMc(rng, factored(g, m, n), distractors);
       if (!fields) continue;
       const expr = linear(P, Q);
       return {

@@ -37,7 +37,7 @@ Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Ea
   - stock phrasings ("Which expression is equivalent to…?");
   - emphasis in `***bold italic***`;
   - units in every multiple-choice choice;
-  - numeric choices in numeric order.
+  - numeric choices in numeric order (generators whose choices are expressions shuffle them instead).
 - Mix of difficulty: about 30% DOK 1, 60% DOK 2, 10% DOK 3.
 - Set `calculator: true` only where a calculator genuinely helps: money to the cent, awkward percents or decimals, or rounded answers. Simplifying with easy numbers, writing an expression, and arithmetic with friendly numbers are `calculator: false`. If a unit needs more calculator problems, make the numbers awkward instead of just setting the flag.
 - Every multiple-choice distractor must come from a specific, nameable mistake, and its `distractorNotes` entry says what the mistake is. Every problem has a step-by-step `explanation`.

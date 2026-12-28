@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distribute, factorGcf, generators, subtractExpressions } from "../src/content/u04-linear-expressions/generators";
+import { generators } from "../src/content/u04-linear-expressions/generators";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS } from "../src/engine/types";
 
@@ -39,15 +39,12 @@ describe("unit 4 generators", () => {
     }
   });
 
-  it.each([distribute, subtractExpressions, factorGcf].map((g) => [g.id, g] as const))(
-    "%s doesn't favor one answer position",
-    (_, g) => {
-      const answers = Array.from({ length: 2000 }, (_, i) => makeGenerated(g, i + 1).answer);
-      for (const l of LETTERS) {
-        const share = answers.filter((a) => a === l).length / answers.length;
-        expect(share, l).toBeGreaterThan(0);
-        expect(share, l).toBeLessThan(0.5);
-      }
-    },
-  );
+  it.each(generators.map((g) => [g.id, g] as const))("%s puts the answer in each position about equally often", (_, g) => {
+    const answers = Array.from({ length: 2000 }, (_, i) => makeGenerated(g, i + 1).answer);
+    for (const l of LETTERS) {
+      const share = answers.filter((a) => a === l).length / answers.length;
+      expect(share, l).toBeGreaterThan(0.2);
+      expect(share, l).toBeLessThan(0.3);
+    }
+  });
 });
