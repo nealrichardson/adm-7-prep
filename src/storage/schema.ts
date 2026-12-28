@@ -1,4 +1,5 @@
 import type { Day } from "../engine/dates";
+import type { ProblemReport } from "../engine/reports";
 import type { Difficulty, StandardCode } from "../engine/types";
 
 export const STORAGE_KEY = "adm7:v1";
@@ -57,6 +58,8 @@ export type State = {
   pendingReview: number | null;
   badges: Record<string, Day>;
   exams: { date: Day; score: number; byStandard: Partial<Record<StandardCode, [number, number]>> }[];
+  /** Questions the student flagged with "Report a problem", oldest first. */
+  reports: ProblemReport[];
   settings: {
     sound: boolean;
     dailyGoal: number;
@@ -78,6 +81,12 @@ export function defaultState(): State {
     pendingReview: null,
     badges: {},
     exams: [],
+    reports: [],
     settings: { sound: true, dailyGoal: 50, examTimer: false, showUnreviewed: false },
   };
+}
+
+/** "Reset all progress": keeps the settings, and the reports an adult may not have read yet. */
+export function resetProgress(state: State): State {
+  return { ...defaultState(), settings: state.settings, reports: state.reports };
 }

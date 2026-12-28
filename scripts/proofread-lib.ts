@@ -1,5 +1,6 @@
 /** Used by the proofread-unit skill: list a unit's questions without the key, and compare answers with it. */
 import { checkAnswer } from "../src/engine/checker";
+import { lessonQuestions } from "../src/engine/lessons";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS, type LessonQuestion, type Problem, type UnitContent } from "../src/engine/types";
 
@@ -12,9 +13,7 @@ export type Answers = Record<string, string | { answer: string; note?: string }>
 export function unitItems(content: UnitContent): Item[] {
   const ofProblem = (p: Problem): Item => ({ id: p.id, calculator: p.calculator, question: p });
   return [
-    ...content.cards.flatMap((c) =>
-      [...(c.check ? [c.check] : []), ...(c.practice?.questions ?? [])].map((question, i) => ({ id: `${c.id}/${i + 1}`, question })),
-    ),
+    ...content.cards.flatMap((c) => lessonQuestions(c).map((question) => ({ id: question.id, question }))),
     ...content.problems.map(ofProblem),
     ...content.generators.flatMap((g) =>
       Array.from({ length: GENERATOR_SAMPLES }, (_, i) => ofProblem(makeGenerated(g, 7919 * (i + 1)))),

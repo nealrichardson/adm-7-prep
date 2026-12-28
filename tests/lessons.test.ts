@@ -140,7 +140,7 @@ describe("choosing questions", () => {
     for (const card of [...cards, ...unit05.cards]) {
       const rng = makeRng(1);
       const qs = Array.from({ length: 10 }, (_, n) => pickLessonQuestion(card, n, rng));
-      expect(qs[0]).toBe(card.check);
+      expect(qs[0]).toEqual({ ...card.check, id: `${card.id}/1` });
       expect(new Set(qs.map((q) => q.prompt)).size, card.id).toBeGreaterThanOrEqual(9);
     }
   });

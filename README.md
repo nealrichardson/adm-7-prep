@@ -18,7 +18,9 @@ npm run dev     # then open the printed URL
 New units are marked "not reviewed" and are hidden in production builds. The `proofread-unit` skill checks them and turns them on (`/proofread-unit 4` in Claude Code). To review one yourself:
 
 1. Open **Settings → Review content** (`#/content-review`) to see every lesson card and problem, with its answer, explanation, and the reasoning behind each wrong choice.
-2. When a unit is right, set `reviewed: true` in `src/content/<unit>/index.ts`.
+2. Fix what you find, then run the skill to turn the unit on. It's the only thing that sets `reviewed: true`.
+
+Students can flag a question with **Report a problem**. The reports are saved in that browser, under **Settings → Reported problems**, where you can copy them.
 
 To try unreviewed units on a production build, turn on **Settings → Show unreviewed units**.
 

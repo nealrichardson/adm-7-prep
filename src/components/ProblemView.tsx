@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { checkAnswer, GRID_CHARS, GRID_MAX_LENGTH } from "../engine/checker";
 import { LETTERS, type Letter, type Problem } from "../engine/types";
 import { Md } from "./Md";
+import { ReportProblem } from "./ReportProblem";
 
 export type ProblemLike = Pick<
   Problem,
   "type" | "prompt" | "choices" | "answer" | "explanation" | "distractorNotes" | "unit" | "tolerance"
-> & { id?: string; calculator?: boolean };
+> & { id: string; calculator?: boolean };
 
 type Props = {
   problem: ProblemLike;
@@ -42,7 +43,7 @@ export function ProblemView({
 
   function submit() {
     if (!canSubmit) return;
-    const r = checkAnswer({ id: "?", standard: "NC.7.EE.1", difficulty: 1, calculator: false, ...problem }, input);
+    const r = checkAnswer({ standard: "NC.7.EE.1", difficulty: 1, calculator: false, ...problem }, input);
     if (r.status === "invalid") {
       setInvalid(r.message);
       return;
@@ -190,6 +191,7 @@ export function ProblemView({
           </button>
         </div>
       )}
+      <ReportProblem problem={problem} answer={input} />
     </div>
   );
 }

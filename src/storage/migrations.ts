@@ -19,6 +19,7 @@ export function migrate(raw: unknown): State {
     xp: { ...base.xp, ...s.xp },
     streak: { ...base.streak, ...s.streak },
     settings: { ...base.settings, ...s.settings },
+    reports: s.reports ?? [],
     units: Object.fromEntries(
       Object.entries(s.units ?? {}).map(([k, u]) => [
         k,

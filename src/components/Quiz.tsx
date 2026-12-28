@@ -2,6 +2,7 @@ import { useRef, useState } from "preact/hooks";
 import type { Problem } from "../engine/types";
 import { ProblemView } from "./ProblemView";
 import { Md } from "./Md";
+import { ReportProblem } from "./ReportProblem";
 import { shortCode } from "../content/units";
 import { LETTERS, type Letter } from "../engine/types";
 
@@ -94,6 +95,7 @@ export function ResultList({ results }: { results: QuizResult[] }) {
               </p>
             )}
             <Md text={p.explanation} />
+            <ReportProblem problem={p} answer={input} />
           </details>
         </li>
       ))}

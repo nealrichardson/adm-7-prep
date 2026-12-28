@@ -4,7 +4,7 @@ import { Md } from "../components/Md";
 import { LessonQuestions } from "../components/LessonQuestions";
 import { ProblemView } from "../components/ProblemView";
 import { localDay } from "../engine/dates";
-import { hasLessons, lessonOpen, lessonPassed } from "../engine/lessons";
+import { hasLessons, lessonOpen, lessonPassed, lessonQuestions } from "../engine/lessons";
 import { recordAnswer, unitProgress } from "../engine/progress";
 import { update } from "../storage/store";
 import type { State } from "../storage/schema";
@@ -132,7 +132,7 @@ function LessonCards({ state, unit, cardNum }: { state: State; unit: Unit; cardN
           <div class="eyebrow">Quick check</div>
           <ProblemView
             key={`${unit.id}-${i}`}
-            problem={card.check}
+            problem={lessonQuestions(card)[0]!}
             feedback
             onContinue={() => (last ? finish() : go(i + 2))}
             onAnswer={recordCheck}

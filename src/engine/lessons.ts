@@ -10,6 +10,7 @@
 import type { State, UnitProgress } from "../storage/schema";
 import type { Day } from "./dates";
 import { isReady, recordAnswer, unitProgress } from "./progress";
+import { makeGenerated } from "./scheduler";
 import type { LessonCard, LessonQuestion, Rng, UnitContent } from "./types";
 
 /** Right answers in a row needed to pass a lesson. */
@@ -89,15 +90,20 @@ export function lessonUnitStep(up: UnitProgress | undefined, cards: LessonCard[]
   return up.quizPassed ? { kind: "check" } : { kind: "quiz" };
 }
 
+/** A lesson's authored questions in order, `check` first. Their ids (`<lesson id>/<n>`) name them in problem reports. */
+export function lessonQuestions(card: LessonCard): (LessonQuestion & { id: string })[] {
+  return [...(card.check ? [card.check] : []), ...(card.practice?.questions ?? [])].map((q, i) => ({ ...q, id: `${card.id}/${i + 1}` }));
+}
+
 /**
  * The next question in a lesson, given how many the student has already
  * answered there. Authored questions come in order, alternating with generated
  * ones; then it's all generated, or the authored ones again.
  */
-export function pickLessonQuestion(card: LessonCard, asked: number, rng: Rng): LessonQuestion {
-  const authored = [...(card.check ? [card.check] : []), ...(card.practice?.questions ?? [])];
+export function pickLessonQuestion(card: LessonCard, asked: number, rng: Rng): LessonQuestion & { id: string } {
+  const authored = lessonQuestions(card);
   const generators = card.practice?.generators ?? [];
   if (generators.length === 0) return authored[asked % authored.length]!;
   if (asked % 2 === 0 && asked / 2 < authored.length) return authored[asked / 2]!;
-  return rng.pick(generators).make(rng);
+  return makeGenerated(rng.pick(generators), rng.int(1, 2 ** 31 - 1));
 }

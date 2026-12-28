@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { migrate } from "../src/storage/migrations";
-import { defaultState } from "../src/storage/schema";
+import { defaultState, resetProgress } from "../src/storage/schema";
 
 describe("migrate", () => {
   it("returns a fresh state for missing or corrupt data", () => {
@@ -36,9 +36,26 @@ describe("migrate", () => {
     };
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
+  it("adds an empty report list to older saves and keeps saved reports", () => {
+    expect(migrate({ schema: 1, currentUnit: 4 }).reports).toEqual([]);
+    const s = defaultState();
+    s.reports = [{ problemId: "7.EE.1-01", day: "2026-12-28", answer: "B", note: "typo", prompt: "p" }];
+    expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
+  });
   it("round-trips through JSON", () => {
     const s = defaultState();
     s.xp.total = 120;
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
+  });
+});
+
+describe("resetProgress", () => {
+  it("clears progress but keeps settings and unread reports", () => {
+    const s = defaultState();
+    s.xp.total = 120;
+    s.currentUnit = 7;
+    s.settings.dailyGoal = 80;
+    s.reports = [{ problemId: "7.EE.1-01", day: "2026-12-28", answer: "", note: "", prompt: "p" }];
+    expect(resetProgress(s)).toEqual({ ...defaultState(), settings: s.settings, reports: s.reports });
   });
 });

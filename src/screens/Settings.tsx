@@ -1,4 +1,6 @@
-import { defaultState, type State } from "../storage/schema";
+import { useState } from "preact/hooks";
+import { reportsText } from "../engine/reports";
+import { resetProgress, type State } from "../storage/schema";
 import { replaceState, update } from "../storage/store";
 import { href } from "../router";
 
@@ -32,7 +34,7 @@ export function Settings({ state }: { state: State }) {
         <label class="setting">
           <span>
             <strong>Show unreviewed units</strong>
-            <span class="muted">Units whose lessons and problems haven't been checked by an adult yet</span>
+            <span class="muted">Units whose lessons and problems haven't been proofread yet</span>
           </span>
           <input
             type="checkbox"
@@ -49,6 +51,7 @@ export function Settings({ state }: { state: State }) {
             Open
           </a>
         </div>
+        <Reports state={state} />
         <div class="setting">
           <span>
             <strong>Reset all progress</strong>
@@ -58,9 +61,7 @@ export function Settings({ state }: { state: State }) {
             class="btn danger"
             onClick={() => {
               if (confirm("Erase all progress on this browser? This can't be undone.")) {
-                const fresh = defaultState();
-                fresh.settings = state.settings;
-                replaceState(fresh);
+                replaceState(resetProgress(state));
                 location.hash = "#/";
               }
             }}
@@ -70,5 +71,53 @@ export function Settings({ state }: { state: State }) {
         </div>
       </section>
     </main>
+  );
+}
+
+/** Questions flagged with "Report a problem", with a button to copy them all. */
+function Reports({ state }: { state: State }) {
+  const { reports } = state;
+  const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(reportsText(reports));
+      setCopied("yes");
+    } catch {
+      setCopied("failed"); // The text below can still be selected by hand.
+    }
+  };
+
+  return (
+    <div class="reports">
+      <strong>Reported problems ({reports.length})</strong>
+      {reports.length === 0 ? (
+        <span class="muted">Questions flagged with "Report a problem" show up here.</span>
+      ) : (
+        <>
+          <pre>{reportsText(reports)}</pre>
+          <div class="row">
+            <button class="btn" onClick={copy}>
+              Copy all
+            </button>
+            <button
+              class="btn danger"
+              onClick={() => {
+                if (confirm("Delete all reported problems? Copy them first if you still need them.")) {
+                  update((s) => void (s.reports = []));
+                  setCopied(null);
+                }
+              }}
+            >
+              Clear
+            </button>
+            {copied && (
+              <span class="muted" role="status">
+                {copied === "yes" ? "Copied!" : "Couldn't copy. Select the text above instead."}
+              </span>
+            )}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
