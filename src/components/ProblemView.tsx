@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { checkAnswer, GRID_CHARS, GRID_MAX_LENGTH } from "../engine/checker";
 import { LETTERS, type Letter, type Problem } from "../engine/types";
 import { Md } from "./Md";
@@ -45,7 +45,8 @@ export function ProblemView({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const input = problem.type === "mc" ? (choice ?? "") : text;
-  useEffect(() => onInput?.(input), [input]);
+  // A layout effect, so a quick Enter right after typing can't move on before this has run.
+  useLayoutEffect(() => onInput?.(input), [input]);
   const canSubmit = input.trim() !== "" && !result;
 
   function submit() {

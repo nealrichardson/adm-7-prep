@@ -55,7 +55,7 @@ describe("migrate", () => {
   });
   it("gives saves from before badges and freezes what they had already earned", () => {
     const old = (streak: number, unit: object) =>
-      migrate({ schema: 1, streak: { current: streak, longest: 20, lastDay: "2026-12-27" }, units: { 4: { status: "mastered", ...unit } } });
+      migrate({ schema: 1, streak: { current: streak, longest: 20, lastDay: "2026-12-27" }, units: { 4: { status: "mastered", ...unit } } }, "2026-12-28");
     const s = old(8, {});
     expect(s.streak).toEqual({ current: 8, longest: 20, lastDay: "2026-12-27", freezes: 1 });
     expect(s).toMatchObject({ badges: {}, comebacks: 0, news: { badges: [], freeze: null }, answerRun: { current: 0, best: 0 } });
@@ -67,6 +67,10 @@ describe("migrate", () => {
     expect(old(0, { recent: recent(10, 10) }).answerRun.best).toBe(10);
     expect(old(0, { recent: recent(9, 10) }).answerRun.best).toBe(0);
     expect(old(0, { recent: recent(9, 9) }).answerRun.best).toBe(0);
+  });
+  it("gives no freezes for an old streak that had already ended", () => {
+    const freezes = (today: string) => migrate({ schema: 1, streak: { current: 14, longest: 14, lastDay: "2026-12-20" } }, today).streak.freezes;
+    expect(["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-28"].map(freezes)).toEqual([2, 2, 0, 0]);
   });
   it("keeps saved badges, freezes and unread news", () => {
     const s = defaultState();

@@ -194,6 +194,9 @@ export function finishExam(state: State, units: SchedUnit[], today: Day): number
   let xp = 0;
   for (const p of problems) {
     const right = isExamAnswerRight(exam, p);
+    // startExam counted it as seen already, and recordAnswer is about to count it again.
+    const pp = state.problems[p.id];
+    if (pp && pp.seen > 0) pp.seen -= 1;
     xp += recordAnswer(state, p, right, { mode: "exam", today });
     const tally = (record.byStandard[p.standard] ??= [0, 0]);
     tally[1] += 1;

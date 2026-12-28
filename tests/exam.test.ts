@@ -131,6 +131,14 @@ describe("pickExam", () => {
     expect([...counts.values()]).toEqual([15, 15, 15]);
   });
 
+  it("draws a shared standard's questions from both of its units", () => {
+    const shared = plainUnit(23, ["NC.8.G.3"], 1, 4);
+    shared.content.problems.forEach((p) => ((p.id = `u23-${p.id}`), (p.prompt = `unit 23: ${p.prompt}`)));
+    const all = both(pickExam(defaultState(), [plainUnit(22, ["NC.8.G.3"], 1, 4), shared], makeRng(9)));
+    expect(all).toHaveLength(8);
+    expect(all.filter((p) => p.id.startsWith("u23-"))).toHaveLength(4);
+  });
+
   it("asks at most one question per standard when there are more standards than questions", () => {
     const codes = Array.from({ length: 47 }, (_, i) => `NC.8.X.${i}` as StandardCode);
     const all = both(pickExam(defaultState(), codes.map((s, i) => plainUnit(i + 1, [s])), makeRng(8)));
@@ -248,6 +256,15 @@ describe("finishExam", () => {
       expect(s.standards[code]).toMatchObject({ correct: record.byStandard[code]![0], attempts: 15 });
     }
     expect(activeExam(s)).toBeNull();
+  });
+
+  it("counts each question as seen once, whether the exam is finished or thrown away", () => {
+    const s = started();
+    const ids = [...s.exam!.parts[1], ...s.exam!.parts[2]];
+    const seen = () => new Set(ids.map((id) => s.problems[id]!.seen));
+    expect(seen()).toEqual(new Set([1]));
+    finishExam(s, three, today);
+    expect(seen()).toEqual(new Set([1]));
   });
 
   it("can't be finished twice, or answered afterward", () => {
