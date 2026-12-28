@@ -141,7 +141,7 @@ export function checkLessonPractice(content: UnitContent, unit: UnitMeta): strin
 export function checkCards(cards: LessonCard[], unit: UnitMeta): string[] {
   const errors: string[] = [];
   if (new Set(cards.map((c) => c.id)).size !== cards.length) errors.push(`unit ${unit.id}: duplicate lesson card ids`);
-  const [lo, hi] = unit.reviewUnit ? [1, 2] : [2, 5];
+  const [lo, hi] = unit.reviewUnit ? [1, 3] : [2, 5];
   if (cards.length < lo || cards.length > hi) errors.push(`unit ${unit.id}: ${cards.length} lesson cards (want ${lo}–${hi})`);
   cards.forEach((c, i) => {
     const where = `unit ${unit.id} card ${i + 1}`;

@@ -16,6 +16,15 @@ const withPractice = (p: Partial<NonNullable<LessonCard["practice"]>>) => (c: Le
   practice: { ...c.practice!, ...p },
 });
 
+describe("number of lessons", () => {
+  const count = (n: number, reviewUnit: boolean) =>
+    checkCards(unit04.cards.slice(0, n), { ...meta, reviewUnit }).filter((e) => e.includes("lesson cards"));
+  it("is 1–3 in review units and 2–5 in others", () => {
+    expect([0, 1, 3, 4].map((n) => count(n, true).length)).toEqual([1, 0, 0, 1]);
+    expect([1, 2, 5].map((n) => count(n, false).length)).toEqual([1, 0, 0]);
+  });
+});
+
 describe("lesson rules in the validator", () => {
   const [first, , , , last] = unit04.cards;
 

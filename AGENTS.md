@@ -41,7 +41,7 @@ At the start of a session, run `roborev job list --open` and tell the user about
 
 ## Writing content
 
-Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Each unit also has 2–5 lesson cards (1–2 for review units) and, optionally, generators. The validator enforces the mechanics; you are responsible for the math.
+Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Each unit also has 2–5 lesson cards (1–3 for review units) and, optionally, generators. The validator enforces the mechanics; you are responsible for the math.
 
 - **Lessons.** Give every card a stable `id` and a `practice` block (see Units 4 and 5). A lesson needs `check` plus at least 3 easy, single-skill `questions` if it has a generator, or at least 9 if it doesn't. These are separate from the 20 per standard. `practice.quiz` lists the unit problems a student can do after that lesson, and each unit problem belongs to exactly one lesson.
 - Text is Markdown. Math goes in `\( … \)` or `\[ … \]`; `$` is **not** a math delimiter (write money as `$4.50`). Use the `md` tag (`String.raw`) so backslashes need no escaping.
