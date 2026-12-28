@@ -1,6 +1,6 @@
 import type { Unit } from "../content/units";
 import { shortCode, STANDARD_NAMES } from "../content/units";
-import { checkReady, hasLessons, LESSON_CAP, LESSON_PASS_RUN, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
+import { checkReady, hasLessons, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
 import { CHECK_PASS, READY_WINDOW } from "../engine/progress";
 import type { State } from "../storage/schema";
 import { href } from "../router";
@@ -71,17 +71,10 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
             );
           })}
         </ol>
-        {byLesson && !locked && status !== "mastered" && (
-          <>
-            <p class="muted">
-              Get {LESSON_PASS_RUN} right in a row to pass a lesson. After {LESSON_CAP} lesson questions, you take a quiz.
-            </p>
-            {step.to.includes("/lesson") && (
-              <a class="btn primary" href={step.to}>
-                {step.label}
-              </a>
-            )}
-          </>
+        {byLesson && !locked && step.to.includes("/lesson") && (
+          <a class="btn primary" href={step.to}>
+            {step.label}
+          </a>
         )}
       </section>
 

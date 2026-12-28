@@ -72,7 +72,12 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
         {repeating.current ? (
           <span class="eyebrow">Extra practice</span>
         ) : (
-          <span class="meter" role="img" aria-label={`${run} of ${LESSON_PASS_RUN} in a row`}>
+          <span
+            class="meter"
+            role="img"
+            aria-label={`${run} of ${LESSON_PASS_RUN} in a row`}
+            title={`Get ${LESSON_PASS_RUN} right in a row to pass this lesson. After ${LESSON_CAP} lesson questions, you take a quiz.`}
+          >
             {Array.from({ length: LESSON_PASS_RUN }, (_, i) => (
               <span class={`dot ${i < run ? "right" : ""}`} />
             ))}
