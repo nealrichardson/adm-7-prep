@@ -6,6 +6,7 @@ import { unit04 } from "./u04-linear-expressions";
 import { unit05 } from "./u05-multi-step-rational";
 import { unit06 } from "./u06-equations-inequalities";
 import { unit07 } from "./u07-exponents";
+import { unit08 } from "./u08-roots-irrationals";
 import { unit09 } from "./u09-scientific-notation";
 import { unit11 } from "./u11-linear-equations";
 import { unit17 } from "./u17-sampling";
@@ -78,6 +79,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   5: unit05,
   6: unit06,
   7: unit07,
+  8: unit08,
   9: unit09,
   11: unit11,
   17: unit17,
@@ -117,6 +119,9 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.NS.1": "Add & subtract rational numbers",
   "NC.7.NS.2": "Multiply & divide rational numbers",
   "NC.7.NS.3": "Real-world problems with rational numbers",
+  "NC.8.EE.2": "Square roots, cube roots & solving x² = p and x³ = p",
+  "NC.8.NS.1": "Rational & irrational numbers",
+  "NC.8.NS.2": "Estimating & comparing irrational numbers",
 };
 
 export function shortCode(code: StandardCode): string {
