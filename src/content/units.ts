@@ -10,6 +10,7 @@ import { unit08 } from "./u08-roots-irrationals";
 import { unit09 } from "./u09-scientific-notation";
 import { unit10 } from "./u10-scientific-notation-operations";
 import { unit11 } from "./u11-linear-equations";
+import { unit13 } from "./u13-building-triangles";
 import { unit17 } from "./u17-sampling";
 import { unit19 } from "./u19-probability";
 import { unit20 } from "./u20-probability-models";
@@ -84,6 +85,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   9: unit09,
   10: unit10,
   11: unit11,
+  13: unit13,
   17: unit17,
   19: unit19,
   20: unit20,
@@ -125,6 +127,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.NS.1": "Rational & irrational numbers",
   "NC.8.NS.2": "Estimating & comparing irrational numbers",
   "NC.8.EE.4": "Operations with scientific notation",
+  "NC.7.G.2": "Measures that make one, many, or no triangles",
 };
 
 export function shortCode(code: StandardCode): string {
