@@ -5,6 +5,7 @@ import { unit05 } from "./u05-multi-step-rational";
 import { unit07 } from "./u07-exponents";
 import { unit09 } from "./u09-scientific-notation";
 import { unit11 } from "./u11-linear-equations";
+import { unit20 } from "./u20-probability-models";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -70,6 +71,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   7: unit07,
   9: unit09,
   11: unit11,
+  20: unit20,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -91,6 +93,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.EE.1": "Use exponent rules to write equivalent expressions",
   "NC.8.EE.3": "Estimate & compare with powers of 10",
   "NC.8.EE.7": "Solve one-variable linear equations & inequalities",
+  "NC.7.SP.7": "Probability models: theory & experiment",
 };
 
 export function shortCode(code: StandardCode): string {
