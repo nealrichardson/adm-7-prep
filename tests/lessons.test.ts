@@ -55,20 +55,50 @@ describe("passing a lesson", () => {
 });
 
 describe("the cap and the quiz", () => {
-  it("sends the student to a quiz after 10 questions and keeps the run for afterwards", () => {
+  it("goes to the quiz when question 10 is a miss", () => {
+    const { up, answer } = setup();
+    for (let i = 0; i < 3; i++) answer(i, true, true, true);
+    answer(3, false);
+    expect(up().sinceQuiz).toBe(LESSON_CAP);
+    expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
+  });
+
+  it("goes to the quiz when question 10 passes the lesson", () => {
+    const { up, answer } = setup();
+    for (let i = 0; i < 2; i++) answer(i, true, true, true);
+    answer(2, false, true, true);
+    expect(lessonUnitStep(up(), cards)).toEqual({ kind: "lesson", index: 2 });
+    answer(2, true);
+    expect(up().sinceQuiz).toBe(LESSON_CAP);
+    expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
+  });
+
+  it("lets a run that is alive at question 10 end in a pass or a miss first", () => {
+    for (const [results, passed] of [[[true, true], true], [[false], false], [[true, false], false]] as const) {
+      const { s, up, answer } = setup();
+      for (let i = 0; i < 3; i++) answer(i, true, true, true);
+      answer(3, true); // question 10
+      for (const r of results) {
+        expect(lessonUnitStep(up(), cards)).toEqual({ kind: "lesson", index: 3 });
+        answer(3, r);
+      }
+      expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
+      finishQuiz(s, unit, 10);
+      expect(lessonUnitStep(up(), cards)).toEqual({ kind: "lesson", index: passed ? 4 : 3 });
+      expect(up().lessons[cards[3]!.id]).toMatchObject({ passed, run: passed ? 3 : 0 });
+    }
+  });
+
+  it("quizzes the lessons seen, and a perfect score doesn't skip the rest", () => {
     const { s, up, answer } = setup();
     for (let i = 0; i < 3; i++) answer(i, true, true, true);
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "lesson", index: 3 });
-    answer(3, true);
-    expect(up().sinceQuiz).toBe(LESSON_CAP);
-    expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
+    answer(3, false);
     expect(quizCards(up(), cards)).toEqual(cards.slice(0, 4));
 
     finishQuiz(s, unit, 10);
     expect(up().quizPassed).toBe(false); // lessons left
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "lesson", index: 3 });
-    answer(3, true, true);
-    expect(up().lessons[cards[3]!.id]!.passed).toBe(true);
   });
 
   it("unlocks the unit check with 9 of 10 once every lesson is passed", () => {

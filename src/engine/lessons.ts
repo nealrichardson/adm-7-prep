@@ -2,7 +2,8 @@
  * Units taught lesson by lesson (every card has `practice`). The student passes
  * each lesson with LESSON_PASS_RUN right answers in a row. After LESSON_CAP
  * lesson questions, or once every lesson is passed, comes a quiz on the lessons
- * seen so far. Passing all lessons and then a quiz unlocks the unit check.
+ * seen so far. Like bowling's 10th frame, a run that's alive at the cap gets to
+ * finish: the quiz waits for a miss or a pass. Passing all lessons and then a quiz unlocks the unit check.
  *
  * Pure like the rest of the engine: functions mutate only the State they get.
  */
@@ -13,7 +14,7 @@ import type { LessonCard, LessonQuestion, Rng, UnitContent } from "./types";
 
 /** Right answers in a row needed to pass a lesson. */
 export const LESSON_PASS_RUN = 3;
-/** Lesson questions before the student is sent to a quiz. */
+/** Lesson questions before a quiz (up to 2 more to finish a run of right answers). */
 export const LESSON_CAP = 10;
 /** Quiz score (out of PRACTICE_LENGTH) that unlocks the unit check. */
 export const QUIZ_PASS = 9;
@@ -70,13 +71,19 @@ export function checkReady(up: UnitProgress | undefined, content: UnitContent): 
   return hasLessons(content) ? up.quizPassed : isReady(up);
 }
 
+/** Time for a quiz: the cap is reached and no run of right answers is still going. */
+export function quizDue(up: UnitProgress, cards: LessonCard[]): boolean {
+  const running = cards.some((c) => !lessonPassed(up, c.id) && (up.lessons[c.id]?.run ?? 0) > 0);
+  return !finished(up) && up.sinceQuiz >= LESSON_CAP && !running;
+}
+
 export type UnitStep = { kind: "lesson"; index: number } | { kind: "quiz" } | { kind: "check" } | { kind: "practice" };
 
 /** What the student should do next in a unit taught lesson by lesson. */
 export function lessonUnitStep(up: UnitProgress | undefined, cards: LessonCard[]): UnitStep {
   if (!up) return { kind: "lesson", index: 0 };
   if (finished(up)) return { kind: "practice" };
-  if (up.sinceQuiz >= LESSON_CAP) return { kind: "quiz" };
+  if (quizDue(up, cards)) return { kind: "quiz" };
   const index = cards.findIndex((c) => !lessonPassed(up, c.id));
   if (index >= 0) return { kind: "lesson", index };
   return up.quizPassed ? { kind: "check" } : { kind: "quiz" };

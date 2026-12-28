@@ -1,16 +1,17 @@
 import { useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { localDay } from "../engine/dates";
-import { LESSON_CAP, LESSON_PASS_RUN, lessonPassed, pickLessonQuestion, recordLessonAnswer } from "../engine/lessons";
+import { LESSON_CAP, LESSON_PASS_RUN, lessonPassed, pickLessonQuestion, quizDue, recordLessonAnswer } from "../engine/lessons";
 import { makeRng, randomSeed } from "../engine/rng";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
+import { navigate } from "../router";
 import { nextStep } from "../screens/Home";
 import { ProblemView } from "./ProblemView";
 
 /**
  * The question part of a lesson: keep asking until the student gets
- * LESSON_PASS_RUN right in a row, or reaches the cap and it's time for a quiz.
+ * LESSON_PASS_RUN right in a row, or a quiz is due.
  * A lesson that was already passed can be practiced for as long as they like.
  */
 export function LessonQuestions({ state, unit, index }: { state: State; unit: Unit; index: number }) {
@@ -27,7 +28,7 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
   const up = state.units[unit.id];
   const lesson = up?.lessons[card.id];
   const passed = !repeating.current && (lesson?.passed ?? false);
-  const capped = !repeating.current && !passed && up?.status === "open" && up.sinceQuiz >= LESSON_CAP;
+  const capped = !repeating.current && !passed && up !== undefined && quizDue(up, unit.content.cards);
 
   // Leave the last answer's feedback up until the student continues.
   if ((passed || capped) && !answered) {
@@ -38,9 +39,7 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
         <p>
           {passed
             ? `${LESSON_PASS_RUN} right in a row. You've got this one.`
-            : `That's ${LESSON_CAP} lesson questions. Take a quiz on what you've seen so far, then come back to finish this lesson.${
-                lesson?.run ? ` Your ${lesson.run} in a row will be waiting for you.` : ""
-              }`}
+            : "Take a quiz on what you've seen so far, then come back to this lesson."}
         </p>
         <a class="btn primary big" href={step.to}>
           {step.label}
@@ -59,6 +58,10 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
     return earned.current ?? 0;
   };
   const next = () => {
+    if (capped) {
+      navigate(nextStep(state, unit).to);
+      return;
+    }
     earned.current = null;
     setAnswered(false);
     setQuestion(pick());
@@ -90,7 +93,7 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
         feedback
         onAnswer={onAnswer}
         onContinue={next}
-        continueLabel={passed || capped ? "Continue" : "Next question"}
+        continueLabel={capped ? "Take a quiz" : passed ? "Continue" : "Next question"}
       />
     </section>
   );

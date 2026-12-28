@@ -16,7 +16,7 @@ export type PracticeAttempt = {
 export type LessonProgress = {
   /** Questions answered in this lesson. */
   asked: number;
-  /** Current run of right answers; kept between sessions. */
+  /** Current run of right answers. */
   run: number;
   passed: boolean;
 };
