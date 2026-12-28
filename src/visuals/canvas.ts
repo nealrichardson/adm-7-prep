@@ -22,9 +22,9 @@ export function fmt(n: number): string {
   return (v < 0 ? "⁻" : "") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 3 });
 }
 
-/** Variables are italic: a lone lowercase letter, but not a unit after a space, as in "5 m". */
+/** Variables are italic: a lone lowercase letter, but not a unit after a space, as in "5 m", or the s in "Ana's". */
 function italics(s: string): string {
-  return esc(s).replace(/(?<![A-Za-z&;′]|\d )([a-z])(?![A-Za-z;])/g, '<tspan font-style="italic">$1</tspan>');
+  return esc(s).replace(/(?<![A-Za-z&;′'’]|\d )([a-z])(?![A-Za-z;])/g, '<tspan font-style="italic">$1</tspan>');
 }
 
 export const textWidth = (s: string, size = FONT) =>

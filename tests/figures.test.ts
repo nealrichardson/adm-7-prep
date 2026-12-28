@@ -65,6 +65,16 @@ describe("drawing to scale", () => {
   });
 });
 
+describe("figure text", () => {
+  it("puts variables in italics, but not units or the s in a possessive", () => {
+    const italic = (title: string) => [...renderFigure({ ...line, title }).matchAll(/<tspan font-style="italic">(.)</g)].map((m) => m[1]);
+    expect(italic("3x + y")).toEqual(["x", "y"]);
+    expect(italic("5 m")).toEqual([]);
+    expect(italic("Ana's Plot")).toEqual([]);
+    expect(italic("Ana’s Plot")).toEqual([]);
+  });
+});
+
 describe("checkFigure rejects", () => {
   const says = (spec: Parameters<typeof checkFigure>[0]) => checkFigure(spec).join("\n");
   it("missing alt text, TeX and plain minus signs", () => {
@@ -95,6 +105,38 @@ describe("checkFigure rejects", () => {
     expect(says({ ...right, segments: [{ from: "A", to: "Z" }] })).toMatch(/no point "Z"/);
     const box: BoxPlotSpec = { kind: "boxPlot", alt: "a", min: 0, max: 10, rows: [{ five: [1, 5, 4, 6, 7] }] };
     expect(says(box)).toMatch(/in order/);
+  });
+  it("number line ranges and dot plots that say nothing", () => {
+    expect(says({ ...line, ranges: [{ from: 1, to: 2 }] })).toBe("");
+    expect(says({ ...line, ranges: [{ from: 2, to: 1 }] })).toMatch(/less to greater/);
+    expect(says({ ...line, ranges: [{}] })).toMatch(/needs from, to or both/);
+    expect(says({ ...line, step: 0.05 })).toMatch(/tick marks are too close/);
+    expect(says({ kind: "dotPlot", alt: "a", min: 0, max: 5, rows: [{ values: [] }] })).toMatch(/needs values/);
+  });
+  it("bars, spinners and solids with impossible sizes", () => {
+    expect(says({ kind: "bars", alt: "a", bars: [] })).toMatch(/0 or more/);
+    expect(says({ kind: "bars", alt: "a", bars: [{ label: "A", value: -1 }] })).toMatch(/0 or more/);
+    expect(says({ kind: "spinner", alt: "a", sectors: [{ label: "A" }] })).toMatch(/at least 2 sections/);
+    expect(says({ kind: "spinner", alt: "a", sectors: [{ label: "A" }, { label: "B", size: 0 }] })).toMatch(/at least 2 sections/);
+    expect(says({ kind: "solid", alt: "a", shape: "prism", w: 0, h: 1, d: 1 })).toMatch(/must be positive/);
+    const both = { r: "3 cm", diameter: "6 cm" };
+    expect(says({ kind: "solid", alt: "a", shape: "cylinder", r: 3, h: 5, labels: both })).toMatch(/not both/);
+    expect(says({ kind: "solid", alt: "a", shape: "cone", r: 3, h: 5, labels: both })).toMatch(/not both/);
+    expect(says({ kind: "solid", alt: "a", shape: "sphere", r: 3, labels: both })).toMatch(/not both/);
+  });
+  it("flat angles, segments with no length and points all in one place", () => {
+    const points = { A: [0, 0], B: [4, 0], C: [8, 0], D: [0, 0], E: [2, 3] } as const;
+    const geo: GeometrySpec = { kind: "geometry", alt: "a", points, segments: [{ from: "A", to: "E" }] };
+    expect(says(geo)).toBe("");
+    expect(says({ ...geo, angles: [{ at: "B", from: "A", to: "C" }] })).toMatch(/is flat/);
+    expect(says({ ...geo, segments: [{ from: "A", to: "D" }] })).toMatch(/has no length/);
+    expect(says({ ...geo, points: { A: [1, 1], E: [1, 1] } })).toMatch(/all in one place/);
+  });
+  it("grids that don't fit, and paths and polygons that don't add up", () => {
+    expect(says({ ...plane, x: [0, 5], y: [0, 40] })).toMatch(/too tall/);
+    expect(says({ ...plane, step: 0.1 })).toMatch(/too close/);
+    expect(says({ ...plane, paths: [{ points: [[0, 0]] }] })).toMatch(/at least two points/);
+    expect(says({ ...plane, polygons: [{ points: [[0, 0], [2, 0], [0, 2]], labels: ["A", "B"] }] })).toMatch(/one label per corner/);
   });
   it("overlapping labels and figures too wide for a phone", () => {
     expect(says({ ...line, points: [{ at: 1, label: "first" }, { at: 1.5, label: "second" }] })).toMatch(/"first" and "second" overlap/);

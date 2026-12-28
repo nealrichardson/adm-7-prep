@@ -5,7 +5,7 @@ import { News } from "../components/News";
 import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList, type QuizResult } from "../components/Quiz";
 import { practiceMessage } from "../engine/messages";
-import { finishQuiz, lessonsPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
+import { checkAccess, finishQuiz, lessonsPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
 import { PRACTICE_LENGTH, READY_MIN_CORRECT, READY_WINDOW, recordAnswer } from "../engine/progress";
 import { pickPractice, pickQuiz } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
@@ -34,7 +34,7 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
   const [index, setIndex] = useState(0);
   const startStatus = useRef(state.units[unit.id]?.status);
   const up = state.units[unit.id];
-  const ready = up?.quizPassed ?? false;
+  const access = checkAccess(up, unit);
   const wasMastered = up?.status === "mastered";
 
   if ((up?.status ?? "locked") === "locked") {
@@ -69,7 +69,6 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
 
   if (index >= PRACTICE_LENGTH) {
     const message = practiceMessage(right, PRACTICE_LENGTH);
-    const offerCheck = ready && !wasMastered;
     return (
       <main class="screen">
         <section class={`card result ${right >= 7 ? "pass" : ""}`}>
@@ -79,7 +78,7 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
           <h1>{message.title}</h1>
           <p>{message.body}</p>
           {startStatus.current === "review" && wasMastered && <p class="banner good">✓ Unit {unit.id} is mastered again!</p>}
-          {offerCheck && (
+          {access === "ready" && (
             <div class="banner good ready">
               <span>🎯 You're ready for the unit check!</span>
               <a class="btn" href={href("unit", unit.id, "check")}>
@@ -100,12 +99,13 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
             </p>
           </section>
         )}
-        {up?.status === "open" && !ready && (
+        {up?.status === "open" && access !== "ready" && (
           <section class="card">
             <h2>Up next: {nextStep(state, unit).label.toLowerCase()}</h2>
             <p class="muted">
               {lessonsPassed(up, unit.content.cards)} of {unit.content.cards.length} lessons passed. Once they're all passed, get {QUIZ_PASS}/
-              {PRACTICE_LENGTH} on a quiz to unlock the unit check.
+              {PRACTICE_LENGTH} on a quiz to {access === "testOut" ? "get ready for" : "unlock"} the unit check.
+              {access === "testOut" && " Already know it all? You can test out from the unit page any time."}
             </p>
           </section>
         )}

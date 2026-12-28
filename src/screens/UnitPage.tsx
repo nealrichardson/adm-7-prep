@@ -93,8 +93,8 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
         <section class="card">
           <h2>Quiz</h2>
           <p class="muted">
-            10 questions from the lessons you've worked on. Pass every lesson, then get {QUIZ_PASS}/10 on a quiz to unlock the unit check. Pass the
-            check with {CHECK_PASS}/10 to master the unit.
+            10 questions from the lessons you've worked on. Pass every lesson, then get {QUIZ_PASS}/10 on a quiz to{" "}
+            {access === "testOut" ? "get ready for" : "unlock"} the unit check. Pass the check with {CHECK_PASS}/10 to master the unit.
           </p>
           <div class="row">
             {canQuiz ? (

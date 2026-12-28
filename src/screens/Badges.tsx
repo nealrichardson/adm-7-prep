@@ -15,11 +15,16 @@ const GROUPS: { id: Badge["group"]; title: string }[] = [
 ];
 
 export function Badges({ state, units }: { state: State; units: Unit[] }) {
-  // Opening this screen counts as seeing the news, so remember what was new.
-  const [news] = useState(() => ({ badges: getState().news.badges, freeze: freezeMessage(getState()) }));
+  // Being on this screen counts as seeing the news, so remember what was new and clear it.
+  // News can also arrive just after opening: a reload awards badges once this screen is up.
+  const [news, setNews] = useState<{ badges: string[]; freeze: string | null }>({ badges: [], freeze: null });
   useEffect(() => {
+    const { badges, freeze } = getState().news;
+    if (badges.length === 0 && !freeze) return;
+    const message = freezeMessage(getState());
+    setNews((n) => ({ badges: [...n.badges, ...badges], freeze: message ?? n.freeze }));
     update((s) => void (s.news = { badges: [], freeze: null }));
-  }, []);
+  }, [state.news]);
   const badges = listedBadges(
     state,
     BADGES,
