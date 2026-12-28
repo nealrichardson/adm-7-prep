@@ -11,6 +11,8 @@ export const EWMA_ALPHA = 0.3;
 export const EWMA_PRIOR = 0.5;
 export const READY_WINDOW = 10;
 export const READY_MIN_CORRECT = 9;
+/** Questions in one practice session. */
+export const PRACTICE_LENGTH = 10;
 export const CHECK_LENGTH = 10;
 export const CHECK_PASS = 9;
 export const REVIEW_LENGTH = 10;

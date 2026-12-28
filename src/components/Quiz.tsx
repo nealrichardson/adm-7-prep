@@ -7,6 +7,20 @@ import { LETTERS, type Letter } from "../engine/types";
 
 export type QuizResult = { problem: Problem; correct: boolean; input: string };
 
+/** "Question 3 of 10" with a bar. `index` is 0-based. */
+export function QuizProgress({ index, total }: { index: number; total: number }) {
+  return (
+    <div class="quiz-progress">
+      <span>
+        Question {index + 1} of {total}
+      </span>
+      <span class="qbar">
+        <span style={{ width: `${(index / total) * 100}%` }} />
+      </span>
+    </div>
+  );
+}
+
 /** Runs a fixed list of problems in order, then hands the results to `onDone`. */
 export function Quiz({
   problems,
@@ -27,14 +41,7 @@ export function Quiz({
 
   return (
     <>
-      <div class="quiz-progress">
-        <span>
-          Question {i + 1} of {problems.length}
-        </span>
-        <span class="qbar">
-          <span style={{ width: `${(i / problems.length) * 100}%` }} />
-        </span>
-      </div>
+      <QuizProgress index={i} total={problems.length} />
       <section class="card">
         <ProblemView
           key={`${i}-${p.id}`}
