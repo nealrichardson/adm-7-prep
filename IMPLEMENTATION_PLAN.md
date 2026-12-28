@@ -164,7 +164,11 @@ Coordinate plane (points, lines, segments, polygons, shading), number line (ineq
 ```
 
 ### Resume code
-The code looks like `<unit>-<7 chars>`. The 7 characters are Crockford base32 (no I/L/O/U, so it's easy to read aloud). They pack the 30 "mastered" bits plus a 5-bit checksum (35 bits in all). Entering a code marks the listed units mastered and gives their standards a moderate starting mastery score. A bare number `N` marks units 1…N−1 mastered. Streak and XP are not restored, because the code is only for progress.
+The code looks like `<unit>-<7 chars>`. The 7 characters are Crockford base32 (no I/L/O/U, so it's easy to read aloud). They pack the 30 "mastered" bits plus a 5-bit checksum (35 bits in all). The checksum also covers the unit number. It catches every single-character typo and every swap of two characters among the 7, and about 31 of 32 other mistakes.
+
+Entering a code marks the listed units mastered and gives their standards a moderate starting mastery score. A bare number `N` marks the units before `N` mastered, but only those in the app now: a unit released later still has to be taught. A unit flagged for review counts as mastered in the code. Streak and XP are not restored, because the code is only for progress.
+
+A code only adds to the progress already on the browser. It never moves the student back, lowers a score, or clears a "needs review" flag. The student sees what will change and confirms it first.
 
 ## Project layout
 ```

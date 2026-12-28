@@ -5,6 +5,7 @@ import { displayStreak, xpToday } from "../engine/progress";
 import { localDay } from "../engine/dates";
 import type { State, UnitStatus } from "../storage/schema";
 import { href } from "../router";
+import { ResumeCode } from "../components/ResumeCode";
 
 const STATUS_LABEL: Record<UnitStatus, string> = {
   locked: "Locked",
@@ -62,9 +63,7 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
         <p class="muted">
           {lessonsPassed(state.units[current.id], current.content.cards)} of {current.content.cards.length} lessons passed
         </p>
-        <div class="resume" title="Remember this number to pick up where you left off on another device">
-          Progress number: <strong>{current.id}</strong>
-        </div>
+        <ResumeCode state={state} unitId={current.id} available={units.map((u) => u.id)} />
         {pending ? (
           <a class="btn primary big" href={href("review", pending.id)}>
             Take your review quiz
