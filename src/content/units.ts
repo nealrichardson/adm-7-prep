@@ -3,6 +3,7 @@ import { unit02 } from "./u02-ratios-proportions";
 import { unit03 } from "./u03-percents";
 import { unit04 } from "./u04-linear-expressions";
 import { unit05 } from "./u05-multi-step-rational";
+import { unit06 } from "./u06-equations-inequalities";
 import { unit07 } from "./u07-exponents";
 import { unit09 } from "./u09-scientific-notation";
 import { unit11 } from "./u11-linear-equations";
@@ -70,6 +71,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   3: unit03,
   4: unit04,
   5: unit05,
+  6: unit06,
   7: unit07,
   9: unit09,
   11: unit11,
@@ -98,6 +100,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.SP.7": "Probability models: theory & experiment",
   "NC.7.RP.1": "Unit rates with fractions",
   "NC.7.RP.2": "Proportional relationships",
+  "NC.7.EE.4": "Write & solve equations and inequalities",
 };
 
 export function shortCode(code: StandardCode): string {
