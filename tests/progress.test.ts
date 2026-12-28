@@ -114,6 +114,24 @@ describe("xp and streak", () => {
 });
 
 describe("unit lifecycle", () => {
+  it("opens units released behind the student without moving them or touching their progress", () => {
+    const s = defaultState();
+    ensureUnits(s, [4, 9]);
+    finishCheck(s, 4, 10, [4, 9], today);
+    unitProgress(s, 9).sinceQuiz = 6;
+    ensureUnits(s, [1, 4, 5, 9, 11]);
+    expect([1, 4, 5, 9, 11].map((id) => s.units[id]!.status)).toEqual(["open", "mastered", "open", "open", "locked"]);
+    expect(s.currentUnit).toBe(9);
+    expect(s.units[9]!.sinceQuiz).toBe(6);
+  });
+
+  it("a new student starts with only the first unit open", () => {
+    const s = defaultState();
+    ensureUnits(s, [1, 2, 4]);
+    expect([1, 2, 4].map((id) => s.units[id]!.status)).toEqual(["open", "locked", "locked"]);
+    expect(s.currentUnit).toBe(1);
+  });
+
   it("opens the first unit and advances on a passed check", () => {
     const s = defaultState();
     ensureUnits(s, [4, 5]);

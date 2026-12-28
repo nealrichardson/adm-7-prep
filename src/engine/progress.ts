@@ -41,13 +41,16 @@ export function unitProgress(state: State, unitId: number): UnitProgress {
 
 /**
  * Make sure every available unit has progress; open the first one if nothing is
- * open yet, and point currentUnit at a real unit.
+ * open yet, open any locked unit the student is already past, and point currentUnit at a real unit.
  */
 export function ensureUnits(state: State, unitIds: number[]): void {
   if (unitIds.length === 0) return;
   for (const id of unitIds) unitProgress(state, id);
   const anyUnlocked = unitIds.some((id) => state.units[id]!.status !== "locked");
   if (!anyUnlocked) state.units[unitIds[0]!]!.status = "open";
+  // A unit released after the student moved past its place would otherwise stay locked for good.
+  const furthest = unitIds.findLastIndex((id) => state.units[id]!.status !== "locked");
+  for (const id of unitIds.slice(0, furthest)) if (state.units[id]!.status === "locked") state.units[id]!.status = "open";
   if (!unitIds.includes(state.currentUnit)) {
     state.currentUnit =
       unitIds.find((id) => state.units[id]!.status === "open" || state.units[id]!.status === "review") ??
