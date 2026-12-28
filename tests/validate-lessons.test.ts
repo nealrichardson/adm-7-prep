@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { UNIT_META } from "../src/content/units";
+import { unit04 } from "../src/content/u04-linear-expressions";
+import { checkCards, checkLessonPractice } from "../src/content/validate";
+import type { LessonCard } from "../src/engine/types";
+
+const meta = UNIT_META.find((m) => m.id === 4)!;
+
+/** What the lesson rules say about Unit 4 with one lesson changed. */
+function errorsWith(index: number, change: (c: LessonCard) => LessonCard): string {
+  const cards = unit04.cards.map((c, i) => (i === index ? change(c) : c));
+  return [...checkCards(cards, meta), ...checkLessonPractice({ ...unit04, cards }, meta)].join("\n");
+}
+const withPractice = (p: Partial<NonNullable<LessonCard["practice"]>>) => (c: LessonCard) => ({
+  ...c,
+  practice: { ...c.practice!, ...p },
+});
+
+describe("lesson rules in the validator", () => {
+  const [first, , , , last] = unit04.cards;
+
+  it("needs enough questions, with or without a generator", () => {
+    expect(errorsWith(0, withPractice({ questions: first!.practice!.questions.slice(1) }))).toMatch(/has 3 questions \(want at least 4\)/);
+    expect(errorsWith(4, withPractice({ questions: last!.practice!.questions.slice(1) }))).toMatch(/has 9 questions \(want at least 10\)/);
+  });
+  it("rejects a lesson without practice or a check", () => {
+    expect(errorsWith(0, (c) => ({ ...c, practice: undefined }))).toMatch(/needs check and practice/);
+    expect(errorsWith(0, (c) => ({ ...c, check: undefined }))).toMatch(/needs check and practice/);
+  });
+  it("rejects repeated questions and reused unit problems", () => {
+    const q = first!.practice!.questions;
+    expect(errorsWith(0, withPractice({ questions: [...q, q[0]!] }))).toMatch(/repeats a question/);
+    expect(errorsWith(0, withPractice({ questions: [...q, unit04.problems[0]!] }))).toMatch(/reuses a unit problem/);
+  });
+  it("puts each unit problem in exactly one lesson", () => {
+    expect(errorsWith(0, withPractice({ quiz: ["7.EE.1-01"] }))).toMatch(/7\.EE\.1-04 is in 0 lesson quizzes/);
+    expect(errorsWith(0, withPractice({ quiz: ["7.EE.1-01", "7.EE.1-04", "7.EE.1-02"] }))).toMatch(/7\.EE\.1-02 is in 2/);
+    expect(errorsWith(0, withPractice({ quiz: ["7.EE.1-01", "7.EE.1-04", "7.EE.1-99"] }))).toMatch(/unknown problem 7\.EE\.1-99/);
+  });
+  it("rejects a generator the unit doesn't list, and bad or duplicate ids", () => {
+    const g = { ...unit04.generators[0]! };
+    expect(errorsWith(0, withPractice({ generators: [g] }))).toMatch(/is not in the unit's generators/);
+    expect(errorsWith(0, (c) => ({ ...c, id: "Like Terms" }))).toMatch(/should be kebab-case/);
+    expect(errorsWith(0, (c) => ({ ...c, id: last!.id }))).toMatch(/duplicate lesson card ids/);
+  });
+});

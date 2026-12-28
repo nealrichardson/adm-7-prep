@@ -101,7 +101,7 @@ function checkGenerator(g: Generator, unit: UnitMeta): string[] {
 }
 
 /** Lessons with `practice`: enough questions, and every unit problem belongs to exactly one lesson. */
-function checkLessonPractice(content: UnitContent, unit: UnitMeta): string[] {
+export function checkLessonPractice(content: UnitContent, unit: UnitMeta): string[] {
   const { cards, problems, generators } = content;
   if (cards.every((c) => !c.practice)) return [];
   const errors: string[] = [];
@@ -138,7 +138,7 @@ function checkLessonPractice(content: UnitContent, unit: UnitMeta): string[] {
   return errors;
 }
 
-function checkCards(cards: LessonCard[], unit: UnitMeta): string[] {
+export function checkCards(cards: LessonCard[], unit: UnitMeta): string[] {
   const errors: string[] = [];
   if (new Set(cards.map((c) => c.id)).size !== cards.length) errors.push(`unit ${unit.id}: duplicate lesson card ids`);
   const [lo, hi] = unit.reviewUnit ? [1, 2] : [2, 5];
