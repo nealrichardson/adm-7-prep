@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { localDay } from "../engine/dates";
 import { addReport, REPORT_NOTE_MAX } from "../engine/reports";
 import { update } from "../storage/store";
@@ -7,6 +7,12 @@ import { update } from "../storage/store";
 export function ReportProblem({ problem, answer }: { problem: { id: string; prompt: string }; answer: string }) {
   const [step, setStep] = useState<"closed" | "open" | "sent">("closed");
   const [note, setNote] = useState("");
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+
+  // Only when the form opens, so it never takes focus from the answer box.
+  useEffect(() => {
+    if (step === "open") noteRef.current?.focus();
+  }, [step]);
 
   if (step === "sent") {
     return (
@@ -33,7 +39,7 @@ export function ReportProblem({ problem, answer }: { problem: { id: string; prom
           rows={3}
           maxLength={REPORT_NOTE_MAX}
           value={note}
-          ref={(el) => el?.focus()}
+          ref={noteRef}
           onInput={(e) => setNote((e.target as HTMLTextAreaElement).value)}
         />
       </label>
