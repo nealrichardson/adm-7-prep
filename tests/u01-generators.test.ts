@@ -158,6 +158,11 @@ describe("unit 1 generators", () => {
     }
   });
 
+  it("fraction-to-decimal never puts a bar over only a 0 or a 9", () => {
+    for (let seed = 1; seed <= SEEDS; seed++)
+      expect(makeGenerated(fractionToDecimal, seed).choices!.join(" "), `seed ${seed}`).not.toMatch(/\\overline\{[09]\}/);
+  });
+
   it("no answer position dominates in fraction-to-decimal", () => {
     const answers = Array.from({ length: SEEDS }, (_, i) => makeGenerated(fractionToDecimal, i + 1).answer);
     for (const l of LETTERS) {

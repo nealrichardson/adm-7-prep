@@ -274,8 +274,9 @@ export const fractionToDecimal: Generator = {
       if (loop) {
         const digits = lead + loop;
         mistakes.push(option(`0.${digits}`, Number(`0.${digits}`), md`This stops too soon. The ${loop.length === 1 ? "digit" : "digits"} ${loop} ${loop.length === 1 ? "keeps" : "keep"} repeating forever.`));
-        if (digits.length > 1) {
-          // Bar over every digit when some don't repeat, otherwise over only the last digit.
+        // Bar over every digit when some don't repeat, otherwise over only the last digit.
+        // A bar over just a 0 or 9 isn't a real repeating decimal, so skip those (1/11 and 10/11).
+        if (digits.length > 1 && (lead || !/[09]$/.test(digits))) {
           const [l, r] = lead ? ["", digits] : [digits.slice(0, -1), digits.slice(-1)];
           const wrong = Number(`0.${l}${r.repeat(12)}`);
           mistakes.push(option(decimalTex(0, l, r), wrong, lead ? md`The bar covers too many digits. Only ${loop} repeats.` : md`The bar covers too few digits. The whole block ${loop} repeats.`));

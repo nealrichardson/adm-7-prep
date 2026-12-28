@@ -721,7 +721,7 @@ What was the mean change per day, in centimeters?`,
     id: "7.NS.3-08",
     standard: "NC.7.NS.3",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Leo opens a bag that holds 40 cups of dog food. His dog eats \(1\tfrac{3}{4}\) cups of food each day. How much dog food is left after 2 weeks?`,
     choices: [
@@ -849,7 +849,7 @@ How much greater was the mean of Elena's scores than the mean of Kenji's scores?
     id: "7.NS.3-15",
     standard: "NC.7.NS.3",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Zoe wants to practice piano for 10 hours this month.
 
