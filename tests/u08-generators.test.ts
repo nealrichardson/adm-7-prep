@@ -93,6 +93,38 @@ describe("unit 8 generators", () => {
 
   it("solve-cube", () => each(solveCube, checkRoot(3)));
 
+  it("describes objects of a realistic size", () => {
+    const inches: Record<string, number> = { inches: 1, feet: 12, centimeters: 1 / 2.54 };
+    // Smallest and largest sensible side, in inches.
+    const sizes: Record<string, [number, number]> = {
+      tile: [1, 24],
+      window: [12, 96],
+      quilt: [36, 120],
+      "game board": [6, 24],
+      sign: [6, 48],
+      tabletop: [18, 72],
+      "block of ice": [1, 24],
+      candle: [1, 8],
+      "gift box": [2, 24],
+      "storage bin": [12, 48],
+      "block of clay": [1, 12],
+    };
+    const seen = new Set<string>();
+    const check = (p: Problem, where: string) => {
+      const m = /^A (?:square (.+) has an area|(.+) is shaped like a cube)/.exec(p.prompt);
+      if (!m) return;
+      const thing = (m[1] ?? m[2])!;
+      seen.add(thing);
+      const side = Number(p.answer) * inches[p.unit!]!;
+      const [min, max] = sizes[thing]!;
+      expect(side, where).toBeGreaterThanOrEqual(min);
+      expect(side, where).toBeLessThanOrEqual(max);
+    };
+    each(solveSquare, check);
+    each(solveCube, check);
+    expect([...seen].sort()).toEqual(Object.keys(sizes).sort());
+  });
+
   it("count-irrational", () => {
     each(countIrrational, (p, where) => {
       const list = [...p.prompt.matchAll(/^- \\\((.*)\\\)$/gm)].map((m) => m[1]!);

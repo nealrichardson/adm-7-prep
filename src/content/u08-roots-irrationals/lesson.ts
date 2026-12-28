@@ -82,6 +82,12 @@ These are the **perfect cubes** to know:
 
 \(\ng 2\) doesn't work, because \((\ng 2)(\ng 2)(\ng 2) = \ng 8\), not 8.
 
+**Fractions, decimals, and extra steps** work the way they did for square roots:
+
+- \(\sqrt[3]{\tfrac{8}{27}} = \tfrac23\), because \(2^3 = 8\) and \(3^3 = 27\).
+- \(\sqrt[3]{0.008} = 0.2\), because \(0.2 \cdot 0.2 \cdot 0.2 = 0.008\).
+- To solve \(2x^3 = 54\), first divide both sides by 2: \(x^3 = 27\). So \(x = 3\).
+
 **Volume.** A cube with edge \(e\) has volume \(e^3\). So the edge is the cube root of the volume. A cube that holds 27 cubic inches has edges of \(\sqrt[3]{27} = 3\) inches.
 
 **Tip:** a cube root is *not* the same as dividing by 3. \(27 \div 3 = 9\), but \(\sqrt[3]{27} = 3\).
@@ -166,6 +172,14 @@ Every repeating decimal is rational, so it can be written as a fraction. The tri
 > \(99x = 15\)
 >
 > \(x = \tfrac{15}{99} = \tfrac{5}{33}\)
+
+**Is there a whole number in front?** Use the same steps, but subtract the whole number too.
+
+> \(x = 2.\overline{1}\), so \(10x = 21.\overline{1}\)
+>
+> \(9x = 21 - 2 = 19\)
+>
+> \(x = \tfrac{19}{9}\)
 
 **Does the repeating part start late?** Make two equations with the same repeating part.
 

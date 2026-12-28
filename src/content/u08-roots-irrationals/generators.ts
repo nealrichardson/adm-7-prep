@@ -14,6 +14,29 @@ function properFraction(rng: Rng, maxTop: number, maxBottom: number): [number, n
   }
 }
 
+/** Something square or cube-shaped, with the shortest and longest side that is realistic in that unit. */
+type Thing = readonly [name: string, unit: string, min: number, max: number];
+
+const SQUARE_THINGS: readonly Thing[] = [
+  ["tile", "inches", 4, 20],
+  ["tile", "centimeters", 5, 20],
+  ["window", "feet", 2, 6],
+  ["quilt", "feet", 4, 9],
+  ["game board", "inches", 8, 20],
+  ["sign", "inches", 9, 20],
+  ["tabletop", "feet", 2, 6],
+];
+
+const CUBE_THINGS: readonly Thing[] = [
+  ["block of ice", "inches", 2, 7],
+  ["candle", "inches", 2, 6],
+  ["candle", "centimeters", 4, 7],
+  ["gift box", "inches", 3, 7],
+  ["storage bin", "feet", 2, 4],
+  ["block of clay", "inches", 2, 7],
+  ["block of clay", "centimeters", 3, 7],
+];
+
 const VARIABLES = ["x", "y", "n", "m", "k", "w"] as const;
 
 /** √p, or one solution of x² = p. DOK 1, or 2 when there's a step before the root. */
@@ -37,15 +60,16 @@ export const solveSquare: Generator = {
       };
     }
     if (form === "area") {
-      const thing = rng.pick(["tile", "window", "quilt", "game board", "sign", "tabletop"]);
-      const unit = rng.pick(["inches", "feet", "centimeters"]);
+      const [thing, unit, min, max] = rng.pick(SQUARE_THINGS);
+      const side = rng.int(min, max);
+      const area = side * side;
       return {
         ...base,
         difficulty: 1,
-        prompt: md`A square ${thing} has an area of ${p} square ${unit}. What is the length of one side, in ${unit}?`,
+        prompt: md`A square ${thing} has an area of ${area} square ${unit}. What is the length of one side, in ${unit}?`,
         unit,
-        answer: String(r),
-        explanation: md`Side × side = area, so \(s^2 = ${p}\). \(${r}^2 = ${p}\), so each side is ${r} ${unit} long. (A length can't be negative.)`,
+        answer: String(side),
+        explanation: md`Side × side = area, so \(s^2 = ${area}\). \(${side}^2 = ${area}\), so each side is ${side} ${unit} long. (A length can't be negative.)`,
       };
     }
 
@@ -116,15 +140,16 @@ export const solveCube: Generator = {
       };
     }
     if (form === "volume") {
-      const thing = rng.pick(["block of ice", "candle", "gift box", "storage bin", "block of clay"]);
-      const unit = rng.pick(["inches", "feet", "centimeters"]);
+      const [thing, unit, min, max] = rng.pick(CUBE_THINGS);
+      const edge = rng.int(min, max);
+      const volume = edge ** 3;
       return {
         ...base,
         difficulty: 1,
-        prompt: md`A ${thing} is shaped like a cube. Its volume is ${p} cubic ${unit}. What is the length of one edge, in ${unit}?`,
+        prompt: md`A ${thing} is shaped like a cube. Its volume is ${volume} cubic ${unit}. What is the length of one edge, in ${unit}?`,
         unit,
-        answer: String(r),
-        explanation: md`Edge × edge × edge = volume, so \(e^3 = ${p}\). ${end} each edge is ${r} ${unit} long.`,
+        answer: String(edge),
+        explanation: md`Edge × edge × edge = volume, so \(e^3 = ${volume}\). \(${edge} \cdot ${edge} \cdot ${edge} = ${volume}\), so each edge is ${edge} ${unit} long.`,
       };
     }
     if (form === "fraction") {
@@ -191,7 +216,7 @@ function rationalNumber(rng: Rng, kind: number): Classified {
     const minus = rng.next() < 0.3 ? "\\ng" : "";
     return {
       text: md`\(${minus}\tfrac{${a}}{${b}}\)`,
-      why: md`This is a fraction made of whole numbers, so it's **rational**, even though its decimal goes on forever.`,
+      why: md`This is a fraction of two integers, so it's **rational**, even though its decimal goes on forever.`,
     };
   }
   if (kind === 3) {
