@@ -146,7 +146,7 @@ export const relativeFrequency: Generator = {
       { did: "Rosa spun a spinner many times", unit: "spins", head: "Color", names: ["Red", "Blue", "Green", "Yellow"], ask: (x: string) => `landing on ${x.toLowerCase()}` },
       { did: "Hugo picked a tile from a bag, recorded its shape, and put it back, many times", unit: "picks", head: "Shape", names: ["Circle", "Square", "Triangle", "Star"], ask: (x: string) => `picking a ${x.toLowerCase()}` },
       { did: "A park ranger recorded the birds she saw", unit: "birds", head: "Bird", names: ["Robin", "Crow", "Sparrow", "Hawk"], ask: (x: string) => `seeing a ${x.toLowerCase()}` },
-      { did: "A cafe recorded the drinks it sold", unit: "drinks", head: "Drink", names: ["Tea", "Coffee", "Cocoa", "Juice"], ask: (x: string) => `selling a ${x.toLowerCase()}` },
+      { did: "A cafe recorded the drinks it sold", unit: "drinks", head: "Drink", names: ["Tea", "Coffee", "Cocoa", "Juice"], ask: (x: string) => `selling ${x.toLowerCase()}` },
     ]);
     const names = rng.shuffle(c.names).slice(0, rng.int(3, 4));
     const total = rng.pick([20, 25, 40, 50, 80, 100]);

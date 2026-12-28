@@ -15,7 +15,7 @@ const sp5: Problem[] = [
     explanation: md`0.92 is greater than \(\tfrac12\) and close to 1, so the seed is likely to sprout. It isn't certain, because 0.92 is less than 1.`,
     distractorNotes: {
       A: md`An impossible event has a probability of exactly 0.`,
-      B: md`Unlikely events have probabilities close to **0**. 0.92 is close to 1.`,
+      B: md`An unlikely event has a probability **less** than \(\tfrac12\). 0.92 is greater than \(\tfrac12\).`,
       D: md`0.92 is close to 1, but only a probability of exactly 1 is certain.`,
     },
   },
@@ -96,7 +96,7 @@ const sp5: Problem[] = [
     id: "7.SP.5-07",
     standard: "NC.7.SP.5",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The table shows the probability that each of four runners will finish a race in under 10 minutes.
 
@@ -393,9 +393,9 @@ const sp6: Problem[] = [
     type: "numeric",
     calculator: false,
     difficulty: 1,
-    prompt: md`Priya spins a spinner 40 times. It lands on red 14 times. What is the relative frequency of landing on red? Write your answer as a fraction or a decimal.`,
-    answer: "7/20",
-    explanation: md`Divide the number of times it landed on red by the total number of spins: \(\tfrac{14}{40} = \tfrac{7}{20} = 0.35\).`,
+    prompt: md`Priya checked her mailbox on 40 days. She got mail on 26 of those days. What is the relative frequency of getting mail? Write your answer as a fraction or a decimal.`,
+    answer: "13/20",
+    explanation: md`Divide the number of days she got mail by the total number of days: \(\tfrac{26}{40} = \tfrac{13}{20} = 0.65\).`,
   },
   {
     id: "7.SP.6-02",
@@ -483,7 +483,7 @@ What is the relative frequency of cats? Write your answer as a fraction or a dec
     id: "7.SP.6-07",
     standard: "NC.7.SP.6",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The table shows the birds that visited a feeder in one morning.
 

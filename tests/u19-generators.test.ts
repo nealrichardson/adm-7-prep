@@ -78,6 +78,7 @@ describe("unit 19 generators", () => {
       const question = p.prompt.slice(p.prompt.lastIndexOf("What is")).toLowerCase();
       const asked = table.filter(([name]) => new RegExp(`\\b${name.toLowerCase()}\\?`).test(question));
       expect(asked, p.prompt).toHaveLength(1);
+      expect(question).not.toContain("selling a "); // drinks are uncounted: "selling tea"
       expect(Number(asked[0]![1])).toBeGreaterThan(0);
       expect(toNumber(parseRational(p.answer)!), p.prompt).toBeCloseTo(Number(asked[0]![1]) / total, 12);
     }
