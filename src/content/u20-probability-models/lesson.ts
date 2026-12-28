@@ -99,7 +99,7 @@ Instead, **collect data**. Toss the cap many times and use the results as your m
 
 \[P(\text{outcome}) \approx \frac{\text{times it happened}}{\text{total number of trials}}\]
 
-A **trial** is one try, like one toss. The sign \(\approx\) means "is about." A probability found this way is an **experimental probability**.
+A **trial** is one try, like one toss. The sign \(\approx\) means "is about." A probability found this way is an **experimental probability**. It's the relative frequency from Unit 19, used as a probability.
 
 > A cap was tossed 50 times.
 >
