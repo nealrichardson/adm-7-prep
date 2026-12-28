@@ -10,6 +10,7 @@ import { unit11 } from "./u11-linear-equations";
 import { unit17 } from "./u17-sampling";
 import { unit19 } from "./u19-probability";
 import { unit20 } from "./u20-probability-models";
+import { unit21 } from "./u21-compound-events";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -80,6 +81,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   17: unit17,
   19: unit19,
   20: unit20,
+  21: unit21,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -109,6 +111,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.SP.2": "Estimating from random samples",
   "NC.7.SP.5": "Probability as a number from 0 to 1",
   "NC.7.SP.6": "Relative frequency & predicting counts",
+  "NC.7.SP.8": "Probability of compound events",
 };
 
 export function shortCode(code: StandardCode): string {
