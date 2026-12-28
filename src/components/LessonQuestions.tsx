@@ -69,8 +69,9 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
   return (
     <section class="card quick-check">
       <div class="lesson-run">
-        <span class="eyebrow">{repeating.current ? "Extra practice" : `Get ${LESSON_PASS_RUN} in a row to pass`}</span>
-        {!repeating.current && (
+        {repeating.current ? (
+          <span class="eyebrow">Extra practice</span>
+        ) : (
           <span class="meter" role="img" aria-label={`${run} of ${LESSON_PASS_RUN} in a row`}>
             {Array.from({ length: LESSON_PASS_RUN }, (_, i) => (
               <span class={`dot ${i < run ? "right" : ""}`} />
