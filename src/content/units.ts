@@ -2,6 +2,7 @@ import type { StandardCode, UnitContent } from "../engine/types";
 import { unit03 } from "./u03-percents";
 import { unit04 } from "./u04-linear-expressions";
 import { unit05 } from "./u05-multi-step-rational";
+import { unit07 } from "./u07-exponents";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -64,6 +65,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   3: unit03,
   4: unit04,
   5: unit05,
+  7: unit07,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -82,6 +84,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.EE.2": "Equivalent expressions in context",
   "NC.7.EE.3": "Multi-step problems with rational numbers",
   "NC.7.RP.3": "Percents & multi-step ratio problems",
+  "NC.8.EE.1": "Use exponent rules to write equivalent expressions",
 };
 
 export function shortCode(code: StandardCode): string {

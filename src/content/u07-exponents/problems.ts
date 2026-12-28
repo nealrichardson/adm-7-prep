@@ -1,0 +1,302 @@
+import type { Problem } from "../../engine/types";
+import { md } from "../helpers";
+
+/** NC.8.EE.1: properties of integer exponents to write equivalent numerical expressions. */
+export const problems: Problem[] = [
+  {
+    id: "8.EE.1-01",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`Which expression is equivalent to \(7^4 \cdot 7^6\)?`,
+    choices: [md`\(7^{10}\)`, md`\(7^{24}\)`, md`\(49^{10}\)`, md`\(49^{24}\)`],
+    answer: "A",
+    explanation: md`The bases match, so keep the base and add the exponents: \(7^4 \cdot 7^6 = 7^{4 + 6} = 7^{10}\).`,
+    distractorNotes: {
+      B: md`This multiplies the exponents. There are 4 sevens and then 6 more, so add.`,
+      C: md`This multiplies the bases. Each factor is still a 7, so the base stays 7.`,
+      D: md`This multiplies the bases and the exponents. Keep the base and add the exponents.`,
+    },
+  },
+  {
+    id: "8.EE.1-02",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`What is the value of the expression shown below?
+
+\[2^3 \cdot 2 \cdot 2^2\]`,
+    answer: "64",
+    explanation: md`The 2 in the middle is \(2^1\). Add the exponents: \(3 + 1 + 2 = 6\). So the value is \(2^6 = 64\).`,
+  },
+  {
+    id: "8.EE.1-03",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`Omar says that \(5^3 \cdot 5^4\) is equivalent to \(25^7\). Which statement is true?`,
+    choices: [
+      md`Omar is not correct. He should keep the base and add the exponents to get \(5^7\).`,
+      md`Omar is not correct. He should keep the base and multiply the exponents to get \(5^{12}\).`,
+      md`Omar is not correct. He should multiply the bases and the exponents to get \(25^{12}\).`,
+      md`Omar is correct, because \(5 \cdot 5 = 25\) and \(3 + 4 = 7\).`,
+    ],
+    answer: "A",
+    explanation: md`Write out the factors: \((5 \cdot 5 \cdot 5) \cdot (5 \cdot 5 \cdot 5 \cdot 5)\). That is 7 fives, or \(5^7\). Omar added the exponents correctly, but he should have kept the base 5.`,
+    distractorNotes: {
+      B: md`Keeping the base is right, but there are \(3 + 4 = 7\) fives, not 12.`,
+      C: md`The base stays 5, and the exponents are added.`,
+      D: md`\(25^7\) is 7 factors of 25, which is 14 fives. There are only 7 fives here.`,
+    },
+  },
+  {
+    id: "8.EE.1-04",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`Which expression is equivalent to \(8 \cdot 2^5\)?`,
+    choices: [md`\(16^5\)`, md`\(2^{15}\)`, md`\(2^8\)`, md`\(2^6\)`],
+    answer: "C",
+    explanation: md`Make the bases match. \(8 = 2 \cdot 2 \cdot 2 = 2^3\). So \(8 \cdot 2^5 = 2^3 \cdot 2^5 = 2^{3 + 5} = 2^8\).`,
+    distractorNotes: {
+      A: md`This multiplies 8 and 2 first. The exponent 5 belongs only to the 2, so do the power before you multiply.`,
+      B: md`Writing 8 as \(2^3\) is right, but add the exponents: \(3 + 5 = 8\).`,
+      D: md`This treats 8 as \(2^1\). But \(8 = 2^3\).`,
+    },
+  },
+  {
+    id: "8.EE.1-05",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`Which expression is equivalent to \(\dfrac{9^{12}}{9^3}\)?`,
+    choices: [md`\(9^{15}\)`, md`\(9^9\)`, md`\(9^4\)`, md`\(1^9\)`],
+    answer: "B",
+    explanation: md`Keep the base and subtract the exponents: \(\dfrac{9^{12}}{9^3} = 9^{12 - 3} = 9^9\).`,
+    distractorNotes: {
+      A: md`This adds the exponents. That rule is for multiplying powers.`,
+      C: md`This divides the exponents. Three nines cancel, so subtract: \(12 - 3 = 9\).`,
+      D: md`This divides the bases. The factors that are left on top are still nines.`,
+    },
+  },
+  {
+    id: "8.EE.1-06",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`What is the value of the expression shown below?
+
+\[\frac{10^9}{10^2 \cdot 10^4}\]`,
+    answer: "1000",
+    explanation: md`Simplify the bottom first: \(10^2 \cdot 10^4 = 10^6\). Then divide: \(\dfrac{10^9}{10^6} = 10^{9 - 6} = 10^3 = 1{,}000\).`,
+  },
+  {
+    id: "8.EE.1-07",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: true,
+    difficulty: 2,
+    prompt: md`Priya is saving video clips on a memory card.
+
+- The memory card has \(2^{34}\) bytes of free space.
+- Each video clip uses \(2^{26}\) bytes.
+
+How many video clips can Priya save on the memory card?`,
+    choices: [md`8 clips`, md`16 clips`, md`64 clips`, md`256 clips`],
+    answer: "D",
+    explanation: md`Divide the free space by the size of one clip: \(\dfrac{2^{34}}{2^{26}} = 2^{34 - 26} = 2^8 = 256\) clips.`,
+    distractorNotes: {
+      A: md`8 is the **exponent** in the answer. The number of clips is \(2^8\).`,
+      B: md`This multiplies 2 by 8. The number of clips is \(2^8\), which is 8 twos multiplied together.`,
+      C: md`This finds \(8^2\). The base is 2 and the exponent is 8.`,
+    },
+  },
+  {
+    id: "8.EE.1-08",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: true,
+    difficulty: 2,
+    prompt: md`What value of \(n\) makes the equation true?
+
+\[\frac{4^{11}}{4^n} = 4^5\]`,
+    answer: "6",
+    explanation: md`To divide powers, subtract the exponents. So \(11 - n = 5\), which means \(n = 6\). Check: \(\dfrac{4^{11}}{4^6} = 4^{11 - 6} = 4^5\). ✓`,
+  },
+  {
+    id: "8.EE.1-09",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`Which expression is equivalent to \((5^3)^4\)?`,
+    choices: [md`\(20^3\)`, md`\(5^{81}\)`, md`\(5^{12}\)`, md`\(5^7\)`],
+    answer: "C",
+    explanation: md`\((5^3)^4\) is 4 groups of 3 fives. Multiply the exponents: \(5^{3 \cdot 4} = 5^{12}\).`,
+    distractorNotes: {
+      A: md`This multiplies the base by 4. The base stays 5.`,
+      B: md`This finds \(3^4 = 81\) for the exponent. Multiply the exponents: \(3 \cdot 4 = 12\).`,
+      D: md`This adds the exponents. That rule is for \(5^3 \cdot 5^4\).`,
+    },
+  },
+  {
+    id: "8.EE.1-10",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`The expression \(9^4 \cdot 3^5\) can be written in the form \(3^n\). What is the value of \(n\)?`,
+    answer: "13",
+    explanation: md`Make the bases match. Since \(9 = 3^2\), \(9^4 = (3^2)^4 = 3^8\). Then \(3^8 \cdot 3^5 = 3^{8 + 5} = 3^{13}\). So \(n = 13\).`,
+  },
+  {
+    id: "8.EE.1-11",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 3,
+    prompt: md`What is the value of the expression shown below?
+
+\[\frac{6^5}{2^3 \cdot 3^4}\]`,
+    answer: "12",
+    explanation: md`Break up the 6 so the bases match. Since \(6 = 2 \cdot 3\), \(6^5 = 2^5 \cdot 3^5\). Now divide the twos and the threes separately: \(\dfrac{2^5}{2^3} = 2^2 = 4\) and \(\dfrac{3^5}{3^4} = 3^1 = 3\). The value is \(4 \cdot 3 = 12\).`,
+  },
+  {
+    id: "8.EE.1-12",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`What is the value of \(\left(\dfrac{3}{4}\right)^3 \cdot 4^2\)?`,
+    answer: "27/4",
+    explanation: md`The exponent goes to the top and the bottom: \(\left(\dfrac34\right)^3 = \dfrac{3^3}{4^3}\). So the expression is \(\dfrac{3^3 \cdot 4^2}{4^3}\). Two of the fours on the bottom cancel, and one is left: \(\dfrac{3^3}{4} = \dfrac{27}{4}\). (That's also 6.75.)`,
+  },
+  {
+    id: "8.EE.1-13",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`What is the value of \(2^{\ng 5}\)?`,
+    choices: [md`\(\tfrac{1}{10}\)`, md`\(\tfrac{1}{32}\)`, md`\(\ng 10\)`, md`\(\ng 32\)`],
+    answer: "B",
+    explanation: md`A negative exponent means 1 over the power with a positive exponent: \(2^{\ng 5} = \dfrac{1}{2^5} = \dfrac{1}{32}\).`,
+    distractorNotes: {
+      A: md`This multiplies 2 by 5 on the bottom. \(2^5\) is 5 twos multiplied together, which is 32.`,
+      C: md`This multiplies 2 by \(\ng 5\). An exponent isn't multiplication by that number.`,
+      D: md`A negative exponent doesn't make the value negative. It means 1 over \(2^5\).`,
+    },
+  },
+  {
+    id: "8.EE.1-14",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 1,
+    prompt: md`What is the value of \(9^0 + 2^{\ng 2}\)?`,
+    answer: "5/4",
+    explanation: md`\(9^0 = 1\) and \(2^{\ng 2} = \dfrac{1}{2^2} = \dfrac14\). So the value is \(1 + \dfrac14 = \dfrac54\). (That's also 1.25.)`,
+  },
+  {
+    id: "8.EE.1-15",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`Which expression is ***not*** equivalent to \(\dfrac{1}{64}\)?`,
+    choices: [md`\(2^{\ng 6}\)`, md`\(4^{\ng 3}\)`, md`\(8^{\ng 2}\)`, md`\(32^{\ng 2}\)`],
+    answer: "D",
+    explanation: md`\(32^{\ng 2} = \dfrac{1}{32^2} = \dfrac{1}{1{,}024}\), which is not \(\dfrac{1}{64}\). The others all work, because \(2^6\), \(4^3\), and \(8^2\) are all equal to 64.`,
+    distractorNotes: {
+      A: md`This **is** equivalent: \(2^6 = 64\), so \(2^{\ng 6} = \dfrac{1}{64}\).`,
+      B: md`This **is** equivalent: \(4^3 = 64\), so \(4^{\ng 3} = \dfrac{1}{64}\).`,
+      C: md`This **is** equivalent: \(8^2 = 64\), so \(8^{\ng 2} = \dfrac{1}{64}\).`,
+    },
+  },
+  {
+    id: "8.EE.1-16",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`Which list is in order from ***least*** to ***greatest***?`,
+    choices: [
+      md`\(3^{\ng 2}, \; 2^{\ng 3}, \; 5^0\)`,
+      md`\(2^{\ng 3}, \; 3^{\ng 2}, \; 5^0\)`,
+      md`\(5^0, \; 3^{\ng 2}, \; 2^{\ng 3}\)`,
+      md`\(5^0, \; 2^{\ng 3}, \; 3^{\ng 2}\)`,
+    ],
+    answer: "A",
+    explanation: md`Find each value: \(3^{\ng 2} = \tfrac19\), \(2^{\ng 3} = \tfrac18\), and \(5^0 = 1\). Ninths are smaller than eighths, so \(\tfrac19 < \tfrac18 < 1\).`,
+    distractorNotes: {
+      B: md`This compares 8 and 9. But the values are \(\tfrac18\) and \(\tfrac19\), and \(\tfrac19\) is smaller.`,
+      C: md`This treats \(5^0\) as 0. A zero exponent gives 1.`,
+      D: md`This list goes from greatest to least.`,
+    },
+  },
+  {
+    id: "8.EE.1-17",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: true,
+    difficulty: 2,
+    prompt: md`Mateo folds a sheet of paper in half again and again.
+
+- The sheet of paper is \(2^{\ng 8}\) inch thick.
+- After 5 folds, the folded paper has \(2^5\) layers.
+
+What is the thickness of the folded paper?`,
+    choices: [md`\(2^{\ng 40}\) inch`, md`\(2^{\ng 13}\) inch`, md`\(2^{\ng 3}\) inch`, md`\(2^3\) inches`],
+    answer: "C",
+    explanation: md`Multiply the thickness of one layer by the number of layers: \(2^{\ng 8} \cdot 2^5 = 2^{\ng 8 + 5} = 2^{\ng 3}\) inch. That is \(\tfrac18\) inch, which makes sense for a small folded piece of paper.`,
+    distractorNotes: {
+      A: md`This multiplies the exponents. To multiply powers, add them: \(\ng 8 + 5\).`,
+      B: md`This finds \(\ng 8 - 5\), which divides by the number of layers. Folding makes the paper **thicker**, so multiply the powers and add the exponents.`,
+      D: md`\(\ng 8 + 5\) is \(\ng 3\), not 3. Folded paper that is \(2^3 = 8\) inches thick isn't reasonable.`,
+    },
+  },
+  {
+    id: "8.EE.1-18",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`What is the value of \(\dfrac{2^{\ng 3}}{2^{\ng 7}}\)?`,
+    answer: "16",
+    explanation: md`Take the top exponent minus the bottom exponent: \(\ng 3 - (\ng 7) = \ng 3 + 7 = 4\). So the value is \(2^4 = 16\).`,
+  },
+  {
+    id: "8.EE.1-19",
+    standard: "NC.8.EE.1",
+    type: "mc",
+    calculator: false,
+    difficulty: 2,
+    prompt: md`Which expression is equivalent to \((7^{\ng 2})^3 \cdot 7^8\)?`,
+    choices: [md`\(7^{\ng 48}\)`, md`\(7^2\)`, md`\(7^9\)`, md`\(7^{14}\)`],
+    answer: "B",
+    explanation: md`First, raise the power to a power by multiplying the exponents: \((7^{\ng 2})^3 = 7^{\ng 6}\). Then multiply the powers by adding the exponents: \(7^{\ng 6} \cdot 7^8 = 7^{\ng 6 + 8} = 7^2\).`,
+    distractorNotes: {
+      A: md`The first step gives \(7^{\ng 6}\). Then **add** the exponents \(\ng 6\) and 8. Don't multiply them.`,
+      C: md`This adds all three exponents: \(\ng 2 + 3 + 8\). For a power raised to a power, multiply: \(\ng 2 \cdot 3 = \ng 6\).`,
+      D: md`This loses the negative sign. \(\ng 2 \cdot 3 = \ng 6\), and \(\ng 6 + 8 = 2\).`,
+    },
+  },
+  {
+    id: "8.EE.1-20",
+    standard: "NC.8.EE.1",
+    type: "numeric",
+    calculator: true,
+    difficulty: 3,
+    prompt: md`What value of \(n\) makes the equation true?
+
+\[\frac{(3^n)^2}{3^{\ng 4}} = 3^{10}\]`,
+    answer: "3",
+    explanation: md`On top, multiply the exponents: \((3^n)^2 = 3^{2n}\). To divide, subtract the exponents: \(2n - (\ng 4) = 2n + 4\). This has to equal 10, so \(2n = 6\) and \(n = 3\). Check: \(\dfrac{(3^3)^2}{3^{\ng 4}} = \dfrac{3^6}{3^{\ng 4}} = 3^{6 + 4} = 3^{10}\). ✓`,
+  },
+];
