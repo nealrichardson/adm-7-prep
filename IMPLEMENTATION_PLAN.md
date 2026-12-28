@@ -7,7 +7,7 @@ Companion to [PLAN.md](PLAN.md). This file records the design decisions and how 
 | Topic | Decision |
 |---|---|
 | Scope | The 37 standards listed in PLAN.md, plus review units for the 7 grade-7 standards the list leaves out: 7.RP.1–3, 7.NS.1–3 and 7.G.4. The list probably omits them because Advanced Math 6 already covers them, but they made up 40% of the released Grade 7 test. 8.G.5 (angle sums, parallel lines) stays out: it's a Math 8 standard that isn't part of Advanced Math 7. That makes 44 standards in all. |
-| Problems | Hybrid: 20 authored problems per standard (written by Claude, each one individually, and reviewed by an adult), checked into the source, plus seeded random generators for topics that suit them, so practice never runs out. |
+| Problems | Hybrid: 20 authored problems per standard (written by Claude, each one individually, and proofread by a separate agent), checked into the source, plus seeded random generators for topics that suit them, so practice never runs out. |
 | Units | 30 units grouped by topic and ordered so earlier units build skills for later ones. Every problem is still tagged with its exact NC code. |
 | Stack | Vite + TypeScript + Preact (about 3 KB) on a static site; GitHub Actions builds it and deploys to GitHub Pages. KaTeX renders math. Visuals are drawn by custom SVG components (no charting library). |
 | State | One user per browser. All progress lives in `localStorage` under a versioned schema. |
@@ -198,7 +198,7 @@ Writing about 880 authored problems (44 standards × 20), and the generators, is
    - the share of calculator-inactive problems is reasonable in each unit.
 2. **Style check.** Each unit's problems are compared against the patterns in `resources/question-style-reference.md`: bulleted givens, the stock question phrasings, the mix of difficulty levels, and distractors that each come from a specific, nameable mistake.
 3. **Double-solve.** While writing, every authored problem is solved a second time on its own, separately from the stated answer, and any disagreement is flagged.
-4. **Adult review pass** of each unit's lesson and problems before it unlocks in production (a `reviewed: true` flag on each unit; unreviewed units appear only in dev builds).
+4. **Proofreading pass** of each unit's lesson and problems by the `proofread-unit` skill, which solves every question without seeing the key, before it unlocks in production (a `reviewed: true` flag on each unit; unreviewed units appear only in dev builds).
 5. **"Report a problem" button** on every problem. It saves the problem ID or seed, the student's answer and a note in `localStorage`, and a Settings screen lets an adult see and copy them.
 
 ## MVP: test the whole idea on Units 4–5
@@ -251,4 +251,4 @@ The MVP delivers milestones 1–2 and the core of milestones 4 and 6. Pilot cont
 - Readiness = at least 9 of the last 10; unit check pass = 90% (9 of 10); review quiz = 10 questions split 40/60.
 - Daily goal = 50 XP; at most 2 freezes.
 - No built-in calculator.
-- Lessons and problems are written by Claude and reviewed by an adult before release.
+- Lessons and problems are written by Claude and proofread by a separate agent before release.

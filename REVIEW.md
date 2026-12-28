@@ -31,7 +31,7 @@ Name the untested behavior and the case that should be tested.
 
 ## Don't report
 
-- `reviewed: false` on a unit. An adult flips it after checking the content. An agent setting it to `true` *is* a finding.
+- `reviewed: false` on a unit. The `proofread-unit` skill flips it. Setting it to `true` in a commit whose message doesn't start with `Proofread Unit` *is* a finding.
 - Raised minus signs (`⁻5`, `\ng 5`), `\( … \)` math delimiters, or a plain `$` for money. These are deliberate.
 - Features listed as "Deferred" in `IMPLEMENTATION_PLAN.md`.
 - Missing component or browser tests for changes that affect only markup or styling.

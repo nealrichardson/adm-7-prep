@@ -78,6 +78,6 @@ export type UnitContent = {
   cards: LessonCard[];
   problems: Problem[];
   generators: Generator[];
-  /** Set true only after an adult has reviewed the lesson and every problem. */
+  /** Set only by the proofread-unit skill, once every question has been checked. */
   reviewed: boolean;
 };

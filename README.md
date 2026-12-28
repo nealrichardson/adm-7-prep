@@ -15,7 +15,7 @@ npm run dev     # then open the printed URL
 
 ## Reviewing content before release
 
-New units are marked "not reviewed" and are hidden in production builds. To review them:
+New units are marked "not reviewed" and are hidden in production builds. The `proofread-unit` skill checks them and turns them on (`/proofread-unit 4` in Claude Code). To review one yourself:
 
 1. Open **Settings → Review content** (`#/content-review`) to see every lesson card and problem, with its answer, explanation, and the reasoning behind each wrong choice.
 2. When a unit is right, set `reviewed: true` in `src/content/<unit>/index.ts`.

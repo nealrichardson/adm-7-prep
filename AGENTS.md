@@ -57,6 +57,6 @@ Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Ea
 - Every multiple-choice distractor must come from a specific, nameable mistake, and its `distractorNotes` entry says what the mistake is. Every problem has a step-by-step `explanation`.
 - Numeric answers must fit the 10-character gridded box (`0-9 . - /`, space for mixed numbers). Any equivalent form is accepted.
 - **Double-solve** every problem before committing. Recompute each answer independently (a throwaway script that recomputes the values is good) and confirm that exactly one choice is correct.
-- New units start with `reviewed: false`. They are hidden in production until an adult checks them on the `#/content-review` page and flips the flag. Never set `reviewed: true` yourself.
+- New units start with `reviewed: false`. They are hidden in production until they have been proofread. Only the `proofread-unit` skill (`.claude/skills/proofread-unit/SKILL.md`) may set `reviewed: true`, and only when it finishes with nothing unresolved. The proofreader must not be the author. Students catch the rest with "Report a problem".
 - Generators (`Generator.make(rng)`) must be deterministic for a seed. The validator runs each one on 1,000 seeds.
 - To add a unit, create its folder and register it in `UNIT_CONTENT` in `src/content/units.ts`. Add standard names to `STANDARD_NAMES`.

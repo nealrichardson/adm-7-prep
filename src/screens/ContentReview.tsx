@@ -7,8 +7,8 @@ import { href } from "../router";
 
 /**
  * Everything in a unit on one page (lesson, problems with keys and
- * explanations, sample generator output), for the adult review pass that
- * precedes setting `reviewed: true`.
+ * explanations, sample generator output), for an adult who wants to look
+ * through it.
  */
 export function ContentReview({ units, unitId }: { units: Unit[]; unitId?: number }) {
   const shown = unitId ? units.filter((u) => u.id === unitId) : units;
@@ -19,7 +19,7 @@ export function ContentReview({ units, unitId }: { units: Unit[]; unitId?: numbe
       </a>
       <h1>Content review</h1>
       <p class="muted">
-        Check each lesson card and problem. When a unit is right, set <code>reviewed: true</code> in its <code>index.ts</code>.
+        Every lesson, question and answer in a unit, with samples from its question generators.
       </p>
       <div class="row">
         {units.map((u) => (
