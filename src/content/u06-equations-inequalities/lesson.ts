@@ -75,6 +75,12 @@ The $6 is paid once. The $4 is paid for each hour, so it multiplies \(h\):
 
 Jo stayed 3 hours.
 
+**When something goes down,** start with the first amount and subtract. A cafe has 40 ounces of honey and uses 5 ounces each day. After how many days will 10 ounces be left?
+
+\[\begin{aligned} 40 - 5d &= 10 \\ \ng 5d &= \ng 30 \quad \text{(subtract 40)} \\ d &= 6 \quad \text{(divide by } \ng 5) \end{aligned}\]
+
+After 6 days, 10 ounces will be left.
+
 **Use parentheses when a whole group repeats.** 3 kids each buy a drink and a $2 cookie for $15 in all: \(3(d + 2) = 15\). Here \(d\) is the cost of one drink, so \(d = 3\) dollars.
 
 **Two unknown amounts?** Write both with the same letter. If one rope is \(x\) feet long and another is 5 feet longer, together they are \(x + (x + 5) = 2x + 5\) feet.

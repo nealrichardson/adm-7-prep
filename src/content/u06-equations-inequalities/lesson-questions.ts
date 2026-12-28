@@ -97,12 +97,12 @@ export const writingEquations: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`Ivy had 36 stickers. She gives away 4 stickers each day. Now she has 12 stickers left. Which equation can be used to find \(d\), the number of days she has been giving stickers away?`,
+    prompt: md`Ivy had 36 stickers. She gave away 4 stickers each day until she had 12 left. Which equation can be used to find \(d\), the number of days she gave stickers away?`,
     choices: [md`\(36 + 4d = 12\)`, md`\(36 - 4d = 12\)`, md`\(4d - 36 = 12\)`, md`\(4d = 12\)`],
     answer: "B",
-    explanation: md`She starts with 36 and loses 4 for each day: \(36 - 4d\). That equals the 12 she has left, so \(36 - 4d = 12\).`,
+    explanation: md`She started with 36 and gave away 4 each day: \(36 - 4d\). That equals the 12 she had left, so \(36 - 4d = 12\).`,
     distractorNotes: {
-      A: md`She gives stickers **away**, so the number goes down. Subtract \(4d\).`,
+      A: md`She gave stickers **away**, so the number went down. Subtract \(4d\).`,
       C: md`This is backwards. Start with 36 and take away \(4d\).`,
       D: md`\(4d\) is the number of stickers she gave **away**. The 12 is what's left.`,
     },

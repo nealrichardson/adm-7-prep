@@ -89,6 +89,8 @@ describe("unit 6 generators", () => {
       const [a, b, r] = numbers(p.prompt) as [number, number, number];
       const form = /more than|less than|sum|subtracted from/.exec(p.prompt)![0];
       forms.add(form);
+      // "The number that is 5 more than 3 times a number" said "number" twice.
+      expect(p.prompt, label).not.toContain("number that is");
       const fits = (n: number) =>
         r === { "more than": b * n + a, "less than": b * n - a, sum: a * (n + b), "subtracted from": b * (n - a) }[form];
       const solution = Array.from({ length: 200 }, (_, n) => n).filter(fits);
@@ -104,7 +106,7 @@ describe("unit 6 generators", () => {
     eachSeed(equationStory, (p, label) => {
       const x = Number(p.answer);
       const [a, b, c] = numbers(p.prompt) as [number, number, number];
-      if (/photo book|climbing|jar/.test(p.prompt)) {
+      if (/necklace|climbing class|jar/.test(p.prompt)) {
         kinds.add("once-plus-each");
         expect(a + b * x, label).toBe(c);
       } else if (/lunch card|flour|balloon/.test(p.prompt)) {
@@ -141,9 +143,12 @@ describe("unit 6 generators", () => {
 
   it("inequality-story answer is the greatest or least number that works", () => {
     const seen = new Set<string>();
+    // Stories that stay realistic at 3 to 15 dollars, feet, pounds or sheets for each one.
+    const stories = /swim lessons|cart|party|save|puzzle|food drive|banner|train card|booklet/;
     eachSeed(inequalityStory, (p, label) => {
       const x = Number(p.answer);
       const nums = numbers(p.prompt) as [number, number, number];
+      expect(p.prompt, label).toMatch(stories);
       if (p.prompt.includes("***greatest***")) {
         const [max, once, each] = nums;
         const works = (n: number) => once + each * n <= max;

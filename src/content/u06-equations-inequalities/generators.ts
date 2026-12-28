@@ -125,7 +125,7 @@ export const writeEquation: Generator = {
       const onlyNumber = md`Only the number is multiplied by ${p}, so there are no parentheses around \(n\) and ${q}.`;
       const { sentence, correct, wrong, why } = {
         more: {
-          sentence: `The number that is ${q} more than ${p} times a number, \\(n\\), is ${r}.`,
+          sentence: `${q} more than ${p} times a number, \\(n\\), is ${r}.`,
           correct: plus,
           wrong: [
             { ...timesSum, note: onlyNumber },
@@ -135,7 +135,7 @@ export const writeEquation: Generator = {
           why: md`"${p} times a number" is \(${p}n\). "${q} more than" that means add ${q}`,
         },
         less: {
-          sentence: `The number that is ${q} less than ${p} times a number, \\(n\\), is ${r}.`,
+          sentence: `${q} less than ${p} times a number, \\(n\\), is ${r}.`,
           correct: minus,
           wrong: [
             { ...backMinus, note: md`This is backwards. Start with \(${p}n\) and take away ${q}.` },
@@ -198,8 +198,8 @@ export const equationStory: Generator = {
       const x = rng.int(3, 12);
       const r = p * x + q;
       const [story, ask, unit] = rng.pick([
-        [`A photo book costs $${q} plus $${p} for each page. Amara's photo book costs $${r}.`, "How many pages does it have?", "pages"],
-        [`A climbing gym charges $${q} to rent gear plus $${p} for each hour of climbing. Diego pays $${r}.`, "How many hours does he climb?", "hours"],
+        [`A necklace costs $${q} plus $${p} for each charm. Amara's necklace costs $${r}.`, "How many charms does it have?", "charms"],
+        [`A gym charges $${q} to join plus $${p} for each climbing class. Diego pays $${r}.`, "How many climbing classes does he take?", "classes"],
         [`Mei has $${q} in a jar. She adds $${p} each week.`, `After how many weeks will she have $${r}?`, "weeks"],
       ] as const);
       return {
@@ -377,7 +377,7 @@ export const inequalityStory: Generator = {
       const q = rng.int(5, 40);
       const max = total + q;
       const [story, ask, unit] = rng.pick([
-        [`Ruby has $${max} to spend at a fair. It costs $${q} to get in and $${p} for each ride.`, "What is the ***greatest*** number of rides she can go on?", "rides"],
+        [`Ruby has $${max} to spend on swim lessons. It costs $${q} to sign up and $${p} for each lesson.`, "What is the ***greatest*** number of lessons she can take?", "lessons"],
         [`A cart can hold at most ${max} pounds. A toolbox in the cart weighs ${q} pounds. Each brick weighs ${p} pounds.`, "What is the ***greatest*** number of bricks that can be added to the cart?", "bricks"],
         [`Jamal can spend at most $${max} on a party. He pays $${q} for decorations and $${p} for each guest's meal.`, "What is the ***greatest*** number of guests he can have?", "guests"],
       ] as const);
@@ -414,8 +414,8 @@ export const inequalityStory: Generator = {
     const start = total + limit;
     const answer = whole + 1; // the first whole number greater than total / p, whether or not it is whole
     const [story, ask, unit] = rng.pick([
-      [`A roll has ${start} feet of string. Each kite uses ${p} feet of string.`, `What is the ***least*** number of kites that will leave ***less than*** ${limit} feet of string on the roll?`, "kites"],
-      [`Tess has $${start} on a bus card. Each bus ride costs $${p}.`, `What is the ***least*** number of rides that will leave ***less than*** $${limit} on the card?`, "rides"],
+      [`A roll has ${start} feet of ribbon. Each banner uses ${p} feet of ribbon.`, `What is the ***least*** number of banners that will leave ***less than*** ${limit} feet of ribbon on the roll?`, "banners"],
+      [`Tess has $${start} on a train card. Each train ride costs $${p}.`, `What is the ***least*** number of rides that will leave ***less than*** $${limit} on the card?`, "rides"],
       [`A printer has ${start} sheets of paper. Each booklet uses ${p} sheets.`, `What is the ***least*** number of booklets that will leave ***fewer than*** ${limit} sheets in the printer?`, "booklets"],
     ] as const);
     const round =
