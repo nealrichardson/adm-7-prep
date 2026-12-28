@@ -16,15 +16,15 @@ export const unitRates: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`A crab moves \(\tfrac{1}{2}\) yard in \(\tfrac{1}{10}\) minute. Which expression gives its speed in yards per minute?`,
+    prompt: md`A crab moves \(\tfrac{1}{2}\) yard in \(\tfrac{1}{5}\) minute. Which expression gives its speed in yards per minute?`,
     choices: [
-      md`\(\tfrac{1}{10} \div \tfrac{1}{2}\)`,
-      md`\(\tfrac{1}{2} \div \tfrac{1}{10}\)`,
-      md`\(\tfrac{1}{2} \times \tfrac{1}{10}\)`,
-      md`\(\tfrac{1}{2} - \tfrac{1}{10}\)`,
+      md`\(\tfrac{1}{5} \div \tfrac{1}{2}\)`,
+      md`\(\tfrac{1}{2} \div \tfrac{1}{5}\)`,
+      md`\(\tfrac{1}{2} \times \tfrac{1}{5}\)`,
+      md`\(\tfrac{1}{2} - \tfrac{1}{5}\)`,
     ],
     answer: "B",
-    explanation: md`Yards **per minute** means yards divided by minutes: \(\tfrac12 \div \tfrac1{10}\). That equals \(\tfrac12 \times 10 = 5\) yards per minute.`,
+    explanation: md`Yards **per minute** means yards divided by minutes: \(\tfrac12 \div \tfrac15\). That equals \(\tfrac12 \times 5 = 2\tfrac12\) yards per minute.`,
     distractorNotes: {
       A: md`This gives minutes per yard. The unit after "per" is the one you divide by.`,
       C: md`This multiplies. To find the amount for 1 minute, divide.`,
@@ -136,13 +136,13 @@ export const equationsAndPoints: LessonQuestion[] = [
   {
     type: "mc",
     prompt: md`A graph shows the number of laps, \(y\), that Amara swims in \(x\) minutes. It is a straight line through \((0, 0)\), \((1, 2)\), and \((5, 10)\). Which point shows that she swims 2 laps per minute?`,
-    choices: [md`\((0, 0)\)`, md`\((1, 2)\)`, md`\((5, 10)\)`, md`None of these points`],
+    choices: [md`\((0, 0)\)`, md`\((1, 2)\)`, md`\((2, 1)\)`, md`\((5, 10)\)`],
     answer: "B",
     explanation: md`At \((1, 2)\), the time is 1 minute and the number of laps is 2. That is the unit rate: 2 laps in 1 minute.`,
     distractorNotes: {
       A: md`This point means 0 laps in 0 minutes. It doesn't show the rate.`,
-      C: md`This point means 10 laps in 5 minutes. You would still need to divide to get the unit rate.`,
-      D: md`Look for the point where \(x\) is 1. It shows the laps in 1 minute.`,
+      C: md`This swaps the coordinates. \(x\) is minutes and \(y\) is laps, so 1 minute goes first.`,
+      D: md`This point means 10 laps in 5 minutes. You would still need to divide to get the unit rate.`,
     },
   },
   {

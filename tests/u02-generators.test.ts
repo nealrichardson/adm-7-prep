@@ -64,8 +64,10 @@ describe("unit 2 generators", () => {
   it("use-unit-rate", () => {
     forSeeds(useUnitRate, (p, where) => {
       const [amount, time] = math(p.prompt).map(value);
-      const n = Number(/is that in (\d+) (?:minute|hour)s\?$/.exec(p.prompt)![1]);
-      expect(answer(p), where).toBeCloseTo((amount! / time!) * n, 9);
+      // The question repeats the story's verb: "A drill digs … how many feet will it dig in 8 minutes?"
+      const [, verb, n] = /will it (\w+) in (\d+) (?:minute|hour)s\?$/.exec(p.prompt)!;
+      expect(p.prompt, where).toMatch(new RegExp(String.raw`^A [a-z ]+ ${verb}s \\\(`));
+      expect(answer(p), where).toBeCloseTo((amount! / time!) * Number(n), 9);
     });
   });
 

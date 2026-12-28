@@ -23,12 +23,12 @@ const quantity = (f: Frac, one: string, many: string) => md`\(${mixed(f)}\) ${f[
 const answerText = ([n, d]: Frac) => (d === 1 ? `${n}` : `${n}/${d}`);
 
 const STORIES = [
-  { start: "A pump moves", one: "gallon", many: "gallons", per: "minute" },
-  { start: "A loom weaves", one: "yard of cloth", many: "yards of cloth", per: "hour" },
-  { start: "A leaky pipe drips", one: "cup of water", many: "cups of water", per: "hour" },
-  { start: "A frozen yogurt machine makes", one: "quart", many: "quarts", per: "minute" },
-  { start: "A drill digs", one: "foot", many: "feet", per: "minute" },
-  { start: "A mill grinds", one: "pound of corn", many: "pounds of corn", per: "minute" },
+  { who: "A pump", verb: "move", one: "gallon", many: "gallons", per: "minute" },
+  { who: "A loom", verb: "weave", one: "yard of cloth", many: "yards of cloth", per: "hour" },
+  { who: "A leaky pipe", verb: "drip", one: "cup of water", many: "cups of water", per: "hour" },
+  { who: "A frozen yogurt machine", verb: "make", one: "quart", many: "quarts", per: "minute" },
+  { who: "A drill", verb: "dig", one: "foot", many: "feet", per: "minute" },
+  { who: "A mill", verb: "grind", one: "pound of corn", many: "pounds of corn", per: "minute" },
 ] as const;
 
 const TIMES: Frac[] = [
@@ -66,7 +66,7 @@ export const unitRate: Generator = {
       type: "numeric",
       calculator: false,
       difficulty: 1,
-      prompt: md`${s.start} ${quantity(amount, s.one, s.many)} in ${quantity(time, s.per, `${s.per}s`)}. What is the unit rate, in ${units}?`,
+      prompt: md`${s.who} ${s.verb}s ${quantity(amount, s.one, s.many)} in ${quantity(time, s.per, `${s.per}s`)}. What is the unit rate, in ${units}?`,
       unit: units,
       answer: answerText(rate),
       explanation: md`"Per ${s.per}" means divide by the number of ${s.per}s: ${divide(amount, time, rate)}. The unit rate is \(${improper(rate)}\) ${units}.`,
@@ -87,7 +87,7 @@ export const useUnitRate: Generator = {
       type: "numeric",
       calculator: false,
       difficulty: 2,
-      prompt: md`${s.start} ${quantity(amount, s.one, s.many)} in ${quantity(time, s.per, `${s.per}s`)}. At this rate, how many ${s.many} is that in ${n} ${s.per}s?`,
+      prompt: md`${s.who} ${s.verb}s ${quantity(amount, s.one, s.many)} in ${quantity(time, s.per, `${s.per}s`)}. At this rate, how many ${s.many} will it ${s.verb} in ${n} ${s.per}s?`,
       unit: s.many,
       answer: String(rate[0] * n),
       explanation: md`First find the rate for 1 ${s.per}: ${divide(amount, time, rate)}. Then multiply by ${n} ${s.per}s: \(${rate[0]} \times ${n} = ${rate[0] * n}\).`,

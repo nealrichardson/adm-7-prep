@@ -168,7 +168,7 @@ Ana's drink has the most syrup per cup of water.`,
     id: "7.RP.1-11",
     standard: "NC.7.RP.1",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Yusuf roller-skates \(\tfrac{1}{4}\) mile in \(1\tfrac{1}{2}\) minutes. What is his speed in miles per ***hour***?`,
     choices: [md`6 miles per hour`, md`10 miles per hour`, md`15 miles per hour`, md`22.5 miles per hour`],
@@ -248,10 +248,10 @@ The \(1\tfrac12\)-pound bag costs the least per pound, $2.60.`,
     type: "numeric",
     calculator: true,
     difficulty: 2,
-    prompt: md`Nadia builds \(2\tfrac{1}{4}\) sections of a fence in \(\tfrac{3}{4}\) hour. At this rate, how many sections can she build in 5 hours?`,
+    prompt: md`Nadia builds \(3\tfrac{3}{8}\) sections of a fence in \(1\tfrac{1}{4}\) hours. At this rate, how many sections can she build in 5 hours?`,
     unit: "sections",
-    answer: "15",
-    explanation: md`Her rate is \(2\tfrac14 \div \tfrac34 = \tfrac94 \times \tfrac43 = 3\) sections per hour. In 5 hours she can build \(3 \times 5 = 15\) sections.`,
+    answer: "13.5",
+    explanation: md`Her rate is \(3\tfrac38 \div 1\tfrac14 = 3.375 \div 1.25 = 2.7\) sections per hour. In 5 hours she can build \(2.7 \times 5 = 13.5\) sections.`,
   },
   {
     id: "7.RP.1-15",
@@ -273,7 +273,7 @@ The \(1\tfrac12\)-pound bag costs the least per pound, $2.60.`,
     id: "7.RP.1-16",
     standard: "NC.7.RP.1",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A tractor plows \(\tfrac{5}{8}\) acre in \(1\tfrac{1}{4}\) hours. Leo says the tractor plows 2 acres per hour. Which statement is true?`,
     choices: [
@@ -296,16 +296,16 @@ The \(1\tfrac12\)-pound bag costs the least per pound, $2.60.`,
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`An art teacher makes light blue paint. She mixes \(\tfrac{2}{3}\) cup of blue paint with every \(\tfrac{1}{6}\) cup of white paint. How many cups of blue paint should she mix with \(1\tfrac{3}{4}\) cups of white paint?`,
+    prompt: md`An art teacher makes light blue paint. She mixes \(\tfrac{2}{3}\) cup of white paint with every \(\tfrac{1}{6}\) cup of blue paint. How many cups of white paint should she mix with \(1\tfrac{3}{4}\) cups of blue paint?`,
     unit: "cups",
     answer: "7",
-    explanation: md`Blue per cup of white: \(\tfrac23 \div \tfrac16 = \tfrac23 \times 6 = 4\) cups. For \(1\tfrac34\) cups of white: \(4 \times \tfrac74 = 7\) cups of blue.`,
+    explanation: md`White per cup of blue: \(\tfrac23 \div \tfrac16 = \tfrac23 \times 6 = 4\) cups. For \(1\tfrac34\) cups of blue: \(4 \times \tfrac74 = 7\) cups of white.`,
   },
   {
     id: "7.RP.1-18",
     standard: "NC.7.RP.1",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Two friends go jogging.
 
@@ -336,7 +336,7 @@ Which statement is true?`,
     prompt: md`Two pumps can fill a fish tank.
 
 - Pump A fills \(\tfrac{1}{4}\) of the tank in \(\tfrac{1}{2}\) hour.
-- Pump B fills \(\tfrac{1}{3}\) of the tank in \(1\tfrac{1}{3}\) hours.
+- Pump B fills \(\tfrac{1}{6}\) of the tank in \(\tfrac{2}{3}\) hour.
 
 The tank is empty, and both pumps are turned on. How many hours will it take to fill the tank?`,
     unit: "hours",
@@ -344,7 +344,7 @@ The tank is empty, and both pumps are turned on. How many hours will it take to 
     explanation: md`Find how much of the tank each pump fills per hour.
 
 - Pump A: \(\tfrac14 \div \tfrac12 = \tfrac12\) tank per hour
-- Pump B: \(\tfrac13 \div \tfrac43 = \tfrac13 \times \tfrac34 = \tfrac14\) tank per hour
+- Pump B: \(\tfrac16 \div \tfrac23 = \tfrac16 \times \tfrac32 = \tfrac14\) tank per hour
 
 Together they fill \(\tfrac12 + \tfrac14 = \tfrac34\) tank per hour. The time for 1 tank is \(1 \div \tfrac34 = \tfrac43 = 1\tfrac13\) hours.`,
   },
@@ -354,20 +354,20 @@ Together they fill \(\tfrac12 + \tfrac14 = \tfrac34\) tank per hour. The time fo
     type: "mc",
     calculator: true,
     difficulty: 3,
-    prompt: md`Mr. Cho is planting grass seed on a rectangular field.
+    prompt: md`Mr. Cho is planting grass seed on a rectangular lawn.
 
 - He uses \(\tfrac{3}{4}\) pound of seed for every \(4\tfrac{1}{2}\) square yards.
-- The field is 14 yards long and 3 yards wide.
+- The lawn is 14 yards long and 3 yards wide.
 - The seed costs $3.80 per pound.
 
-How much will the seed for the whole field cost?`,
+How much will the seed for the whole lawn cost?`,
     choices: [md`$47.29`, md`$35.47`, md`$26.60`, md`$21.53`],
     answer: "C",
-    explanation: md`Each pound covers \(4\tfrac12 \div \tfrac34 = 6\) square yards. The field's area is \(14 \times 3 = 42\) square yards, so he needs \(42 \div 6 = 7\) pounds. The cost is \(7 \times 3.80 = 26.60\) dollars.`,
+    explanation: md`Each pound covers \(4\tfrac12 \div \tfrac34 = 6\) square yards. The lawn's area is \(14 \times 3 = 42\) square yards, so he needs \(42 \div 6 = 7\) pounds. The cost is \(7 \times 3.80 = 26.60\) dollars.`,
     distractorNotes: {
       A: md`This multiplies \(4\tfrac12 \times \tfrac34\) to find how much 1 pound covers. Divide square yards by pounds instead.`,
       B: md`This acts as if a full pound covers only \(4\tfrac12\) square yards. It takes just \(\tfrac34\) pound to cover that much.`,
-      D: md`This uses the field's perimeter, 34 yards. Seed covers the **area**: \(14 \times 3 = 42\) square yards.`,
+      D: md`This uses the lawn's perimeter, 34 yards. Seed covers the **area**: \(14 \times 3 = 42\) square yards.`,
     },
   },
 ];
@@ -458,7 +458,7 @@ Which row shows \(y\)-values that are proportional to \(x\)?`,
       md`The dairy bottles 1 gallon each minute.`,
       md`The dairy never bottles any milk.`,
       md`In 0 minutes, the dairy bottles 0 gallons.`,
-      md`The dairy stops after 0 gallons are left.`,
+      md`The dairy has 0 gallons of milk left.`,
     ],
     answer: "C",
     explanation: md`In the point \((x, y)\), \(x\) is the number of minutes and \(y\) is the number of gallons. So \((0, 0)\) means 0 gallons in 0 minutes.`,
