@@ -63,6 +63,22 @@ describe("unit 17 generators", () => {
     });
   });
 
+  it("asks about the whole population by its size, in plain words", () => {
+    const asks: [Generator, RegExp][] = [
+      [predictFromSample, /Based on the sample, about how many of the ([\d,]+) [\w ]+\?$/],
+      [combineSamples, /Based on all three samples together, about how many of the ([\d,]+) [\w ]+\?$/],
+      [spreadOfEstimates, /Each sample is used to predict how many of the ([\d,]+) [\w ]+\. What is the difference/],
+    ];
+    for (const [g, question] of asks) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const { prompt } = makeGenerated(g, seed);
+        const asked = question.exec(prompt);
+        expect(asked, prompt).not.toBeNull();
+        expect(asked![1], prompt).toBe(/has ([\d,]+) /.exec(prompt)![1]);
+      }
+    }
+  });
+
   it("spread-of-estimates subtracts the least prediction from the greatest", () => {
     recompute(spreadOfEstimates, (prompt) => {
       const [pop, n] = numbers(/has (\d+) [\w ]+\. Four random samples of (\d+) /, prompt);

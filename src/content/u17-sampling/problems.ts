@@ -155,7 +155,7 @@ Which conclusion is valid?`,
     id: "7.SP.1-08",
     standard: "NC.7.SP.1",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A theater group has 180 members. Of these, 108 are children and the rest are adults. The director wants to survey a sample of 30 members that has the same makeup as the group. How many ***adults*** should be in the sample?`,
     unit: "adults",
@@ -332,7 +332,7 @@ The host says, "About 82% of the people in our city want a new stadium." Which s
     id: "7.SP.1-17",
     standard: "NC.7.SP.1",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 3,
     prompt: md`At a grocery store, 60% of the shoppers come on weekdays and 40% come on weekends. The manager asks 100 shoppers if they want the store to stay open later. The table shows the results.
 
@@ -460,7 +460,7 @@ const sp2: Problem[] = [
     id: "7.SP.2-03",
     standard: "NC.7.SP.2",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A jar holds 500 buttons. Malik takes a random sample of 60 buttons. The table shows the results.
 
@@ -594,7 +594,7 @@ How many percentage points apart are the greatest and least estimates?`,
     id: "7.SP.2-10",
     standard: "NC.7.SP.2",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A town has 900 dogs. A vet takes three different random samples of 40 dogs and counts the dogs that weigh more than 50 pounds.
 
@@ -744,7 +744,7 @@ Which conclusion is ***best*** supported by the samples?`,
     id: "7.SP.2-16",
     standard: "NC.7.SP.2",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 3,
     prompt: md`A company says that 30% of its snack packs have a prize inside. Five students each open a random sample of 40 packs. The table shows the results.
 
@@ -775,7 +775,7 @@ Which conclusion is ***best*** supported by the results?`,
     id: "7.SP.2-17",
     standard: "NC.7.SP.2",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`There are 2,000 people at a concert. Four random samples of 80 people are asked if they bought a T-shirt. The table shows the results.
 
@@ -797,7 +797,7 @@ Each sample is used to predict how many people at the concert bought a T-shirt. 
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`Hana and Theo each take a random sample of 25 cars from the same huge parking lot. No car is in both samples. Hana finds 9 silver cars. Theo finds 11 silver cars. Based on both samples together, what percent of the cars in the parking lot should they predict are silver?`,
+    prompt: md`Hana and Theo each take a random sample of 25 cars from the same huge parking lot. No car is in both samples. Hana finds 9 silver cars. Theo finds 11 silver cars. Based on both samples together, about what percent of the cars in the parking lot are silver?`,
     unit: "percent",
     answer: "40",
     explanation: md`Together they found \(9 + 11 = 20\) silver cars out of \(25 + 25 = 50\) cars. \(20 \div 50 = 0.40\), or 40%.`,
@@ -833,7 +833,7 @@ Based on the sample, which is the ***best*** estimate of the total number of bik
     type: "numeric",
     calculator: false,
     difficulty: 1,
-    prompt: md`In a random sample of customers at a bakery, 15% bought a bagel. The bakery had 1,800 customers this week. Based on the sample, about how many customers bought a bagel this week?`,
+    prompt: md`A bakery had 1,800 customers this week. In a random sample of these customers, 15% bought a bagel. Based on the sample, about how many of this week's customers bought a bagel?`,
     unit: "customers",
     answer: "270",
     explanation: md`Use the same percent for the population: \(0.15 \times 1{,}800 = 270\) customers. Or find 10% (180) and 5% (90), and add: \(180 + 90 = 270\).`,

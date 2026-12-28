@@ -74,7 +74,7 @@ export const predictFromSample: Generator = {
       type: "numeric",
       calculator: true,
       difficulty: askNot ? 2 : 1,
-      prompt: md`${c.setup} ${text(pop)} ${c.who}. In a random sample of ${n} ${c.who}, ${count} ${c.trait}. Based on the sample, what is the best estimate of the number of ${c.who} in the whole population ${c.rel} ${askNot ? c.not : c.trait}?`,
+      prompt: md`${c.setup} ${text(pop)} ${c.who}. In a random sample of ${n} ${c.who}, ${count} ${c.trait}. Based on the sample, about how many of the ${text(pop)} ${c.who} ${askNot ? c.not : c.trait}?`,
       unit: c.who,
       answer: String(answer),
       explanation: md`${askNot ? md`In the sample, \(${n} - ${count} = ${used}\) ${c.who} ${c.not}. ` : ""}The population is \(${tex(pop)} \div ${n} = ${k}\) times as big as the sample. So multiply the ${used} in the sample by ${k}: \(${used} \times ${k} = ${tex(answer)}\).`,
@@ -114,7 +114,7 @@ export const combineSamples: Generator = {
 
 ${countTable(c, counts)}
 
-Use all three samples together. What is the best estimate of the number of ${c.who} in the whole population ${c.rel} ${c.trait}?`,
+Based on all three samples together, about how many of the ${text(pop)} ${c.who} ${c.trait}?`,
       unit: c.who,
       answer: String(total * k),
       explanation: md`Put the samples together: \(${counts.join(" + ")} = ${total}\) out of \(3 \times ${n} = ${3 * n}\) ${c.who}. The population is \(${tex(pop)} \div ${3 * n} = ${k}\) times as big, so the estimate is \(${total} \times ${k} = ${tex(total * k)}\).`,
@@ -143,7 +143,7 @@ export const spreadOfEstimates: Generator = {
 
 ${countTable(c, counts)}
 
-Each sample is used to predict the number of ${c.who} ${c.rel} ${c.trait} in the whole population. What is the difference between the greatest prediction and the least prediction?`,
+Each sample is used to predict how many of the ${text(pop)} ${c.who} ${c.trait}. What is the difference between the greatest prediction and the least prediction?`,
       unit: c.who,
       answer: String((hi - lo) * k),
       explanation: md`The population is \(${tex(pop)} \div ${n} = ${k}\) times as big as each sample. The greatest prediction is \(${hi} \times ${k} = ${tex(hi * k)}\). The least is \(${lo} \times ${k} = ${tex(lo * k)}\). The difference is \(${tex(hi * k)} - ${tex(lo * k)} = ${tex((hi - lo) * k)}\).`,

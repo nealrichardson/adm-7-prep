@@ -75,19 +75,19 @@ export const populations: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`A company makes 10,000 fireworks. To test a firework, a worker has to set it off. Why should the company test only a sample?`,
+    prompt: md`A scientist wants to know the mean height of the 40,000 pine trees in a forest. Why does it make sense to measure only a sample of the trees?`,
     choices: [
       md`A sample always gives an exact answer.`,
-      md`A tested firework does not belong to the population.`,
-      md`Testing all the fireworks would leave none to sell.`,
-      md`The company does not know how many fireworks it made.`,
+      md`The trees she measures do not belong to the population.`,
+      md`Measuring all the trees would take too much time.`,
+      md`She wants to know only about the trees she measures.`,
     ],
     answer: "C",
-    explanation: md`Each test uses up a firework. If the company tested all 10,000, it would have nothing left.`,
+    explanation: md`Measuring 40,000 trees would take a very long time. Measuring a sample is much faster, and it can still give a good estimate.`,
     distractorNotes: {
       A: md`A sample gives an **estimate**. It may be a little off.`,
-      B: md`The tested fireworks are part of the population. That's why they tell you about it.`,
-      D: md`The company does know: it made 10,000.`,
+      B: md`The trees in the sample are part of the population. That's why they tell her about it.`,
+      D: md`She wants to know about **all** 40,000 trees. The sample helps her estimate their mean height.`,
     },
   },
   {
@@ -281,7 +281,7 @@ export const estimating: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`In a random sample of 25 campers, 10 chose archery. What percent of all the campers would you predict chose archery?`,
+    prompt: md`In a random sample of 25 campers, 10 chose archery. Based on the sample, about what percent of all the campers chose archery?`,
     unit: "percent",
     answer: "40",
     explanation: md`The share in the sample is \(10 \div 25 = 0.40 = 40\%\). The population should be about the same.`,
