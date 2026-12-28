@@ -1,5 +1,5 @@
 /**
- * Units taught lesson by lesson (every card has `practice`). The student passes
+ * Units are taught lesson by lesson. The student passes
  * each lesson with LESSON_PASS_RUN right answers in a row. After LESSON_CAP
  * lesson questions, or once every lesson is passed, comes a quiz on the lessons
  * seen so far. Like bowling's 10th frame, a run that's alive at the cap gets to
@@ -9,7 +9,7 @@
  */
 import type { State, UnitProgress } from "../storage/schema";
 import type { Day } from "./dates";
-import { isReady, recordAnswer, unitProgress } from "./progress";
+import { recordAnswer, unitProgress } from "./progress";
 import { makeGenerated } from "./scheduler";
 import type { LessonCard, LessonQuestion, Rng, UnitContent } from "./types";
 
@@ -21,10 +21,6 @@ export const LESSON_CAP = 10;
 export const QUIZ_PASS = 9;
 
 type LessonUnit = { id: number; content: UnitContent };
-
-export function hasLessons(content: UnitContent): boolean {
-  return content.cards.some((c) => c.practice);
-}
 
 const finished = (up: UnitProgress) => up.status === "mastered" || up.status === "review";
 
@@ -66,10 +62,20 @@ export function finishQuiz(state: State, unit: LessonUnit, score: number): void 
   if (score >= QUIZ_PASS && lessonsPassed(up, unit.content.cards) === unit.content.cards.length) up.quizPassed = true;
 }
 
-/** Whether the unit check is unlocked. */
-export function checkReady(up: UnitProgress | undefined, content: UnitContent): boolean {
-  if (!up) return false;
-  return hasLessons(content) ? up.quizPassed : isReady(up);
+/**
+ * Whether the student may take the unit check, and why:
+ * - "retake": the unit is mastered already;
+ * - "ready": they passed every lesson and a quiz, or a review unit they had mastered needs a refresher;
+ * - "testOut": a review unit they haven't passed yet, whose check is open from the start.
+ */
+export type CheckAccess = "locked" | "testOut" | "ready" | "retake";
+
+export function checkAccess(up: UnitProgress | undefined, unit: { id: number; reviewUnit?: boolean }): CheckAccess {
+  if (!up || up.status === "locked") return "locked";
+  if (up.status === "mastered") return "retake";
+  if (up.quizPassed) return "ready";
+  if (!unit.reviewUnit) return "locked";
+  return up.status === "review" ? "ready" : "testOut";
 }
 
 /** Time for a quiz: the cap is reached and no run of right answers is still going. */
@@ -80,7 +86,7 @@ export function quizDue(up: UnitProgress, cards: LessonCard[]): boolean {
 
 export type UnitStep = { kind: "lesson"; index: number } | { kind: "quiz" } | { kind: "check" } | { kind: "practice" };
 
-/** What the student should do next in a unit taught lesson by lesson. */
+/** What the student should do next in a unit. */
 export function lessonUnitStep(up: UnitProgress | undefined, cards: LessonCard[]): UnitStep {
   if (!up) return { kind: "lesson", index: 0 };
   if (finished(up)) return { kind: "practice" };
@@ -92,7 +98,7 @@ export function lessonUnitStep(up: UnitProgress | undefined, cards: LessonCard[]
 
 /** A lesson's authored questions in order, `check` first. Their ids (`<lesson id>/<n>`) name them in problem reports. */
 export function lessonQuestions(card: LessonCard): (LessonQuestion & { id: string })[] {
-  return [...(card.check ? [card.check] : []), ...(card.practice?.questions ?? [])].map((q, i) => ({ ...q, id: `${card.id}/${i + 1}` }));
+  return [card.check, ...card.practice.questions].map((q, i) => ({ ...q, id: `${card.id}/${i + 1}` }));
 }
 
 /**
@@ -102,7 +108,7 @@ export function lessonQuestions(card: LessonCard): (LessonQuestion & { id: strin
  */
 export function pickLessonQuestion(card: LessonCard, asked: number, rng: Rng): LessonQuestion & { id: string } {
   const authored = lessonQuestions(card);
-  const generators = card.practice?.generators ?? [];
+  const { generators } = card.practice;
   if (generators.length === 0) return authored[asked % authored.length]!;
   if (asked % 2 === 0 && asked / 2 < authored.length) return authored[asked / 2]!;
   return makeGenerated(rng.pick(generators), rng.int(1, 2 ** 31 - 1));

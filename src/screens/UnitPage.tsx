@@ -1,10 +1,9 @@
 import type { Unit } from "../content/units";
 import { shortCode, STANDARD_NAMES } from "../content/units";
-import { checkReady, hasLessons, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
-import { CHECK_PASS, READY_WINDOW } from "../engine/progress";
+import { checkAccess, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../engine/lessons";
+import { CHECK_LENGTH, CHECK_PASS, READY_WINDOW } from "../engine/progress";
 import type { State } from "../storage/schema";
 import { href } from "../router";
-import { ReadinessMeter } from "../components/ReadinessMeter";
 import { nextStep } from "./Home";
 
 export function UnitPage({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
@@ -12,9 +11,8 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
   const status = up?.status ?? "locked";
   const locked = status === "locked";
   const cards = unit.content.cards;
-  const byLesson = hasLessons(unit.content);
-  const ready = checkReady(up, unit.content);
-  const canQuiz = !byLesson || (up !== undefined && quizCards(up, cards).length > 0);
+  const access = checkAccess(up, unit);
+  const canQuiz = up !== undefined && quizCards(up, cards).length > 0;
   const prev = units[units.indexOf(unit) - 1];
   const step = nextStep(state, unit);
 
@@ -56,12 +54,25 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
         </ul>
       </section>
 
+      {access === "testOut" && (
+        <section class="card">
+          <h2>Already know this?</h2>
+          <p class="muted">
+            Take the unit check now. Get {CHECK_PASS}/{CHECK_LENGTH} and you've mastered the unit, no lessons needed. If you don't pass, the lessons will
+            get you there.
+          </p>
+          <a class="btn" href={href("unit", unit.id, "check")}>
+            Test out
+          </a>
+        </section>
+      )}
+
       <section class="card">
-        <h2>{byLesson ? "Lessons" : "Lesson"}</h2>
+        <h2>Lessons</h2>
         <ol class="lesson-list">
           {cards.map((c, i) => {
             const link = <a href={href("unit", unit.id, "lesson", i + 1)}>{c.title}</a>;
-            if (!byLesson || locked || !up) return <li>{link}</li>;
+            if (locked || !up) return <li>{link}</li>;
             const run = up.lessons[c.id]?.run ?? 0;
             return (
               <li>
@@ -71,7 +82,7 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
             );
           })}
         </ol>
-        {byLesson && !locked && step.to.includes("/lesson") && (
+        {!locked && step.to.includes("/lesson") && (
           <a class="btn primary" href={step.to}>
             {step.label}
           </a>
@@ -80,34 +91,24 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
 
       {!locked && (
         <section class="card">
-          <h2>{byLesson ? "Quiz" : "Practice"}</h2>
-          {byLesson ? (
-            <p class="muted">
-              10 questions from the lessons you've worked on. Pass every lesson, then get {QUIZ_PASS}/10 on a quiz to unlock the unit check. Pass the
-              check with {CHECK_PASS}/10 to master the unit.
-            </p>
-          ) : (
-            <>
-              <ReadinessMeter recent={up?.recent ?? []} />
-              <p class="muted">
-                Get {READY_WINDOW - 1} of your last {READY_WINDOW} right, including some harder ones, to unlock the unit check. Pass the check
-                with {CHECK_PASS}/10 to master the unit.
-              </p>
-            </>
-          )}
+          <h2>Quiz</h2>
+          <p class="muted">
+            10 questions from the lessons you've worked on. Pass every lesson, then get {QUIZ_PASS}/10 on a quiz to unlock the unit check. Pass the
+            check with {CHECK_PASS}/10 to master the unit.
+          </p>
           <div class="row">
             {canQuiz ? (
               <a class={`btn ${step.to.endsWith("practice") ? "primary" : ""}`} href={href("unit", unit.id, "practice")}>
-                {byLesson ? "Take a quiz" : "Practice"}
+                Take a quiz
               </a>
             ) : (
               <button class="btn" disabled title="Start a lesson first">
                 Quiz 🔒
               </button>
             )}
-            {ready || status === "mastered" ? (
+            {access === "testOut" ? null : access !== "locked" ? (
               <a class={`btn ${step.to.endsWith("check") ? "primary" : ""}`} href={href("unit", unit.id, "check")}>
-                {status === "mastered" ? "Retake unit check" : "Take the unit check"}
+                {access === "retake" ? "Retake unit check" : "Take the unit check"}
               </a>
             ) : (
               <button class="btn" disabled title="Keep practicing to unlock">

@@ -164,7 +164,7 @@ describe("unit 21 generators", () => {
   });
 
   it("each generator is practiced in exactly one lesson", () => {
-    const used = cards.flatMap((c) => c.practice!.generators.map((g) => g.id));
+    const used = cards.flatMap((c) => c.practice.generators.map((g) => g.id));
     expect(used.sort()).toEqual(generators.map((g) => g.id).sort());
   });
 });

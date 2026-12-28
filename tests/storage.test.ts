@@ -14,7 +14,6 @@ describe("migrate", () => {
     expect(s.currentUnit).toBe(5);
     expect(s.units[4]).toEqual({
       status: "mastered",
-      lessonSeen: false,
       recent: [],
       lessons: {},
       sinceQuiz: 0,
@@ -28,13 +27,25 @@ describe("migrate", () => {
     const s = defaultState();
     s.units[4] = {
       status: "open",
-      lessonSeen: false,
       recent: [],
       lessons: { "like-terms": { asked: 4, run: 3, passed: true }, factoring: { asked: 2, run: 2, passed: false } },
       sinceQuiz: 6,
       quizPassed: false,
     };
     expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
+  });
+  it("drops lessonSeen from older saves without losing anything else in the unit", () => {
+    const unit = {
+      status: "review" as const,
+      bestCheck: 9,
+      recent: [{ pid: "7.EE.1-01", standard: "NC.7.EE.1" as const, correct: true, difficulty: 2 as const }],
+      lessons: { "like-terms": { asked: 4, run: 3, passed: true } },
+      sinceQuiz: 4,
+      quizPassed: true,
+    };
+    const s = { ...defaultState(), currentUnit: 4 };
+    for (const lessonSeen of [true, false])
+      expect(migrate({ ...s, units: { 4: { ...unit, lessonSeen } } })).toEqual({ ...s, units: { 4: unit } });
   });
   it("adds an empty report list to older saves and keeps saved reports", () => {
     expect(migrate({ schema: 1, currentUnit: 4 }).reports).toEqual([]);

@@ -39,6 +39,17 @@ describe("scheduler", () => {
     for (let i = 1; i < ids.length; i++) expect(ids.slice(Math.max(0, i - 10), i)).not.toContain(ids[i]);
   });
 
+  it("focused practice sticks to the standards missed on the check", () => {
+    const s = defaultState();
+    ensureUnits(s, [4, 5]);
+    const rng = makeRng(7);
+    for (let i = 0; i < 30; i++) {
+      const p = pickPractice(s, u4, rng, { focus: ["NC.7.EE.2"] });
+      expect(p.standard).toBe("NC.7.EE.2");
+      recordAnswer(s, p, i % 3 > 0, { mode: "practice", unitId: 4, today });
+    }
+  });
+
   it("review mixes in earlier units when they exist", () => {
     const s = defaultState();
     const quiz = pickReview(s, u5, [u4], makeRng(4), today);

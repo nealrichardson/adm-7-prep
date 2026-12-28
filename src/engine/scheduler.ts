@@ -112,7 +112,7 @@ export function pickQuiz(state: State, unit: SchedUnit, cards: LessonCard[], rng
   const prompts = new Set<string>();
   const order = rng.shuffle(cards);
   for (let i = 0; i < PRACTICE_LENGTH; i++) {
-    const practice = order[i % order.length]!.practice!;
+    const practice = order[i % order.length]!.practice;
     const difficulty = QUIZ_DOK[i]!;
     const authored = unit.content.problems.filter((p) => practice.quiz.includes(p.id) && !prompts.has(p.prompt));
     const unseen = authored.filter((p) => seenCount(state, p.id) === 0);

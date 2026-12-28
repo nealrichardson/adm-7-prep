@@ -256,6 +256,10 @@ h3 {
   font-size: 0.95rem;
 }
 
+.test-out {
+  margin: 12px 0 0;
+}
+
 .mixed-review {
   display: flex;
   flex-direction: column;
@@ -429,15 +433,6 @@ h3 {
 .dot.right {
   background: var(--good);
   border-color: var(--good);
-}
-
-.dot.wrong {
-  background: var(--bad);
-  border-color: var(--bad);
-}
-
-.dot.hard {
-  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px #c7d2fe;
 }
 
 /* ---------- lesson ---------- */

@@ -58,13 +58,10 @@ export type LessonCard = {
   title: string;
   /** Markdown + KaTeX. */
   body: string;
-  /** Optional inline check, and the first question of a lesson with `practice`. */
-  check?: LessonQuestion;
-  /**
-   * What the student works through to pass the lesson. Either every card in a
-   * unit has this (the unit is taught lesson by lesson) or none does.
-   */
-  practice?: {
+  /** The first question of the lesson. */
+  check: LessonQuestion;
+  /** What the student works through to pass the lesson. */
+  practice: {
     /** Easy, single-skill questions asked after `check`, separate from the unit's problems. */
     questions: LessonQuestion[];
     /** Unlimited extra questions, also used in quizzes. Must be in the unit's `generators` too. */

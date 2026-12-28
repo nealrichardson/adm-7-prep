@@ -1,4 +1,4 @@
-import { defaultState, SCHEMA_VERSION, type State } from "./schema";
+import { defaultState, SCHEMA_VERSION, type State, type UnitProgress } from "./schema";
 
 /**
  * Turn whatever is in localStorage into a valid current-schema State.
@@ -21,11 +21,11 @@ export function migrate(raw: unknown): State {
     settings: { ...base.settings, ...s.settings },
     reports: s.reports ?? [],
     units: Object.fromEntries(
-      Object.entries(s.units ?? {}).map(([k, u]) => [
+      // `lessonSeen` belonged to the first lesson flow. Drop it from older saves.
+      Object.entries(s.units ?? {}).map(([k, { lessonSeen: _, ...u }]: [string, UnitProgress & { lessonSeen?: boolean }]) => [
         k,
         {
           ...u,
-          lessonSeen: u.lessonSeen ?? false,
           recent: u.recent ?? [],
           lessons: u.lessons ?? {},
           sinceQuiz: u.sinceQuiz ?? 0,

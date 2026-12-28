@@ -47,7 +47,7 @@ describe("lesson question ids", () => {
     const rng = makeRng(3);
     let generated = 0;
     for (const card of unit04.cards) {
-      const authored = [card.check!, ...card.practice!.questions];
+      const authored = [card.check, ...card.practice.questions];
       for (let n = 0; n < 20; n++) {
         const q = pickLessonQuestion(card, n, rng);
         if (q.id.startsWith("gen:")) {

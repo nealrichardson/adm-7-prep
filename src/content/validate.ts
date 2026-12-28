@@ -106,16 +106,15 @@ function checkGenerator(g: Generator, unit: UnitMeta): string[] {
   return errors;
 }
 
-/** Lessons with `practice`: enough questions, and every unit problem belongs to exactly one lesson. */
+/** Every lesson has a check and enough questions, and every unit problem belongs to exactly one lesson. */
 export function checkLessonPractice(content: UnitContent, unit: UnitMeta): string[] {
   const { cards, problems, generators } = content;
-  if (cards.every((c) => !c.practice)) return [];
   const errors: string[] = [];
   const e = (msg: string) => errors.push(`unit ${unit.id}: ${msg}`);
   const quizCount = new Map<string, number>(problems.map((p) => [p.id, 0]));
   for (const c of cards) {
     if (!c.practice || !c.check) {
-      e(`lesson "${c.id}" needs check and practice, like the unit's other lessons`);
+      e(`lesson "${c.id}" needs check and practice`);
       continue;
     }
     const { questions, generators: gens, quiz } = c.practice;

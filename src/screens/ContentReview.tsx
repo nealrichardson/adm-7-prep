@@ -39,7 +39,7 @@ export function ContentReview({ units, unitId }: { units: Unit[]; unitId?: numbe
               <div class="eyebrow">Lesson {i + 1}</div>
               <h3>{c.title}</h3>
               <Md text={c.body} />
-              {[...(c.check ? [c.check] : []), ...(c.practice?.questions ?? [])].map((q, j) => (
+              {[c.check, ...c.practice.questions].map((q, j) => (
                 <ProblemDetail p={{ ...q, id: `lesson ${i + 1} question ${j + 1}` }} />
               ))}
             </article>

@@ -7,7 +7,7 @@ const key: Answers = Object.fromEntries(items.map((i) => [i.id, i.question.answe
 
 describe("proofreading a unit", () => {
   it("covers every lesson question, authored problem and generator, with unique ids", () => {
-    const lesson = unit04.cards.reduce((n, c) => n + 1 + c.practice!.questions.length, 0);
+    const lesson = unit04.cards.reduce((n, c) => n + 1 + c.practice.questions.length, 0);
     expect(items).toHaveLength(lesson + unit04.problems.length + unit04.generators.length * GENERATOR_SAMPLES);
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
   });

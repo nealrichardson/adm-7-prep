@@ -25,10 +25,9 @@ export type LessonProgress = {
 export type UnitProgress = {
   status: UnitStatus;
   bestCheck?: number;
-  lessonSeen: boolean;
-  /** Last 10 practice attempts in this unit (oldest first); drives readiness. */
+  /** Last 10 practice attempts in this unit (oldest first); decides when a unit that needs review is mastered again. */
   recent: PracticeAttempt[];
-  /** By LessonCard id, for lessons the student has worked on. Only used in units taught lesson by lesson. */
+  /** By LessonCard id, for lessons the student has worked on. */
   lessons: Record<string, LessonProgress>;
   /** Lesson questions answered since the last quiz. */
   sinceQuiz: number;

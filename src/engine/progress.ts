@@ -31,7 +31,6 @@ export type Mode = "practice" | "check" | "review" | "lesson";
 export function unitProgress(state: State, unitId: number): UnitProgress {
   return (state.units[unitId] ??= {
     status: "locked",
-    lessonSeen: false,
     recent: [],
     lessons: {},
     sinceQuiz: 0,
@@ -123,7 +122,7 @@ function pruneProblems(state: State): void {
     .forEach((id) => delete state.problems[id]);
 }
 
-/** Ready for the unit check: ≥9 of the last 10 practice answers right, at least one DOK ≥ 2. */
+/** Ready to restore a unit that needs review: ≥9 of the last 10 practice answers right, at least one DOK ≥ 2. */
 export function isReady(up: UnitProgress): boolean {
   const r = up.recent.slice(-READY_WINDOW);
   return (

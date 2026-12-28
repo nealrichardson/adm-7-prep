@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { unit04 } from "../src/content/u04-linear-expressions";
+import { UNIT_META } from "../src/content/units";
 import { unit05 } from "../src/content/u05-multi-step-rational";
 import {
-  checkReady,
+  checkAccess,
   finishQuiz,
   LESSON_CAP,
   lessonOpen,
@@ -12,12 +13,12 @@ import {
   quizCards,
   recordLessonAnswer,
 } from "../src/engine/lessons";
-import { ensureUnits, finishCheck, unitProgress } from "../src/engine/progress";
+import { ensureUnits, finishCheck, finishReview, recordAnswer } from "../src/engine/progress";
 import { makeRng } from "../src/engine/rng";
 import { pickCheck, pickQuiz } from "../src/engine/scheduler";
 import { defaultState } from "../src/storage/schema";
 import type { StandardCode } from "../src/engine/types";
-import { mkUnit } from "./fixtures";
+import { mkProblem, mkUnit } from "./fixtures";
 
 const today = "2026-12-28";
 const standards: StandardCode[] = ["NC.7.EE.1", "NC.7.EE.2"];
@@ -108,10 +109,10 @@ describe("the cap and the quiz", () => {
     expect(lessonsPassed(up(), cards)).toBe(5);
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
     finishQuiz(s, unit, 8);
-    expect(checkReady(up(), unit04)).toBe(false);
+    expect(checkAccess(up(), unit)).toBe("locked");
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "quiz" });
     finishQuiz(s, unit, 9);
-    expect(checkReady(up(), unit04)).toBe(true);
+    expect(checkAccess(up(), unit)).toBe("ready");
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "check" });
     finishCheck(s, 4, 9, [4, 5], today);
     expect(lessonUnitStep(up(), cards)).toEqual({ kind: "practice" });
@@ -124,14 +125,84 @@ describe("the cap and the quiz", () => {
     expect(quizCards(up(), cards)).toEqual(cards);
   });
 
-  it("units without lesson practice still use the readiness rule", () => {
-    const { s } = setup();
-    const { content } = mkUnit(5, ["NC.7.EE.3"]);
-    const up = unitProgress(s, 5);
-    up.quizPassed = true;
-    expect(checkReady(up, content)).toBe(false);
-    up.recent = Array.from({ length: 10 }, () => ({ pid: "x", standard: "NC.7.EE.3", correct: true, difficulty: 2 }));
-    expect(checkReady(up, content)).toBe(true);
+});
+
+describe("who may take the unit check", () => {
+  const reviewUnit = { ...mkUnit(4, standards), reviewUnit: true };
+  const [first, second] = reviewUnit.content.cards;
+
+  function start() {
+    const s = defaultState();
+    ensureUnits(s, [4, 5]);
+    return { s, up: () => s.units[4]! };
+  }
+
+  it("lets a student test out of a review unit at any point before passing it", () => {
+    const { s, up } = start();
+    expect(checkAccess(up(), reviewUnit)).toBe("testOut");
+    for (const card of [first!, second!]) {
+      for (let i = 0; i < 3; i++) recordLessonAnswer(s, 4, card.id, true, today);
+      expect(checkAccess(up(), reviewUnit)).toBe("testOut");
+    }
+    finishQuiz(s, reviewUnit, 9);
+    expect(checkAccess(up(), reviewUnit)).toBe("ready"); // earned the usual way
+  });
+
+  it("keeps the check locked in other units until a quiz is passed", () => {
+    const { s, up } = start();
+    expect(checkAccess(up(), unit)).toBe("locked");
+    expect(checkAccess(up(), { ...unit, reviewUnit: false })).toBe("locked");
+    for (let i = 0; i < 10; i++) recordAnswer(s, mkProblem("NC.7.EE.1", i, 2), true, { mode: "practice", unitId: 4, today });
+    expect(checkAccess(up(), unit)).toBe("locked"); // practice alone doesn't unlock it
+  });
+
+  it("doesn't open a review unit the student hasn't reached", () => {
+    const { s } = start();
+    expect(checkAccess(s.units[5], reviewUnit)).toBe("locked");
+    expect(checkAccess(undefined, reviewUnit)).toBe("locked");
+  });
+
+  it("passing masters the unit without any lessons and opens the next", () => {
+    const { s, up } = start();
+    expect(finishCheck(s, 4, 9, [4, 5], today)).toEqual({ passed: true, nextUnit: 5 });
+    expect(up().status).toBe("mastered");
+    expect(s.currentUnit).toBe(5);
+    expect(checkAccess(up(), reviewUnit)).toBe("retake");
+    expect(lessonUnitStep(up(), reviewUnit.content.cards)).toEqual({ kind: "practice" });
+    expect(quizCards(up(), reviewUnit.content.cards)).toEqual(reviewUnit.content.cards);
+  });
+
+  it("failing leads to the lessons, with progress intact", () => {
+    const { s, up } = start();
+    expect(finishCheck(s, 4, 8, [4, 5], today).passed).toBe(false);
+    expect(lessonUnitStep(up(), reviewUnit.content.cards)).toEqual({ kind: "lesson", index: 0 });
+
+    for (let i = 0; i < 3; i++) recordLessonAnswer(s, 4, first!.id, true, today);
+    recordLessonAnswer(s, 4, second!.id, true, today);
+    const before = structuredClone(s);
+    finishCheck(s, 4, 2, [4, 5], today);
+    expect(s).toEqual({ ...before, units: { ...before.units, 4: { ...before.units[4]!, bestCheck: 8 } } });
+    expect(lessonUnitStep(up(), reviewUnit.content.cards)).toEqual({ kind: "lesson", index: 1 });
+    expect(checkAccess(up(), reviewUnit)).toBe("testOut");
+  });
+
+  it("a unit that was tested out of and then slipped can be restored by the check or by practice", () => {
+    const { s, up } = start();
+    finishCheck(s, 4, 10, [4, 5], today);
+    for (let i = 0; i < 5; i++) recordAnswer(s, mkProblem("NC.7.EE.1", i), false, { mode: "review", today });
+    expect(finishReview(s, [reviewUnit], standards, 5, today)).toEqual([4]);
+    expect(checkAccess(up(), reviewUnit)).toBe("ready");
+
+    const byPractice = structuredClone(s);
+    for (let i = 0; i < 10; i++) recordAnswer(byPractice, mkProblem("NC.7.EE.1", i, 2), true, { mode: "practice", unitId: 4, today });
+    expect(byPractice.units[4]!.status).toBe("mastered");
+    finishCheck(s, 4, 9, [4, 5], today);
+    expect(up().status).toBe("mastered");
+  });
+
+  it("is offered in Units 1, 2, 3 and 15 only", () => {
+    const up = start().up();
+    expect(UNIT_META.filter((m) => checkAccess(up, m) === "testOut").map((m) => m.id)).toEqual([1, 2, 3, 15]);
   });
 });
 
@@ -160,7 +231,7 @@ describe("choosing questions", () => {
         const per = seen.map(
           (c) =>
             quiz.filter(
-              (p) => c.practice!.quiz.includes(p.id) || c.practice!.generators.some((g) => p.id.startsWith(`gen:${g.id}:`)),
+              (p) => c.practice.quiz.includes(p.id) || c.practice.generators.some((g) => p.id.startsWith(`gen:${g.id}:`)),
             ).length,
         );
         expect(per.reduce((a, b) => a + b, 0)).toBe(10);

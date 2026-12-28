@@ -11,10 +11,13 @@ function errorsWith(index: number, change: (c: LessonCard) => LessonCard): strin
   const cards = unit04.cards.map((c, i) => (i === index ? change(c) : c));
   return [...checkCards(cards, meta), ...checkLessonPractice({ ...unit04, cards }, meta)].join("\n");
 }
-const withPractice = (p: Partial<NonNullable<LessonCard["practice"]>>) => (c: LessonCard) => ({
+const withPractice = (p: Partial<LessonCard["practice"]>) => (c: LessonCard) => ({
   ...c,
-  practice: { ...c.practice!, ...p },
+  practice: { ...c.practice, ...p },
 });
+
+/** What a content author could still get past the types. */
+const without = (c: LessonCard, key: "check" | "practice") => ({ ...c, [key]: undefined }) as unknown as LessonCard;
 
 describe("number of lessons", () => {
   const count = (n: number, reviewUnit: boolean) =>
@@ -29,15 +32,20 @@ describe("lesson rules in the validator", () => {
   const [first, , , , last] = unit04.cards;
 
   it("needs enough questions, with or without a generator", () => {
-    expect(errorsWith(0, withPractice({ questions: first!.practice!.questions.slice(1) }))).toMatch(/has 3 questions \(want at least 4\)/);
-    expect(errorsWith(4, withPractice({ questions: last!.practice!.questions.slice(1) }))).toMatch(/has 9 questions \(want at least 10\)/);
+    expect(errorsWith(0, withPractice({ questions: first!.practice.questions.slice(1) }))).toMatch(/has 3 questions \(want at least 4\)/);
+    expect(errorsWith(4, withPractice({ questions: last!.practice.questions.slice(1) }))).toMatch(/has 9 questions \(want at least 10\)/);
   });
   it("rejects a lesson without practice or a check", () => {
-    expect(errorsWith(0, (c) => ({ ...c, practice: undefined }))).toMatch(/needs check and practice/);
-    expect(errorsWith(0, (c) => ({ ...c, check: undefined }))).toMatch(/needs check and practice/);
+    expect(errorsWith(0, (c) => without(c, "practice"))).toMatch(/needs check and practice/);
+    expect(errorsWith(0, (c) => without(c, "check"))).toMatch(/needs check and practice/);
+  });
+  it("rejects a unit where no lesson has practice", () => {
+    const cards = unit04.cards.map((c) => without(c, "practice"));
+    const errors = checkLessonPractice({ ...unit04, cards }, meta);
+    expect(errors.filter((e) => e.includes("needs check and practice"))).toHaveLength(cards.length);
   });
   it("rejects repeated questions and reused unit problems", () => {
-    const q = first!.practice!.questions;
+    const q = first!.practice.questions;
     expect(errorsWith(0, withPractice({ questions: [...q, q[0]!] }))).toMatch(/repeats a question/);
     expect(errorsWith(0, withPractice({ questions: [...q, unit04.problems[0]!] }))).toMatch(/reuses a unit problem/);
   });

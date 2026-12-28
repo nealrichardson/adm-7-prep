@@ -85,14 +85,16 @@ Units with several standards still need 20 authored problems *per standard*.
 
 ## Learning loop
 
-**Changed after the first beta test (December 2026).** Units are now taught lesson by lesson. New units should all work this way.
+**Changed after the first beta test (December 2026).** Every unit is now taught lesson by lesson.
 - Each lesson card is followed by questions. Three right in a row passes the lesson and opens the next one.
 - After 10 lesson questions, or once every lesson is passed, comes a 10-question quiz on all the lessons seen so far in the unit. If question 10 is right but doesn't finish the lesson, the student keeps going (at most 2 more questions) until a miss or a pass, like the 10th frame in bowling.
 - Passing every lesson and then scoring at least 9 of 10 on a quiz unlocks the unit check, which works as before.
 - Every correct answer earns XP, including in lessons and when repeating a passed lesson.
 - Every practice session or quiz is 10 questions and ends with a summary page.
+- Missing the unit check leads to focused practice on the standards that were missed. A unit that slips to *needs review* is mastered again after 9 of the last 10 practice problems, or by passing the unit check.
+- In a review unit the student has reached but not yet mastered, "Test out" opens the unit check right away. Failing it leads to the lessons, with progress kept, and the student can try again at any time.
 
-The original flow:
+The original flow, since removed from the app:
 
 ```
 Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶ Mixed review quiz ─▶ next unit
@@ -150,7 +152,7 @@ Coordinate plane (points, lines, segments, polygons, shading), number line (ineq
 {
   schema: 1,
   currentUnit: number,
-  units: Record<UnitId, { status: "locked"|"open"|"mastered"|"review"; bestCheck?: number; lessonSeen: boolean }>,
+  units: Record<UnitId, { status: "locked"|"open"|"mastered"|"review"; bestCheck?: number; recent; lessons; sinceQuiz; quizPassed }>,
   standards: Record<StandardCode, { ewma: number; attempts: number; correct: number; lastSeen: string }>,
   problems: Record<ProblemId, { seen: number; correct: number; lastSeen: string }>,  // capped, LRU-pruned
   xp: { total: number; byDay: Record<string, number> },

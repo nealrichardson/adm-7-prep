@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
-import { checkReady } from "../engine/lessons";
+import { checkAccess } from "../engine/lessons";
 import { CHECK_PASS, finishCheck, recordAnswer, XP } from "../engine/progress";
 import { pickCheck } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
@@ -17,9 +17,9 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
   const [problems] = useState(() => pickCheck(getState(), unit, makeRng(randomSeed())));
   const [done, setDone] = useState<{ results: QuizResult[]; passed: boolean; nextUnit: number | null } | null>(null);
   const up = state.units[unit.id];
-  const allowed = up && (checkReady(up, unit.content) || up.status === "mastered");
+  const access = checkAccess(up, unit);
 
-  if (!done && !allowed) {
+  if (!done && access === "locked") {
     return (
       <main class="screen">
         <a class="back" href={href("unit", unit.id)}>
@@ -42,6 +42,7 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
         <h1>Unit {unit.id} check</h1>
         <p class="muted">
           10 new questions. You'll see your results at the end. Get {CHECK_PASS} right to master the unit.
+          {access === "testOut" && " If you don't, no problem: you'll go to the lessons next."}
         </p>
         <Quiz
           problems={problems}
@@ -84,6 +85,16 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
               Take the review quiz
             </a>
             {next && <p class="muted">Then on to Unit {next.id}: {next.title}.</p>}
+          </>
+        ) : access === "testOut" ? (
+          <>
+            <h1>Not yet, and that's OK</h1>
+            <p>
+              You need {CHECK_PASS}/10 to test out. The lessons will help with what you missed.
+            </p>
+            <a class="btn primary big" href={nextStep(state, unit).to}>
+              {nextStep(state, unit).label}
+            </a>
           </>
         ) : (
           <>
