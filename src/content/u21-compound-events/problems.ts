@@ -9,7 +9,7 @@ export const problems: Problem[] = [
     type: "numeric",
     calculator: false,
     difficulty: 1,
-    prompt: md`A lunch cart sells a lunch box. Each lunch box has one wrap, one side, and one drink.
+    prompt: md`A lunch cart sells lunch boxes. Each box has one wrap, one side, and one drink.
 
 - There are 5 kinds of wraps.
 - There are 2 kinds of sides.
@@ -150,7 +150,7 @@ What is the probability that the product is greater than 6?`,
     id: "7.SP.8-09",
     standard: "NC.7.SP.8",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`Two number cubes, each with sides numbered 1 to 6, are rolled. What is the probability that ***at least*** one of the cubes lands on 5?`,
     answer: "11/36",
@@ -160,7 +160,7 @@ What is the probability that the product is greater than 6?`,
     id: "7.SP.8-10",
     standard: "NC.7.SP.8",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 3,
     prompt: md`Ava and Ben play a game with two number cubes, each with sides numbered 1 to 6. They roll both cubes and subtract the smaller number from the larger number.
 
@@ -190,13 +190,13 @@ Which statement is true?`,
     difficulty: 3,
     prompt: md`At a food truck, a "surprise meal" has one main dish, one side, and one drink. Each is picked at random.
 
-- There are 5 main dishes. Theo likes 3 of them.
-- There are 4 sides. Theo likes 3 of them.
-- There are 2 drinks. Theo likes 1 of them.
+- There are 8 main dishes. Theo likes 5 of them.
+- There are 6 sides. Theo likes 5 of them.
+- There are 5 drinks. Theo likes 3 of them.
 
 What is the probability that Theo's surprise meal has ***at least*** one item that he does ***not*** like?`,
-    answer: "31/40",
-    explanation: md`There are \(5 \times 4 \times 2 = 40\) possible meals. It's easier to count the meals where he likes **everything**: \(3 \times 3 \times 1 = 9\). All the other meals have at least one item he doesn't like: \(40 - 9 = 31\). The probability is \(\tfrac{31}{40}\).`,
+    answer: "11/16",
+    explanation: md`There are \(8 \times 6 \times 5 = 240\) possible meals. It's easier to count the meals where he likes **everything**: \(5 \times 5 \times 3 = 75\). All the other meals have at least one item he doesn't like: \(240 - 75 = 165\). The probability is \(\tfrac{165}{240} = \tfrac{11}{16}\).`,
   },
   {
     id: "7.SP.8-12",
@@ -218,7 +218,7 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     id: "7.SP.8-13",
     standard: "NC.7.SP.8",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`A jar holds 2 green marbles and 3 yellow marbles. Diego takes out one marble at random and does ***not*** put it back. Then he takes out a second marble at random. What is the probability that both marbles are yellow?`,
     choices: [md`\(\tfrac{6}{25}\)`, md`\(\tfrac{3}{10}\)`, md`\(\tfrac{9}{25}\)`, md`\(\tfrac{3}{5}\)`],
@@ -236,9 +236,9 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     type: "numeric",
     calculator: true,
     difficulty: 2,
-    prompt: md`A coin purse holds 3 quarters and 5 dimes. Simone takes out one coin at random, looks at it, and ***puts it back***. Then she takes out a coin at random again. What is the probability that the first coin is a quarter and the second coin is a dime?`,
-    answer: "15/64",
-    explanation: md`The first coin goes back, so there are 8 coins each time: \(8 \times 8 = 64\) outcomes. There are 3 ways to get a quarter first and 5 ways to get a dime second: \(3 \times 5 = 15\). The probability is \(\tfrac{15}{64}\).`,
+    prompt: md`A coin purse holds 9 quarters and 16 dimes. Simone takes out one coin at random, looks at it, and ***puts it back***. Then she takes out a coin at random again. What is the probability that the first coin is a quarter and the second coin is a dime?`,
+    answer: "144/625",
+    explanation: md`The first coin goes back, so there are 25 coins each time: \(25 \times 25 = 625\) outcomes. There are 9 ways to get a quarter first and 16 ways to get a dime second: \(9 \times 16 = 144\). The probability is \(\tfrac{144}{625}\).`,
   },
   {
     id: "7.SP.8-15",
@@ -256,13 +256,13 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     type: "mc",
     calculator: true,
     difficulty: 2,
-    prompt: md`A drawer holds 4 black socks and 2 white socks. Malik takes out one sock at random. Without putting it back, he takes out another sock at random. What is the probability that the two socks are the same color?`,
-    choices: [md`\(\tfrac{5}{9}\)`, md`\(\tfrac{8}{15}\)`, md`\(\tfrac{7}{15}\)`, md`\(\tfrac{2}{5}\)`],
+    prompt: md`A drawer holds 8 black socks and 6 white socks. Malik takes out one sock at random. Without putting it back, he takes out another sock at random. What is the probability that the two socks are the same color?`,
+    choices: [md`\(\tfrac{48}{91}\)`, md`\(\tfrac{25}{49}\)`, md`\(\tfrac{43}{91}\)`, md`\(\tfrac{4}{13}\)`],
     answer: "C",
-    explanation: md`There are \(6 \times 5 = 30\) outcomes. Both black: \(4 \times 3 = 12\) ways. Both white: \(2 \times 1 = 2\) ways. That is \(12 + 2 = 14\) outcomes with matching socks. The probability is \(\tfrac{14}{30} = \tfrac{7}{15}\).`,
+    explanation: md`There are \(14 \times 13 = 182\) outcomes. Both black: \(8 \times 7 = 56\) ways. Both white: \(6 \times 5 = 30\) ways. That is \(56 + 30 = 86\) outcomes with matching socks. The probability is \(\tfrac{86}{182} = \tfrac{43}{91}\).`,
     distractorNotes: {
-      A: md`This is \(\tfrac{20}{36}\), the answer if he puts the first sock **back**. He doesn't.`,
-      B: md`This is the probability that the socks are **different** colors.`,
+      A: md`This is the probability that the socks are **different** colors.`,
+      B: md`This is \(\tfrac{100}{196}\), the answer if he puts the first sock **back**. He doesn't.`,
       D: md`This counts only two black socks. Two white socks match too.`,
     },
   },
@@ -270,7 +270,7 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     id: "7.SP.8-17",
     standard: "NC.7.SP.8",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 1,
     prompt: md`The probability of winning a ring-toss game is \(\tfrac13\). Keisha wants to use a simulation to model playing the game. Which choice could she use to model ***one*** game?`,
     choices: [
@@ -291,7 +291,7 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     id: "7.SP.8-18",
     standard: "NC.7.SP.8",
     type: "mc",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`The chance of rain is 30% on Saturday and 30% on Sunday. The weather on one day does not affect the other day. Mr. Abara wants to estimate the probability that it rains on ***both*** days. He will use a computer to pick random digits from 0 to 9. Which simulation should he use?`,
     choices: [
@@ -312,7 +312,7 @@ What is the probability that Theo's surprise meal has ***at least*** one item th
     id: "7.SP.8-19",
     standard: "NC.7.SP.8",
     type: "numeric",
-    calculator: true,
+    calculator: false,
     difficulty: 2,
     prompt: md`At a café, 40% of the customers order tea. The owner uses random digits to model the next two customers.
 
@@ -339,28 +339,28 @@ Based on the simulation, what is the probability that ***at least*** one of the 
     type: "mc",
     calculator: true,
     difficulty: 2,
-    prompt: md`Each of two traffic lights is equally likely to be red or green when Lena gets to it. She models the two lights by flipping a fair coin twice. Heads means red, and tails means green. The table shows the results of 80 trials.
+    prompt: md`Each of two traffic lights is equally likely to be red or green when Lena gets to it. She models the two lights by flipping a fair coin twice. Heads means red, and tails means green. The table shows the results of 250 trials.
 
 | Result | Frequency |
 |---|---|
-| Heads, heads | 26 |
-| Heads, tails | 17 |
-| Tails, heads | 19 |
-| Tails, tails | 18 |
+| Heads, heads | 66 |
+| Heads, tails | 61 |
+| Tails, heads | 64 |
+| Tails, tails | 59 |
 
 Which choice gives the probability that ***both*** lights are red, based on the simulation and in theory?`,
     choices: [
-      md`Simulation: \(\tfrac{13}{40}\); theoretical: \(\tfrac14\)`,
-      md`Simulation: \(\tfrac{13}{40}\); theoretical: \(\tfrac13\)`,
-      md`Simulation: \(\tfrac14\); theoretical: \(\tfrac{13}{40}\)`,
+      md`Simulation: \(\tfrac{33}{125}\); theoretical: \(\tfrac14\)`,
+      md`Simulation: \(\tfrac{33}{125}\); theoretical: \(\tfrac13\)`,
+      md`Simulation: \(\tfrac14\); theoretical: \(\tfrac{33}{125}\)`,
       md`Simulation: \(\tfrac14\); theoretical: \(\tfrac14\)`,
     ],
     answer: "A",
-    explanation: md`Simulation: both flips were heads in 26 of the 80 trials, and \(\tfrac{26}{80} = \tfrac{13}{40}\). Theoretical: HH is one of 4 equally likely outcomes (HH, HT, TH, TT), so the probability is \(\tfrac14\). The two are close, but a simulation doesn't have to match exactly.`,
+    explanation: md`Simulation: both flips were heads in 66 of the 250 trials, and \(\tfrac{66}{250} = \tfrac{33}{125}\). Theoretical: HH is one of 4 equally likely outcomes (HH, HT, TH, TT), so the probability is \(\tfrac14\). The two are close, but a simulation doesn't have to match exactly.`,
     distractorNotes: {
       B: md`This treats 0, 1, and 2 red lights as equally likely. One red light can happen in two ways, so there are 4 equally likely outcomes.`,
       C: md`This switches the two. The simulation uses the **table**, and the theoretical probability uses the sample space.`,
-      D: md`The simulation's estimate comes from the table: 26 out of 80 trials. It doesn't have to equal the theoretical probability.`,
+      D: md`The simulation's estimate comes from the table: 66 out of 250 trials. It doesn't have to equal the theoretical probability.`,
     },
   },
 ];

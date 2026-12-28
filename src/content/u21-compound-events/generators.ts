@@ -189,7 +189,7 @@ export const sumOfTwo: Generator = {
       return {
         standard: STANDARD,
         type: "mc",
-        calculator: true,
+        calculator: false,
         difficulty: 2,
         prompt: md`${setup} What is the probability that the sum of the two numbers is ${phrase}?`,
         ...fields,
@@ -275,7 +275,7 @@ export const twoDraws: Generator = {
       return {
         standard: STANDARD,
         type: "mc",
-        calculator: true,
+        calculator: false,
         difficulty: 2,
         prompt: md`A bag holds ${a} ${x} ${things} and ${b} ${y} ${b === 1 ? thing : things}. ${name} takes out one ${thing} at random and ${replace ? "***puts it back***" : "does ***not*** put it back"}. Then ${name} takes out a second ${thing} at random. What is the probability that ${both ? `both ${things} are ${x}` : `the first ${thing} is ${x} and the second ${thing} is ${y}`}?`,
         ...fields,
@@ -301,7 +301,7 @@ const SIMULATIONS = [
     chance: 1 / 3,
   },
   {
-    setup: (k: number) => `A bus is on time 70% of the days. Marta will ride the bus on ${k} days.`,
+    setup: (k: number) => `A bus is on time on 70% of days. Marta will ride the bus on ${k} days.`,
     trial: (k: number) => `In each trial, she picks ${k} random digits from 0 to 9. The digits 0 to 6 mean the bus is on time.`,
     one: "on-time day",
     count: "on-time days",
@@ -324,13 +324,11 @@ export const simulationTable: Generator = {
         for (let i = 0; i < k; i++) if (rng.next() < sim.chance) hits++;
         frequency[hits]!++;
       }
-      const j = rng.int(1, k);
-      const event = rng.pick([
-        { text: `exactly ${j}`, test: (x: number) => x === j },
-        { text: `at least ${j}`, test: (x: number) => x >= j },
-        { text: `fewer than ${j}`, test: (x: number) => x < j },
-      ]);
-      const rows = frequency.flatMap((_, x) => (event.test(x) ? [x] : []));
+      // "At least" and "fewer than" always cover two or more rows: no "at least 4 of 4" or "fewer than 1".
+      const kind = rng.pick(["exactly", "at least", "fewer than"] as const);
+      const j = kind === "exactly" ? rng.int(1, k) : kind === "at least" ? rng.int(1, k - 1) : rng.int(2, k);
+      const inEvent = (x: number) => (kind === "exactly" ? x === j : kind === "at least" ? x >= j : x < j);
+      const rows = frequency.flatMap((_, x) => (inEvent(x) ? [x] : []));
       const hits = rows.reduce((sum, x) => sum + frequency[x]!, 0);
       if (hits === 0 || hits === trials) continue;
       const p: Prob = [hits, trials];
@@ -338,7 +336,7 @@ export const simulationTable: Generator = {
       return {
         standard: STANDARD,
         type: "numeric",
-        calculator: true,
+        calculator: false,
         difficulty: rows.length === 1 ? 1 : 2,
         prompt: md`${sim.setup(k)} ${sim.trial(k)} The table shows the results of ${trials} trials.
 
@@ -346,7 +344,7 @@ export const simulationTable: Generator = {
 |---|---|
 ${frequency.map((f, x) => `| ${x} | ${f} |`).join("\n")}
 
-Based on the simulation, what is the probability of ${event.text} ${what}?`,
+Based on the simulation, what is the probability of ${kind} ${j} ${what}?`,
         answer: slash(p),
         explanation: md`${rows.length === 1 ? md`The row that fits is ${rows[0]}. Its frequency is ${hits}.` : md`The rows that fit are ${rows.join(", ")}. Add their frequencies: \(${rows.map((x) => frequency[x]).join(" + ")} = ${hits}\).`} There were ${trials} trials, so the estimate is \(${reduced(p)}\).`,
       };

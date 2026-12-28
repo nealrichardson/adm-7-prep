@@ -153,6 +153,16 @@ describe("unit 21 generators", () => {
     });
   });
 
+  it("simulation-table never asks for an event with an unnatural limit", () => {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const { prompt } = makeGenerated(simulationTable, seed);
+      const event = match(/probability of (.*)\?$/, prompt)[0]!;
+      if (event.startsWith("exactly")) continue;
+      const rows = [...prompt.matchAll(/^\| (\d+) \| \d+ \|$/gm)].filter((m) => test(event)(Number(m[1])));
+      expect(rows.length, `seed ${seed}: ${event}`).toBeGreaterThan(1);
+    }
+  });
+
   it("each generator is practiced in exactly one lesson", () => {
     const used = cards.flatMap((c) => c.practice!.generators.map((g) => g.id));
     expect(used.sort()).toEqual(generators.map((g) => g.id).sort());

@@ -35,6 +35,8 @@ Say you flip a coin and then spin a spinner with sections 1, 2, and 3. Here are 
 
 An **event** is a group of outcomes. The event "tails and an odd number" is made up of T1 and T3.
 
+Watch for these words when you flip a coin three times: "**exactly** two heads" means 2 heads, "**at least** two heads" means 2 or 3 heads, and "**at most** two heads" means 0, 1, or 2 heads.
+
 **Order counts.** When you roll a white number cube and a green number cube, (2, 5) and (5, 2) are different outcomes.
 `,
     check: {
@@ -165,7 +167,7 @@ Remember that 0 is a digit too. The digits 0 to 2 are **three** digits.
 `,
     check: {
       type: "mc",
-      prompt: md`Each sea turtle egg in a nest is equally likely to hatch a male or a female. Which is one trial of a simulation for ***3*** eggs?`,
+      prompt: md`Each kitten in a litter is equally likely to be male or female. Which is one trial of a simulation for a litter of ***3*** kittens?`,
       choices: [
         md`Flip a coin 1 time. Heads means female.`,
         md`Flip a coin 3 times. Heads means female.`,
@@ -173,11 +175,11 @@ Remember that 0 is a digit too. The digits 0 to 2 are **three** digits.
         md`Roll a number cube 3 times. A 1 means female.`,
       ],
       answer: "B",
-      explanation: md`Each egg has a \(\tfrac12\) chance of being female, which matches heads on a coin. There are 3 eggs, so one trial is 3 flips.`,
+      explanation: md`Each kitten has a \(\tfrac12\) chance of being female, which matches heads on a coin. There are 3 kittens, so one trial is 3 flips.`,
       distractorNotes: {
-        A: md`The coin matches the chance, but one flip stands for only one egg.`,
-        C: md`A 3 has a chance of only \(\tfrac16\), and one roll stands for only one egg.`,
-        D: md`Three rolls match the 3 eggs, but the chance of a 1 is \(\tfrac16\), not \(\tfrac12\).`,
+        A: md`The coin matches the chance, but one flip stands for only one kitten.`,
+        C: md`A 3 has a chance of only \(\tfrac16\), and one roll stands for only one kitten.`,
+        D: md`Three rolls match the 3 kittens, but the chance of a 1 is \(\tfrac16\), not \(\tfrac12\).`,
       },
     },
     practice: {
