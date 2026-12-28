@@ -89,7 +89,11 @@ describe("unit 19 generators", () => {
     for (const p of sample(predictCount)) {
       const given = /probability that .* is (\S+)\. \D*(\d+) /.exec(p.prompt);
       let expected: number;
-      if (given) expected = value(given[1]!) * Number(given[2]);
+      if (given) {
+        const [percent, N] = [Math.round(100 * value(given[1]!)), Number(given[2])];
+        expected = value(given[1]!) * N;
+        expect(p.calculator, p.prompt).toBe(![10, 25].some((d) => percent % d === 0) && N % 100 !== 0);
+      }
       else {
         fromData++;
         const [a, b, N, ...rest] = [...p.prompt.matchAll(/\d+/g)].map(Number);

@@ -199,6 +199,8 @@ export const predictCount: Generator = {
       const dec = decimal(percent);
       return {
         ...base,
+        // Easy to do by hand: 40% of 120, 25% of 80, 15% of 200.
+        calculator: percent % 10 !== 0 && percent % 25 !== 0 && N % 100 !== 0,
         difficulty: 1,
         prompt: md`The probability that ${c.p} is ${rng.pick([dec, `${percent}%`])}. ${c.ask(N)}`,
         answer: String(value),
