@@ -75,7 +75,7 @@ He pays with a $100 bill. How much change does he get back?`,
     distractorNotes: {
       B: md`About 3.6 batches is right, but the question asks for **full** batches.`,
       C: md`Rounding up to 4 would need \(4 \times 2.75 = 11\) cups, and she has only 10.`,
-      D: md`This **multiplies** \(10 \times 2.75\). To find how many batches fit, divide.`,
+      D: md`This **multiplies**: \(10 \times 2.75 = 27.5\), or 27 full batches. To find how many batches fit, divide.`,
     },
   },
   {
@@ -160,14 +160,14 @@ How much money did Tasha start with?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Which is the ***best*** estimate of the value of \(9.87 \times 4\tfrac{1}{8} - 19.6\)?`,
-    choices: [md`2`, md`20`, md`40`, md`60`],
+    prompt: md`Which is the ***best*** estimate of the value of \(60.3 \div 5\tfrac{7}{8} + 14.9\)?`,
+    choices: [md`375`, md`25`, md`10`, md`3`],
     answer: "B",
-    explanation: md`Round to friendly numbers: \(10 \times 4 - 20 = 40 - 20 = 20\). (The exact value is about 21.1.)`,
+    explanation: md`Round to friendly numbers: \(60 \div 6 + 15 = 10 + 15 = 25\). (The exact value is about 25.2.)`,
     distractorNotes: {
-      A: md`The decimal point slipped. \(10 \times 4 = 40\), and \(40 - 20 = 20\).`,
-      C: md`40 is the estimate for \(9.87 \times 4\tfrac18\). Don't forget to subtract about 20.`,
-      D: md`That's what you get if you **add** 19.6 instead of subtracting it.`,
+      A: md`This multiplies 60 by 6 instead of dividing: \(360 + 15 = 375\).`,
+      C: md`10 is the estimate for \(60.3 \div 5\tfrac78\). Don't forget to add about 15.`,
+      D: md`This adds first: \(60 \div (6 + 15)\) is about 3. Division comes before addition.`,
     },
   },
   {
@@ -213,19 +213,19 @@ How much money did Tasha start with?`,
     type: "mc",
     calculator: true,
     difficulty: 3,
-    prompt: md`Ms. Okafor is buying food for a class party.
+    prompt: md`Ms. Okafor is buying supplies for the art club.
 
-- She buys 4 pizzas that cost $11.75 each.
-- She buys 3 packs of juice that cost $4.29 each.
+- She buys 4 paint sets that cost $11.75 each.
+- She buys 3 packs of brushes that cost $4.29 each.
 - She uses a coupon for 10% off the total.
 
 She and 2 other teachers will split the final cost equally. How much will each teacher pay?`,
     choices: [md`$19.96`, md`$18.39`, md`$17.96`, md`$13.47`],
     answer: "C",
-    explanation: md`Pizzas: \(4 \times 11.75 = 47.00\). Juice: \(3 \times 4.29 = 12.87\). Total: \(59.87\). After the coupon: \(59.87 \times 0.9 = 53.883\). Split among **3** teachers: \(53.883 \div 3 \approx 17.96\).`,
+    explanation: md`Paint sets: \(4 \times 11.75 = 47.00\). Brushes: \(3 \times 4.29 = 12.87\). Total: \(59.87\). After the coupon: \(59.87 \times 0.9 = 53.883\). Split among **3** teachers: \(53.883 \div 3 \approx 17.96\).`,
     distractorNotes: {
       A: md`This forgets the 10% coupon.`,
-      B: md`The coupon is for 10% off the **total**, not just the pizzas.`,
+      B: md`The coupon is for 10% off the **total**, not just the paint sets.`,
       D: md`Ms. Okafor and 2 others make **3** people, not 4.`,
     },
   },
@@ -262,7 +262,7 @@ She and 2 other teachers will split the final cost equally. How much will each t
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`A diver is at a depth of \(\ng 18\tfrac{3}{4}\) feet (below the surface). She rises \(\tfrac{2}{5}\) of the way up to the surface. What is her new position, in feet?`,
+    prompt: md`A diver's position is \(\ng 18\tfrac{3}{4}\) feet, which means she is \(18\tfrac{3}{4}\) feet below the surface. She rises \(\tfrac{2}{5}\) of the way to the surface. What is her new position, in feet?`,
     choices: [md`\(\ng 26\tfrac14\) feet`, md`\(\ng 11\tfrac14\) feet`, md`\(\ng 7\tfrac12\) feet`, md`\(11\tfrac14\) feet`],
     answer: "B",
     explanation: md`The distance to the surface is \(18\tfrac34\) feet. She rises \(\tfrac25 \times 18\tfrac34 = \tfrac25 \times \tfrac{75}{4} = \tfrac{150}{20} = 7\tfrac12\) feet. New position: \(\ng 18\tfrac34 + 7\tfrac12 = \ng 11\tfrac14\) feet.`,

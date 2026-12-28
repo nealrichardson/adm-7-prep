@@ -38,6 +38,17 @@ describe("unit 5 generators", () => {
     });
   });
 
+  it("evaluate-expression skips the step for the top when there is no added number", () => {
+    let seen = 0;
+    for (let seed = 1; seed <= 2000; seed++) {
+      const p = makeGenerated(evaluateExpression, seed);
+      if (!/\\dfrac\{[^}]*x \}/.test(p.prompt)) continue;
+      seen++;
+      expect(p.explanation, p.prompt).not.toContain("The top is");
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
   it("part-of-number", () => {
     recompute(partOfNumber, (prompt) => {
       const pct = /What is (\d+)% of (\d+)\?/.exec(prompt);
@@ -52,5 +63,23 @@ describe("unit 5 generators", () => {
       const [, price, off, tax] = /costs \$(\d+)\..* for (\d+)% off\..* tax of (\d+)%/.exec(prompt)!.map(Number);
       return price! * (1 - off! / 100) * (1 + tax! / 100);
     });
+  });
+
+  it("discount-then-tax uses realistic prices", () => {
+    const range: Record<string, [number, number]> = {
+      "pair of skates": [40, 160],
+      tent: [60, 200],
+      desk: [80, 200],
+      coat: [40, 160],
+      backpack: [40, 80],
+      lamp: [40, 80],
+    };
+    for (let seed = 1; seed <= 2000; seed++) {
+      const { prompt } = makeGenerated(discountThenTax, seed);
+      const [, item, price] = /^A (.*?) costs \$(\d+)\./.exec(prompt)!;
+      const [lo, hi] = range[item!]!;
+      expect(Number(price), prompt).toBeGreaterThanOrEqual(lo);
+      expect(Number(price), prompt).toBeLessThanOrEqual(hi);
+    }
   });
 });

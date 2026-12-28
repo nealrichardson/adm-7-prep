@@ -51,7 +51,7 @@ export const evaluateExpression: Generator = {
       difficulty: 2,
       prompt: md`What is the value of \(\dfrac{${pText}x ${q === 0 ? "" : qTerm}}{${num(r)}}\) when \(x = ${num(x)}\)?`,
       answer: String(value),
-      explanation: md`Substitute: \(${num(p)} \cdot ${paren(x)} = ${num(p * x)}\). The top is \(${num(p * x)} ${q === 0 ? "" : qTerm} = ${num(top)}\). Divide: \(${num(top)} \div ${paren(r)} = ${num(value)}\).`,
+      explanation: md`Substitute: \(${num(p)} \cdot ${paren(x)} = ${num(p * x)}\). ${q === 0 ? "" : md`The top is \(${num(p * x)} ${qTerm} = ${num(top)}\). `}Divide: \(${num(top)} \div ${paren(r)} = ${num(value)}\).`,
     };
   },
 };
@@ -91,8 +91,16 @@ export const discountThenTax: Generator = {
   id: "7.EE.3:discount-then-tax",
   standard: "NC.7.EE.3",
   make(rng) {
-    const item = rng.pick(["pair of skates", "tent", "desk", "coat", "backpack", "lamp"]);
-    const price = 20 * rng.int(2, 10);
+    // Each item with a realistic price range, in steps of $20.
+    const [item, lo, hi] = rng.pick([
+      ["pair of skates", 2, 8],
+      ["tent", 3, 10],
+      ["desk", 4, 10],
+      ["coat", 2, 8],
+      ["backpack", 2, 4],
+      ["lamp", 2, 4],
+    ] as const);
+    const price = 20 * rng.int(lo, hi);
     const off = rng.pick([10, 15, 20, 25, 30, 35, 40]);
     const tax = rng.pick([5, 6, 7, 8]);
     const sale = (price * (100 - off)) / 100; // whole dollars: price is a multiple of 20, off of 5

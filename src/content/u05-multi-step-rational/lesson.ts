@@ -19,6 +19,8 @@ Fractions, decimals, and percents are different ways to write the **same** numbe
 | \(\tfrac35\) | 0.6 | 60% |
 | \(\tfrac18\) | 0.125 | 12.5% |
 
+To change a fraction to a decimal, divide the top by the bottom: \(\tfrac34 = 3 \div 4 = 0.75\). To change a decimal to a percent, multiply by 100: \(0.75 = 75\%\).
+
 In a multi-step problem, pick whichever form makes the math easiest. To find "\(\tfrac35\) of 40," it's easy to do \(40 \div 5 \times 3 = 24\). To add "\(\tfrac15\) of the time" and "40% of the time," change both to percents: 20% + 40% = 60%.
 
 **"Of" means multiply.** 15% of 80 is \(0.15 \times 80 = 12\).
@@ -70,12 +72,12 @@ The parentheses keep you from losing a negative sign. Subtracting a negative is 
     body: md`
 Many problems split something into parts and ask about what's **left**.
 
-> Ari has 2 hours. He spends \(\tfrac14\) of the time reading and 35% of the time on chores. How many minutes are left?
+> Ari has 2 meters of wire. He uses \(\tfrac14\) of the wire for a lamp and 35% of it for a robot. How many centimeters of wire are left?
 
-1. Make the units match: 2 hours = 120 minutes.
+1. Make the units match: 2 meters = 200 centimeters.
 2. Add up the parts as percents: \(\tfrac14 = 25\%\), and 25% + 35% = 60%.
 3. What's left: 100% − 60% = 40%.
-4. \(0.40 \times 120 = 48\) minutes.
+4. \(0.40 \times 200 = 80\) centimeters.
 
 **Working backwards.** If you know the leftover *amount* and want the total, divide:
 
@@ -148,7 +150,7 @@ Exact: \(9.875 \div 1.25 = 7.9\). You can only cut **7** whole pieces.
       answer: "B",
       explanation: md`Round: \(20 \times 3 - 40 = 60 - 40 = 20\). (The exact value is 19.56.)`,
       distractorNotes: {
-        A: md`Round to friendly numbers: \(20 \times 3 = 60\), and \(60 - 40 = 20\).`,
+        A: md`The decimal point slipped. \(20 \times 3 = 60\), and \(60 - 40 = 20\).`,
         C: md`60 is the estimate for \(19.6 \times 3\tfrac{1}{10}\). Don't forget to subtract 41.2.`,
         D: md`That's the estimate if you add 41.2 instead of subtracting it.`,
       },
