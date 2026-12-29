@@ -48,3 +48,7 @@ New units start out marked as unreviewed and are hidden in production builds. Th
 ### Deploying
 
 `.github/workflows/deploy.yml` runs the checks and deploys `dist/` to GitHub Pages on every push to `main`. This needs one setting in the GitHub repo: **Settings → Pages → Source → GitHub Actions**.
+
+## License
+
+[MIT](LICENSE)

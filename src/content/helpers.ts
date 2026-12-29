@@ -2,7 +2,7 @@
  * Authoring helpers. Content text is Markdown; math goes in \( … \) (inline) or
  * \[ … \] (display). Use the `md` tag (String.raw) so backslashes need no escaping:
  *
- *   prompt: md`Which expression is equivalent to \(\ng 6(x + 4) - 4x\)?`
+ *   prompt: md`Which expression is equivalent to \(\ng 3(x + 7) - 5x\)?`
  *
  * `\ng` is a KaTeX macro for the raised minus the NC test prints on negative
  * numbers (⁻5). In plain text, use the character ⁻ directly. `$` is not a math
