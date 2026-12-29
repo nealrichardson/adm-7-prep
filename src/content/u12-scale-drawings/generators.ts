@@ -128,21 +128,16 @@ export const whichScaleDrawing: Generator = {
     const place = rng.pick(["patio", "garden", "dog park", "stage", "courtyard"]);
     const [a, b] = rng.pick([[2, 1], [3, 2], [4, 3], [5, 2], [5, 3], [5, 4]] as const);
     const s = rng.int(2, 3);
-    const q = rng.int(3, 6);
+    // Dividing only the length can give the right shape turned sideways, as 24 by 12 to 6 by 12. Skip those.
+    const q = rng.pick([3, 4, 5, 6].filter((n) => n * b * b !== a * a));
     const [w, h] = [a * s * q, b * s * q];
-    const [e1, e2] = rng.shuffle([1, 2, 3, 4, 5]) as [number, number];
-    const size = (x: number, y: number) => `${x} inches by ${y} ${y === 1 ? "inch" : "inches"}`;
-    const less = (e: number) => ({
-      text: size(w - h + e, e),
-      note: md`This takes ${h - e} away from both numbers. Subtracting changes the shape. Divide both by the same number instead.`,
-    });
-    // Dividing only the length can give the right shape turned sideways, as 24 by 12 to 6 by 12.
-    const sideways = q * b * b === a * a;
-    const oneSide =
-      rng.next() < 0.5 && !sideways
-        ? { text: size(a * s, h), note: md`This divides only the length by ${q}. The width has to be divided by ${q} too.` }
-        : { text: size(w, b * s), note: md`This divides only the width by ${q}. The length has to be divided by ${q} too.` };
-    const options = rng.shuffle([{ text: size(a * s, b * s), note: "" }, less(e1), less(e2), oneSide]);
+    const size = (x: number, y: number) => `${x} inches by ${y} inches`;
+    const options = rng.shuffle([
+      { text: size(a * s, b * s), note: "" },
+      { text: size(a * s, h), note: md`This divides only the length by ${q}. The width has to be divided by ${q} too.` },
+      { text: size(w, b * s), note: md`This divides only the width by ${q}. The length has to be divided by ${q} too.` },
+      { text: size(w - q, h - q), note: md`This takes ${q} away from both numbers. Subtracting changes the shape. Divide both by the same number instead.` },
+    ]);
     const at = options.findIndex((o) => !o.note);
     return {
       standard: STANDARD,

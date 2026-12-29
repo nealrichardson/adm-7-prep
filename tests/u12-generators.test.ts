@@ -94,7 +94,12 @@ describe("unit 12 generators", () => {
         const made = note.startsWith("This takes") ? [w - n, h - n] : note.includes("only the length") ? [w / n, h] : [w, h / n];
         expect(size, note).toEqual(made);
       }
-      expect(Object.keys(p.distractorNotes!)).toHaveLength(3);
+      // Three different mistakes, each using the number that both sides should be divided by.
+      const notes = Object.values(p.distractorNotes!);
+      const by = w / numbers(p.choices![LETTERS.indexOf(p.answer as "A")]!)[0]!;
+      expect(notes.map((n) => numbers(n)[0]), p.prompt).toEqual([by, by, by]);
+      for (const start of ["This takes", "This divides only the length", "This divides only the width"])
+        expect(notes.filter((n) => n.startsWith(start)), p.prompt).toHaveLength(1);
     }
     for (const l of LETTERS) {
       const share = problems.filter((p) => p.answer === l).length / SEEDS;

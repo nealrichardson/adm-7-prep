@@ -111,7 +111,7 @@ ${twoRectangles([10, 6], [5, 3], "cm", "Rectangle P is 10 centimeters wide and 6
   },
   {
     type: "numeric",
-    prompt: md`A copy machine makes a copy that is 150% of the size of the original. A line in the original is 8 centimeters long. How long is the line in the copy, in centimeters?`,
+    prompt: md`A copy machine makes a larger copy of a drawing. Every length in the copy is 150% of the length in the original. A line in the original is 8 centimeters long. How long is the line in the copy, in centimeters?`,
     unit: "centimeters",
     answer: "12",
     explanation: md`150% is a scale factor of 1.5. Multiply: \(8 \times 1.5 = 12\) centimeters.`,

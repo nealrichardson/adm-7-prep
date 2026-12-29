@@ -59,6 +59,8 @@ Each inch in this floor plan stands for 4 feet.
 1. How many \(\tfrac14\) inches are in \(1\tfrac12\) inches? \(1\tfrac12 \div \tfrac14 = \tfrac32 \times 4 = 6\).
 2. Each one stands for 3 feet: \(6 \times 3 = 18\) feet.
 
+To go from actual to drawing, count groups of 3 feet. A wall that is 15 feet long is \(15 \div 3 = 5\) groups. Each group is \(\tfrac14\) inch, so the wall is \(5 \times \tfrac14 = 1\tfrac14\) inches long in the drawing.
+
 **Will it fit?** To see if a drawing fits on a page, find both of its sides. A field that is 100 feet by 60 feet, with a scale of 1 inch = 20 feet, makes a drawing that is 5 inches by 3 inches. With 1 inch = 10 feet, the drawing is 10 inches by 6 inches. When an inch stands for **fewer** feet, the drawing is **bigger**.
 `,
     check: {
