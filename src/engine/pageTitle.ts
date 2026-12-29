@@ -1,4 +1,5 @@
 const SECTIONS: Record<string, string> = {
+  map: "World map",
   badges: "Badges",
   settings: "Settings",
   "content-review": "Content review",

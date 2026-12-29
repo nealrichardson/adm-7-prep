@@ -1,9 +1,11 @@
 import type { Unit } from "../content/units";
 import { PARTS, shortCode } from "../content/units";
 import { lessonsPassed, lessonUnitStep } from "../engine/lessons";
+import { buildMap } from "../engine/map";
 import { activeExam } from "../engine/exam";
 import type { State, UnitStatus } from "../storage/schema";
 import { News } from "../components/News";
+import { RegionMap } from "../components/RegionMap";
 import { href } from "../router";
 
 const STATUS_LABEL: Record<UnitStatus, string> = {
@@ -46,6 +48,8 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
   const masteredUnits = units.filter((u) => ["mastered", "review"].includes(state.units[u.id]?.status ?? ""));
   const pending = state.pendingReview !== null ? units.find((u) => u.id === state.pendingReview) : undefined;
 
+  const { regions } = buildMap(state, units);
+  const region = regions.find((r) => r.hasHero)!;
   const parts = [...new Set(units.map((u) => u.part))];
 
   return (
@@ -69,6 +73,13 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
           </a>
         )}
       </section>
+
+      <div class="card map-card">
+        <RegionMap region={region} last={region === regions.at(-1)} />
+        <a class="map-all" href={href("map")}>
+          See the whole map
+        </a>
+      </div>
 
       {masteredUnits.length > 0 && (
         <a class="card mixed-review" href={href("review")}>

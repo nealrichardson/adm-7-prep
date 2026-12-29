@@ -1,0 +1,231 @@
+/* The adventure map (RegionMap.tsx). Lengths in cqw follow the width of the frame, which is 360 units. */
+.map-frame {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.map-frame > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.map-frame ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.map-road {
+  fill: none;
+  stroke: #b08a55;
+  stroke-width: 21;
+  stroke-linejoin: round;
+}
+
+.map-road.top {
+  stroke: #faebc8;
+  stroke-width: 17;
+}
+
+.map-road.unreached.top {
+  stroke: #dcd7cc;
+}
+
+.map-start {
+  fill: #faebc8;
+  stroke: #b08a55;
+  stroke-width: 2;
+}
+
+/* Lessons */
+.map-step circle {
+  fill: #fff;
+  stroke: #3b3355;
+  stroke-width: 2;
+}
+
+.map-step.done circle {
+  fill: #2f9e5b;
+}
+
+.map-step path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-step.next circle {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.map-step .dot {
+  fill: var(--primary);
+}
+
+.map-step.todo.unreached circle {
+  fill: #efece4;
+  stroke: #8a8699;
+}
+
+.map-misty {
+  /* Paler and grayer, but still solid, so the road doesn't show through. */
+  filter: grayscale(0.55) contrast(0.5) brightness(1.3);
+}
+
+.map-sign,
+.map-label {
+  background: #fffdf6;
+  color: var(--ink);
+  border: 2px solid #b08a55;
+  border-radius: 10px;
+}
+
+.map-sign {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10px;
+  line-height: 1.1;
+}
+
+.map-sign h2 {
+  margin: 0;
+  font-size: clamp(0.9rem, 5cqw, 1.35rem);
+}
+
+.map-sign p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.66rem, 3.4cqw, 0.95rem);
+}
+
+/* The whole place is one link: the label is on one side of it and the drawing shows through on the other. */
+.map-link {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.map-link.left {
+  justify-content: flex-end;
+}
+
+.map-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-height: 72%;
+  padding: 3px 9px;
+  font-size: clamp(0.72rem, 3.7cqw, 1rem);
+  line-height: 1.22;
+}
+
+.map-link:hover .map-label {
+  border-color: var(--primary);
+}
+
+.map-link:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.map-link.here .map-label {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.map-link.unreached .map-label {
+  border-color: #a9a5b5;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.map-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.map-status {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 0.88em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-status.open {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.map-status.mastered {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.map-status.review {
+  background: #ffe9a8;
+  color: #6b4500;
+}
+
+.map-status.unreached {
+  padding-right: 0;
+  font-weight: 500;
+}
+
+/* A short hop when the map opens. */
+.map-hero {
+  animation: map-hop 0.6s ease-in-out 0.4s 3;
+}
+
+@keyframes map-hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* On the home screen: one region and a link to the rest. */
+.card.map-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.map-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.map-all:focus-visible {
+  outline-offset: -4px;
+}
+
+/* The world screen */
+.world {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .world {
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+}

@@ -16,6 +16,7 @@ import { Practice } from "./screens/Practice";
 import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
 import { Badges } from "./screens/Badges";
+import { WorldMap } from "./screens/WorldMap";
 import { Exam } from "./screens/Exam";
 import { Settings } from "./screens/Settings";
 import { ContentReview } from "./screens/ContentReview";
@@ -79,6 +80,8 @@ function App() {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
   } else if (section === "figures") {
     screen = <Figures />;
+  } else if (section === "map") {
+    screen = <WorldMap state={state} units={units} />;
   } else if (section === "badges") {
     screen = <Badges state={state} units={units} />;
   } else if (section === "settings") {

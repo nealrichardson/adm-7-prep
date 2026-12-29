@@ -15,6 +15,7 @@ describe("pageTitle", () => {
     expect(title("exam")).toBe("Mock exam · Math 7 Prep");
     expect(title("exam/take")).toBe("Mock exam · Math 7 Prep");
     expect(title("exam/report/2")).toBe("Mock exam 2 results · Math 7 Prep");
+    expect(title("map")).toBe("World map · Math 7 Prep");
     expect(title("badges")).toBe("Badges · Math 7 Prep");
     expect(title("settings")).toBe("Settings · Math 7 Prep");
     expect(title("content-review/4")).toBe("Content review · Math 7 Prep");

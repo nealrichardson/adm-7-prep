@@ -126,6 +126,14 @@ Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶
 - **Sounds and animations:** correct/incorrect sounds, confetti when a unit is mastered, a streak flame animation when the daily goal is met. `src/engine/effects.ts` decides what plays and when. Unit checks and the mock exam stay silent until the results. The sounds are made in the browser, with no audio files. A mute toggle is stored in settings and sits on question cards; it doesn't affect the animations, which follow the device's reduced-motion setting.
 - **Dates** use the browser's local calendar day (`YYYY-MM-DD`, not UTC), so the streak doesn't break at 7 pm in the evening.
 
+## Adventure map
+Progress is drawn as a journey across a made-up world. The home screen shows the region the student is in, below the "You're on" card and above everything else; `#/map` shows all of it and opens at the hero. The unit list stays as it was.
+- Each Part is a region, each unit a place, and each lesson a stone on the road to it. The creature at the end of the road is the unit check. It's never fought: passing the check makes it a friend.
+- A place is misty until its unit is unlocked, lit with a flag once it's mastered, and has a round-arrows badge when it needs review. The label beside it always gives the unit's number, title and status, so nothing depends on color or on knowing the made-up names.
+- The hero stands on the first lesson not yet passed, on the last stone while the quiz is still to do, beside the creature when the unit check is ready, and beside the building in a finished unit. A unit mastered by testing out counts all its lessons as done.
+- Nothing extra is saved. `src/engine/map.ts` works out every state, the screen reader text and the layout from `State`; `src/components/mapArt.tsx` holds only drawings.
+- The names, characters and art are original. Keep it that way, and don't borrow from an existing game.
+
 ## Data model
 
 ### Problems (TypeScript, validated at build time)
