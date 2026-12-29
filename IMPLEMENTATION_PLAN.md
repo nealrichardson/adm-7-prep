@@ -249,7 +249,7 @@ The MVP delivers milestones 1–2 and the core of milestones 4 and 6. Pilot cont
 4. **Learning loop:** unit map, lesson cards, adaptive practice, unit check, mastery and auto-advance, "Test out" for review units, mixed review quiz with weakness-weighted sampling. Unit tests for the mastery and scheduling logic.
 5. **Pilot content:** fully write units 4 (algebra) and 24 (Pythagorean, visual-heavy), then **have the student try them** and adjust lesson length, difficulty and feel before writing everything else.
 6. **Gamification:** XP, daily goal, streak and freezes (tested across local midnight and missed days), badges, sounds and animations, mute.
-7. **Remaining content:** in batches of Parts A–H. Each batch goes through the validator, the double-solve and adult review.
+7. **Remaining content:** in batches of Parts A–H. Each batch goes through the validator, the double-solve and the proofread-unit skill. (Done.)
 8. **Mock exam and report.**
 9. **Resume code, settings, polish:** mobile and tablet layout, keyboard navigation, accessible color contrast, alt text and descriptions for every visual.
 

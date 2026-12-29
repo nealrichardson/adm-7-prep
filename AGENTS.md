@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Study app for the CHCCS Advanced Math 7 "demonstrating mastery" exam. A static Vite + TypeScript + Preact site with all state in `localStorage`, deployed to GitHub Pages. Read [PLAN.md](PLAN.md) for the goals and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the design decisions, unit map, and milestones. Status: the MVP (Units 4–5) is built; everything listed as "Deferred" in the plan is not.
+Study app for the CHCCS Advanced Math 7 "demonstrating mastery" exam. A static Vite + TypeScript + Preact site with all state in `localStorage`, deployed to GitHub Pages. Read [PLAN.md](PLAN.md) for the goals and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the design decisions, unit map, and milestones. Status: all 30 units are written and proofread, and the features in the plan are built except sounds and animations, final layout and accessibility polish, and publishing.
 
 ## Commands
 
