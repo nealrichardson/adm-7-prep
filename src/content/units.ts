@@ -25,6 +25,7 @@ import { unit23 } from "./u23-dilations-similarity";
 import { unit24 } from "./u24-pythagorean";
 import { unit25 } from "./u25-round-volumes";
 import { unit26 } from "./u26-functions";
+import { unit27 } from "./u27-linear-functions";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -110,6 +111,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   24: unit24,
   25: unit25,
   26: unit26,
+  27: unit27,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -162,6 +164,8 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.G.6": "Explain the Pythagorean theorem & its converse",
   "NC.8.G.7": "Use the Pythagorean theorem to find lengths",
   "NC.8.G.8": "Distance between points on the coordinate plane",
+  "NC.8.F.2": "Compare linear functions shown in different ways",
+  "NC.8.F.3": "Linear functions in tables, graphs & equations",
 };
 
 export function shortCode(code: StandardCode): string {
