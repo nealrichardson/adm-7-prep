@@ -104,6 +104,7 @@ describe("unit 6 generators", () => {
   it("equation-story answer fits the story", () => {
     const kinds = new Set<string>();
     eachSeed(equationStory, (p, label) => {
+      expect(p.prompt, label).not.toMatch(/\ba \$/); // "a $8 map" should be "an $8 map"
       const x = Number(p.answer);
       const [a, b, c] = numbers(p.prompt) as [number, number, number];
       if (/necklace|climbing class|jar/.test(p.prompt)) {

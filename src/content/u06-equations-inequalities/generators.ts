@@ -233,8 +233,8 @@ export const equationStory: Generator = {
     const x = rng.int(4, 20);
     const r = p * (x + q);
     const [story, ask] = rng.pick([
-      [`${p} friends go to a museum. Each friend buys a ticket and a $${q} map. They pay $${r} in all.`, "What is the cost, in dollars, of one ticket?"],
-      [`A teacher buys ${p} art kits. Each kit has a paint set and a $${q} brush. The total cost is $${r}.`, "What is the cost, in dollars, of one paint set?"],
+      [`${p} friends go to a museum. Each friend buys a ticket, and a map for $${q}. They pay $${r} in all.`, "What is the cost, in dollars, of one ticket?"],
+      [`A teacher buys ${p} art kits. Each kit has a paint set, and a brush that costs $${q}. The total cost is $${r}.`, "What is the cost, in dollars, of one paint set?"],
       [`Lucy orders ${p} flower baskets. The baskets all have the same price, and it costs $${q} more to deliver each one. She pays $${r} in all.`, "What is the cost, in dollars, of one basket without delivery?"],
     ] as const);
     return {
