@@ -4,7 +4,7 @@ import { LessonQuestions } from "../components/LessonQuestions";
 import { lessonOpen, lessonPassed } from "../engine/lessons";
 import type { State } from "../storage/schema";
 import { href } from "../router";
-import { nextStep } from "./Home";
+import { nextStep } from "../engine/nextStep";
 
 /** One lesson: the card, then questions until it's passed. */
 export function Lesson({ state, unit, cardNum }: { state: State; unit: Unit; cardNum: number }) {

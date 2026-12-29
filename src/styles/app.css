@@ -85,7 +85,8 @@ h2 {
   margin: 1.2em 0 0.5em;
 }
 
-h3 {
+h3,
+.part-title {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -309,10 +310,6 @@ h3 {
 }
 
 /* ---------- home ---------- */
-.hero h1 {
-  margin-bottom: 0.3em;
-}
-
 .resume {
   font-size: 0.9rem;
   color: var(--muted);
@@ -1240,15 +1237,15 @@ h3 {
 
 /* The unit list has room for two columns. Other screens stay narrow, to keep lines easy to read. */
 @media (min-width: 1000px) {
-  .home {
+  .units {
     max-width: 1000px;
   }
-  .home .unit-list {
+  .units .unit-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 14px;
   }
-  .home .unit-row {
+  .units .unit-row {
     height: calc(100% - 16px);
   }
 }

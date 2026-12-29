@@ -17,7 +17,7 @@ import type { Problem, StandardCode } from "../engine/types";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
-import { nextStep } from "./Home";
+import { nextStep } from "../engine/nextStep";
 
 /**
  * One practice session: PRACTICE_LENGTH questions, then a summary. This is the

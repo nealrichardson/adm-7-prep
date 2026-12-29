@@ -8,12 +8,12 @@ import "../styles/map.css";
 const xy = ({ x, y }: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 
 /** Through the middle of each stretch, rounding every corner. */
-function road(points: Point[]): string {
+export function road(points: Point[]): string {
   const curves = points.slice(1, -1).map((p, i) => `Q${xy(p)} ${xy({ x: (p.x + points[i + 2]!.x) / 2, y: (p.y + points[i + 2]!.y) / 2 })}`);
   return `M${xy(points[0]!)}${curves.join("")}L${xy(points.at(-1)!)}`;
 }
 
-const move = (p: Point) => `translate(${xy(p)})`;
+export const move = (p: Point) => `translate(${xy(p)})`;
 
 /** As percentages of the frame, so the labels stay on the drawing at any size. */
 function place({ x, y, w, h }: Box, height: number): CSSProperties {
@@ -21,8 +21,8 @@ function place({ x, y, w, h }: Box, height: number): CSSProperties {
   return { left: pct(x, MAP_WIDTH), top: pct(y, height), width: pct(w, MAP_WIDTH), height: pct(h, height) };
 }
 
-/** `before` is the region above on the world map, whose land runs into this one. */
-export function RegionMap({ region, before, last }: { region: MapRegion; before?: PartId; last: boolean }) {
+/** One region close up. Its name is the screen's title. */
+export function RegionMap({ region }: { region: MapRegion }) {
   const { part, places } = region;
   const layout = regionLayout(
     places.map((p) => p.steps.length),
@@ -39,16 +39,15 @@ export function RegionMap({ region, before, last }: { region: MapRegion; before?
     <section class={`map-region ${part}`} style={{ background: land.ground }} aria-labelledby={`region-${part}`}>
       <div class="map-frame" style={{ aspectRatio: `${MAP_WIDTH} / ${layout.height}` }}>
         <svg viewBox={`0 0 ${MAP_WIDTH} ${layout.height}`} aria-hidden="true" focusable="false">
-          {before && <path d="M-300-9H700V6Q650 20 600 6T500 6T400 6T300 6T200 6T100 6T0 6T-100 6T-200 6T-300 6Z" fill={LAND[before].ground} />}
           {rows.map((r) => (
             <Land key={r.place.id} part={part} at={r.at} index={r.index} />
           ))}
-          {!last && <path class={`map-road ${lastPlace.state}`} d={wayOut} />}
+          <path class={`map-road ${lastPlace.state}`} d={wayOut} />
           {rows.map(({ place: p, at }) => (
             <path key={p.id} class={`map-road ${p.state}`} d={road(at.road)} />
           ))}
           {/* The same roads again, narrower, so the edges join up. */}
-          {!last && <path class={`map-road top ${lastPlace.state}`} d={wayOut} />}
+          <path class={`map-road top ${lastPlace.state}`} d={wayOut} />
           {rows.map(({ place: p, at }) => (
             <path key={p.id} class={`map-road top ${p.state}`} d={road(at.road)} />
           ))}
@@ -63,7 +62,7 @@ export function RegionMap({ region, before, last }: { region: MapRegion; before?
           )}
         </svg>
         <div class="map-sign" style={place(layout.sign, layout.height)}>
-          <h2 id={`region-${part}`}>
+          <h1 id={`region-${part}`}>
             {region.name}
             {region.mastered && (
               <>
@@ -72,7 +71,7 @@ export function RegionMap({ region, before, last }: { region: MapRegion; before?
                 <span class="sr-only">(all mastered)</span>
               </>
             )}
-          </h2>
+          </h1>
           <p>
             Part {part}: {PARTS[part]}
           </p>

@@ -25,9 +25,7 @@ export function useRoute(): Route {
   return route;
 }
 
-export function href(...parts: (string | number)[]): string {
-  return "#/" + parts.map((p) => encodeURIComponent(String(p))).join("/");
-}
+export { href } from "./href";
 
 export function navigate(to: string): void {
   location.hash = to.replace(/^#/, "");

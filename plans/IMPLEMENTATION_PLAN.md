@@ -127,11 +127,13 @@ Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶
 - **Dates** use the browser's local calendar day (`YYYY-MM-DD`, not UTC), so the streak doesn't break at 7 pm in the evening.
 
 ## Adventure map
-Progress is drawn as a journey across a made-up world. The home screen shows the region the student is in, below the "You're on" card and above everything else; `#/map` shows all of it and opens at the hero. The unit list stays as it was.
-- Each Part is a region, each unit a place, and each lesson a stone on the road to it. The creature at the end of the road is the unit check. It's never fought: passing the check makes it a friend.
-- A place is misty until its unit is unlocked, lit with a flag once it's mastered, and has a round-arrows badge when it needs review. The label beside it always gives the unit's number, title and status, so nothing depends on color or on knowing the made-up names.
-- The hero stands on the first lesson not yet passed, on the last stone while the quiz is still to do, beside the creature when the unit check is ready, and beside the building in a finished unit. A unit mastered by testing out counts all its lessons as done.
-- Nothing extra is saved. `src/engine/map.ts` works out every state, the screen reader text and the layout from `State`; `src/components/mapArt.tsx` holds only drawings.
+The home screen is a square map of a made-up world, 3 tiles by 3. The way leads up and to the right: Parts A, B, C along the bottom, up to D, left through E and F, up to G, right to H, and then the castle in the top right corner.
+- **Tiles.** Each Part is a region, with one stop on the road per unit. A stop is small and gray when it's not reached, ringed when in progress, a check when mastered, and a diamond with "!" when it needs review. A region is misty until the student gets there and lit up, with a star, once all its units are mastered. Parts with no units to show keep their place but aren't links.
+- **The hero's bubble** holds the unit's number and title, the lessons passed and the button for the next step. Nothing else on the page repeats it. On a big screen it's a speech bubble beside the hero's row, never over his tile or the castle. On a phone it's a panel along the bottom of the map, because a bubble there would cover other tiles completely.
+- **The castle** is the mock exam, open at any time. King Quibble, the boss, is beaten by a finished exam that passes (`examPassed`), and stays beaten. Until then the castle shows the best score so far. The hero gets there when every unit he can see is mastered.
+- **Close up.** A tile opens its region at `#/map/<part letter>`. Each unit is a place, each lesson a stone on the road to it, and the creature at the end of the road is the unit check. It's never fought: passing the check makes it a friend. Labels always give the unit's number, title and status. A finished unit counts all its lessons as done, even if it was mastered by testing out. `#/map` alone, or with a letter that doesn't exist, goes to the home screen.
+- The list of all units is at `#/units`.
+- Nothing extra is saved. `src/engine/worldMap.ts` (the square) and `src/engine/map.ts` (a region) work out every state, the screen reader text and the layout from `State`. `src/components/mapArt.tsx` and `castleArt.tsx` hold only drawings.
 - The names, characters and art are original. Keep it that way, and don't borrow from an existing game.
 
 ## Data model

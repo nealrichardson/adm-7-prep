@@ -91,7 +91,7 @@ export function Review({ state, units, justFinished }: { state: State; units: Un
         {done.flagged.length > 0 && (
           <p class="banner warn">
             Some earlier material is getting rusty. Unit{done.flagged.length > 1 ? "s" : ""} {done.flagged.join(", ")} now{" "}
-            {done.flagged.length > 1 ? "need" : "needs"} a refresher. Look for "Needs review" on the unit map.
+            {done.flagged.length > 1 ? "need" : "needs"} a refresher. Look for "Needs review" on the map.
           </p>
         )}
         {next && state.units[next.id]?.status !== "mastered" ? (

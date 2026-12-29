@@ -7,7 +7,7 @@ import { makeRng, randomSeed } from "../engine/rng";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { navigate } from "../router";
-import { nextStep } from "../screens/Home";
+import { nextStep } from "../engine/nextStep";
 import { play } from "./effects";
 import { focusOn } from "./focus";
 import { ProblemView } from "./ProblemView";

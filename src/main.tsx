@@ -16,7 +16,8 @@ import { Practice } from "./screens/Practice";
 import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
 import { Badges } from "./screens/Badges";
-import { WorldMap } from "./screens/WorldMap";
+import { Region } from "./screens/Region";
+import { Units } from "./screens/Units";
 import { Exam } from "./screens/Exam";
 import { Settings } from "./screens/Settings";
 import { ContentReview } from "./screens/ContentReview";
@@ -26,6 +27,7 @@ import { availableUnits } from "./content/units";
 import { awardBadges, unawardedBadges } from "./engine/badges";
 import { localDay } from "./engine/dates";
 import { pageTitle } from "./engine/pageTitle";
+import { regionPart } from "./engine/worldMap";
 import { settleStreak } from "./engine/streak";
 import type { StandardCode } from "./engine/types";
 
@@ -50,9 +52,12 @@ function App() {
     if (unawardedBadges(state, BADGES).length > 0) update((s) => awardBadges(s, BADGES, localDay()));
   }, [state]);
 
-  const [section, id, sub, arg] = route.path;
+  // The map itself is on the home screen, so a map link without a region goes there.
+  const region = route.path[0] === "map" ? regionPart(units, route.path[1]) : null;
+  const path = route.path[0] !== "map" ? route.path : region ? ["map", region] : [];
+  const [section, id, sub, arg] = path;
   useEffect(() => {
-    document.title = pageTitle(route.path, findUnit(units, Number(id))?.title);
+    document.title = pageTitle(path, findUnit(units, Number(id))?.title);
   }, [route, unitKey]);
 
   // On a new screen, start keyboard and screen reader users at its title, unless a question already took focus.
@@ -80,8 +85,10 @@ function App() {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
   } else if (section === "figures") {
     screen = <Figures />;
-  } else if (section === "map") {
-    screen = <WorldMap state={state} units={units} />;
+  } else if (region) {
+    screen = <Region key={region} state={state} units={units} part={region} />;
+  } else if (section === "units") {
+    screen = <Units state={state} units={units} />;
   } else if (section === "badges") {
     screen = <Badges state={state} units={units} />;
   } else if (section === "settings") {

@@ -20,7 +20,7 @@ export const REGION_NAMES: Record<PartId, string> = {
   H: "Scatterstar Summit",
 };
 
-type MapUnit = { id: number; part: PartId; title: string; content: Pick<UnitContent, "cards"> };
+export type MapUnit = { id: number; part: PartId; title: string; content: Pick<UnitContent, "cards"> };
 
 /** `unreached` is a locked unit; the rest are named as in UnitStatus. */
 export type PlaceState = "unreached" | "open" | "mastered" | "review";
@@ -36,7 +36,7 @@ export type MapPlace = {
   steps: StepState[];
   /** The unit check has been passed at some point. */
   challengeDone: boolean;
-  /** Null unless this is the student's current unit. */
+  /** Null unless the hero is here. */
   hero: HeroSpot | null;
   /** A few words shown beside the place. */
   status: string;
@@ -97,9 +97,13 @@ function buildPlace(state: State, unit: MapUnit, here: boolean): MapPlace {
   };
 }
 
-/** The map of the units the student can see, in teaching order. Parts with no units are left out. */
+/**
+ * The regions of the units the student can see, in teaching order. Parts with no units are left out.
+ * The hero is at the current unit, or gone to the castle (worldMap.ts) once every unit is mastered.
+ */
 export function buildMap(state: State, units: MapUnit[]): WorldMap {
-  const current = units.find((u) => u.id === state.currentUnit) ?? units[0];
+  const done = units.every((u) => state.units[u.id]?.status === "mastered");
+  const current = done ? undefined : (units.find((u) => u.id === state.currentUnit) ?? units[0]);
   const places = units.map((u) => buildPlace(state, u, u === current));
   const regions = [...new Set(units.map((u) => u.part))].map((part): MapRegion => {
     const mine = places.filter((_, i) => units[i]!.part === part);

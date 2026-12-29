@@ -1,4 +1,4 @@
-/* The adventure map (RegionMap.tsx). Lengths in cqw follow the width of the frame, which is 360 units. */
+/* A region of the adventure map close up (RegionMap.tsx). Lengths in cqw follow the width of the frame, which is 360 units. */
 .map-frame {
   position: relative;
   max-width: 480px;
@@ -96,7 +96,7 @@
   line-height: 1.1;
 }
 
-.map-sign h2 {
+.map-sign h1 {
   margin: 0;
   font-size: clamp(0.9rem, 5cqw, 1.35rem);
 }
@@ -199,13 +199,268 @@
   }
 }
 
-/* On the home screen: one region and a link to the rest. */
-.card.map-card {
-  padding: 0;
+.region nav .btn {
+  padding: 10px 12px;
+}
+
+.region-map {
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
-.map-all {
+/* ---------- the 3 by 3 map on the home screen (WorldMap.tsx) ---------- */
+.world {
+  position: relative;
+  /* Never taller than the window, less the top bar. */
+  width: min(100%, max(300px, 100dvh - 84px));
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background: #fffdf6;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+
+.world-square {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.world-square > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.world-square .map-road {
+  stroke-width: 17;
+}
+
+.world-square .map-road.top {
+  stroke-width: 14;
+}
+
+.world-square ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tile {
+  position: absolute;
+  width: 33.333%;
+  height: 33.333%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tile:focus-visible {
+  outline: 4px solid var(--primary);
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px #fff;
+}
+
+.tile-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tile-name {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #fffdf6;
+  font-size: clamp(0.67rem, 3cqw, 1rem);
+  font-weight: 700;
+}
+
+/* Two short lines on a phone, one on a big screen. */
+.tile-name > span:first-child {
+  display: block;
+}
+
+.tile-status {
+  margin-top: 1px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(0.63rem, 2.6cqw, 0.9rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tile:hover .tile-name {
+  text-decoration: underline;
+}
+
+.tile.here .tile-name {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tile.unreached .tile-name,
+.tile.soon .tile-name {
+  color: var(--muted);
+}
+
+.stop .shape {
+  fill: #fff;
+  stroke: #3b3355;
+  stroke-width: 1.5;
+}
+
+.stop path:not(.shape) {
+  fill: none;
+  stroke: #3b3355;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stop.mastered .shape {
+  fill: #2f9e5b;
+}
+
+.stop.mastered path:not(.shape) {
+  stroke: #fff;
+}
+
+.stop.review .shape {
+  fill: #ffc94d;
+}
+
+.stop.open .shape {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.stop.open .dot {
+  fill: var(--primary);
+}
+
+.stop.unreached .shape {
+  fill: #efece4;
+  stroke: #8a8699;
+}
+
+.hero-glow {
+  fill: #fff;
+  opacity: 0.55;
+}
+
+/* What the hero says. On a phone it's the bottom of the map's frame. */
+.bubble {
+  order: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 14px 14px;
+  background: #fffdf6;
+  border-top: 3px solid var(--primary);
+}
+
+.bubble-face {
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+}
+
+.bubble p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.bubble h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.bubble .btn {
+  grid-column: 1 / -1;
+}
+
+.bubble-face .map-hero {
+  animation: none;
+}
+
+/* The pointer, when the hero is in the row just above. */
+.bubble.row2::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: var(--tail-map);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: solid var(--primary);
+  border-width: 3px 0 0 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* With room, it's a speech bubble next to him. */
+@container (min-width: 560px) {
+  .bubble {
+    position: absolute;
+    z-index: 1;
+    left: var(--left);
+    width: var(--width);
+    padding: 9px 16px 13px;
+    row-gap: 5px;
+    border: 3px solid var(--primary);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgb(20 24 60 / 25%);
+    grid-template-columns: 1fr;
+  }
+  .tile-label:not(.narrow) .tile-name > span:first-child {
+    display: inline;
+  }
+  .bubble-face {
+    display: none;
+  }
+  .bubble.above {
+    bottom: calc(var(--edge) - 6px);
+  }
+  .bubble.below {
+    top: calc(var(--edge) - 6px);
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    left: var(--tail);
+    width: 18px;
+    height: 18px;
+    background: inherit;
+    border: solid var(--primary);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .bubble.above::before {
+    top: auto;
+    bottom: -12px;
+    border-width: 0 3px 3px 0;
+  }
+  .bubble.below::before {
+    top: -12px;
+    border-width: 3px 0 0 3px;
+  }
+}
+
+.home > .world {
+  margin-top: 0;
+}
+
+.all-units {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -213,19 +468,26 @@
   font-weight: 700;
 }
 
-.map-all:focus-visible {
-  outline-offset: -4px;
-}
-
-/* The world screen */
-.world {
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
+/* The map goes right to the edges of a phone. */
 @media (max-width: 480px) {
-  .world {
+  .home > .world {
+    width: calc(100% + 32px);
+    margin: -16px -16px 0;
+    border-radius: 0;
+  }
+  .news + .world {
+    margin-top: 0;
+  }
+  .region-map {
     margin: 0 -16px;
     border-radius: 0;
+  }
+  .region nav {
+    flex-wrap: nowrap;
+  }
+  .region nav .btn {
+    min-height: 48px;
+    font-size: 0.9rem;
+    line-height: 1.2;
   }
 }

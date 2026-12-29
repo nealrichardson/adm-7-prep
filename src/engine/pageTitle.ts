@@ -1,5 +1,8 @@
+import type { PartId } from "../content/units";
+import { REGION_NAMES } from "./map";
+
 const SECTIONS: Record<string, string> = {
-  map: "World map",
+  units: "All units",
   badges: "Badges",
   settings: "Settings",
   "content-review": "Content review",
@@ -16,6 +19,9 @@ function name([section, id, sub, arg]: string[], unitTitle: string | undefined):
       if (sub === "practice") return `Unit ${id} practice`;
       if (sub === "check") return `Unit ${id} check`;
       return `Unit ${id}: ${unitTitle}`;
+    case "map":
+      // main.tsx has checked that the region exists.
+      return `Part ${id}: ${REGION_NAMES[id as PartId]}`;
     case "review":
       return id ? `Review quiz: after Unit ${id}` : "Mixed review";
     case "exam":

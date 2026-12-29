@@ -4,7 +4,7 @@ import { checkAccess, lessonOpen, lessonPassed, QUIZ_PASS, quizCards } from "../
 import { CHECK_LENGTH, CHECK_PASS, READY_WINDOW } from "../engine/progress";
 import type { State } from "../storage/schema";
 import { href } from "../router";
-import { nextStep } from "./Home";
+import { nextStep } from "../engine/nextStep";
 
 export function UnitPage({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
   const up = state.units[unit.id];
@@ -18,7 +18,7 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
 
   return (
     <main class="screen">
-      <a class="back" href={href()}>
+      <a class="back" href={href("units")}>
         ← All units
       </a>
       <h1>

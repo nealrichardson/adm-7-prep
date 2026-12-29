@@ -14,7 +14,7 @@ import { answerEffects, resultEffects } from "../engine/effects";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
-import { nextStep } from "./Home";
+import { nextStep } from "../engine/nextStep";
 import type { StandardCode } from "../engine/types";
 
 export function UnitCheck({

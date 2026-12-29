@@ -107,12 +107,13 @@ describe("buildMap", () => {
     expect(placeOf(student(1, { 1: { status: "open" }, 2: { status: "locked", passed: 1 } }), 2)).toMatchObject({ state: "unreached", steps: ["done", "todo", "todo"] });
   });
 
-  it("lights everything up at the end, with the hero in the last place", () => {
+  it("lights everything up at the end, when the hero has gone to the castle", () => {
     const state = student(5, Object.fromEntries(UNITS.map((u) => [u.id, { status: "mastered" }])));
     const world = buildMap(state, UNITS);
     expect(world).toMatchObject({ mastered: 5, total: 5 });
     expect(world.regions.every((r) => r.mastered)).toBe(true);
-    expect(placeOf(state, 5).hero).toEqual({ at: "place" });
+    expect(world.regions.some((r) => r.hasHero)).toBe(false);
+    expect(placesOf(state).every((p) => p.hero === null)).toBe(true);
   });
 
   it("doesn't light up a region with a unit that needs review", () => {
