@@ -6,6 +6,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week after a release, in case it turns out to be broken or malicious.
+    # Security updates don't wait.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -14,6 +18,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week after a release, in case it turns out to be broken or malicious.
+    # Security updates don't wait.
+    cooldown:
+      default-days: 7
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1 only. Raise this when that changes.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     groups:
       # TypeScript, linting, build, and test tooling in one PR.
       dev-tooling:
