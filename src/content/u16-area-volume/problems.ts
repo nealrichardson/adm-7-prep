@@ -209,11 +209,11 @@ The pool is 16 feet wide everywhere. How much water does it take to fill the poo
     prompt: md`What is the volume of this square pyramid?
 
 ${fig({ kind: "solid", shape: "pyramid", alt: "A square pyramid. Each side of the base is 9 m. Its height, straight up from the base, is 10 m.", w: 9, d: 9, h: 10, labels: { w: "9 m", d: "9 m", h: "10 m" } })}`,
-    choices: [md`270 m³`, md`360 m³`, md`405 m³`, md`810 m³`],
-    answer: "A",
+    choices: [md`60 m³`, md`270 m³`, md`405 m³`, md`810 m³`],
+    answer: "B",
     explanation: md`Base: \(9 \times 9 = 81\) m². Volume: \(\tfrac13 \times 81 \times 10 = 27 \times 10 = 270\) m³.`,
     distractorNotes: {
-      B: md`This multiplies the **perimeter** of the base, 36 m, by the height. Use \(\tfrac13\) of the base's area times the height.`,
+      A: md`This uses \(9 \times 2 = 18\) for the area of the base. The base is a square, so its area is \(9 \times 9 = 81\).`,
       C: md`This uses \(\tfrac12\) instead of \(\tfrac13\).`,
       D: md`This is the volume of a **prism** with the same base and height. A pyramid is \(\tfrac13\) of it.`,
     },
@@ -258,8 +258,8 @@ ${fig({
   angles: [{ at: "M", from: "N", to: "T", right: true, radius: 8 }],
 })}
 
-What is the ***approximate*** volume of the playhouse?`,
-    choices: [md`304.2 ft³`, md`219.7 ft³`, md`177.5 ft³`, md`101.4 ft³`],
+What is the volume of the playhouse?`,
+    choices: [md`304.2 ft³`, md`219.7 ft³`, md`177.45 ft³`, md`101.4 ft³`],
     answer: "B",
     explanation: md`Base: \(6.5 \times 6.5 = 42.25\) ft². Prism: \(42.25 \times 4.2 = 177.45\). Pyramid: \(\tfrac13 \times 42.25 \times 3 = 42.25\). Total: \(177.45 + 42.25 = 219.7\) ft³.`,
     distractorNotes: {
@@ -408,13 +408,13 @@ What is the surface area of the solid she made?`,
 ${fig({ kind: "solid", shape: "pyramid", alt: "A square pyramid. Each side of the base is 4.2 m. Its height is labeled h.", w: 4.2, d: 4.2, h: 3.5, labels: { w: "4.2 m", d: "4.2 m", h: "h" } })}
 
 What is the height, h, of the tent?`,
-    choices: [md`14.7 m`, md`4.9 m`, md`3.5 m`, md`0.4 m`],
+    choices: [md`0.4 m`, md`1.2 m`, md`3.5 m`, md`14.7 m`],
     answer: "C",
     explanation: md`Base: \(4.2 \times 4.2 = 17.64\) m². So \(\tfrac13 \times 17.64 \times h = 20.58\). Multiply both sides by 3: \(17.64h = 61.74\). Divide: \(h = 61.74 \div 17.64 = 3.5\) m.`,
     distractorNotes: {
-      A: md`This divides 61.74 by 4.2, the **side** of the base. Divide by the base's area, \(4.2 \times 4.2\).`,
-      B: md`This divides 20.58 by 4.2. Use the **area** of the base, and don't forget the \(\tfrac13\).`,
-      D: md`This divides \(20.58 \div 17.64\) by 3. To undo \(\tfrac13\), **multiply** by 3.`,
+      A: md`This divides \(20.58 \div 17.64\) by 3. To undo \(\tfrac13\), **multiply** by 3.`,
+      B: md`This is \(20.58 \div 17.64\), the height of a **prism**. It forgets the \(\tfrac13\).`,
+      D: md`This divides 61.74 by 4.2, the **side** of the base. Divide by the base's area, \(4.2 \times 4.2\).`,
     },
   },
 ];

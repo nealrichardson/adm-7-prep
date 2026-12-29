@@ -144,7 +144,7 @@ export const pyramidVolume: Generator = {
       unit: `cubic ${words}`,
       prompt: md`What is the volume, in cubic ${words}, of this ${shape} pyramid?
 
-${fig({ kind: "solid", shape: "pyramid", alt: `A pyramid with a ${w} ${u} by ${d} ${u} base. Its height, straight up from the base, is ${h} ${u}.`, w, h, d, labels: { w: `${w} ${u}`, h: `${h} ${u}`, d: `${d} ${u}` } })}`,
+${fig({ kind: "solid", shape: "pyramid", alt: `A pyramid with a base that is ${w} ${u} by ${d} ${u}. Its height, straight up from the base, is ${h} ${u}.`, w, h, d, labels: { w: `${w} ${u}`, h: `${h} ${u}`, d: `${d} ${u}` } })}`,
       answer: String(V),
       explanation: tidy(md`Area of the base: \(B = ${w} \times ${d} = ${B}\). A pyramid is \(\tfrac13\) of the prism with the same base and height: \(V = \tfrac13 \times ${B} \times ${h} = \tfrac13 \times ${B * h} = ${V}\) cubic ${words}.`),
     };

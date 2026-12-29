@@ -92,6 +92,8 @@ describe("unit 16 generators", () => {
       expect(Number(p.answer), p.id).toBeCloseTo((n.w! * n.d! * n.h!) / 3, 9);
       expect(Number.isInteger(Number(p.answer))).toBe(true);
       expect(text.includes("square pyramid")).toBe(n.w === n.d);
+      // Not "a 8 in." or "a 11 in.", which a screen reader would read out.
+      expect(figure.alt, p.id).not.toMatch(/\ba (8|11)\b/);
     });
   });
 
