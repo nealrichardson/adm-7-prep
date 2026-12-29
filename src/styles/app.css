@@ -40,6 +40,11 @@ html {
   outline-offset: 2px;
 }
 
+/* Titles and questions get focus so Tab carries on from there, but they aren't controls. */
+[tabindex="-1"]:not(a, button, input, select, textarea, summary):focus-visible {
+  outline: none;
+}
+
 /* Read by screen readers, not shown. */
 .sr-only {
   position: absolute;
