@@ -16,8 +16,8 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run validate"
   },
   "dependencies": {
-    "katex": "^0.19.1",
-    "marked": "^18.4.1",
+    "katex": "^0.19.2",
+    "marked": "^18.4.4",
     "preact": "^11.3.0"
   },
   "devDependencies": {
