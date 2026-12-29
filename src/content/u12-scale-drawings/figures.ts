@@ -51,18 +51,14 @@ export function twoRectangles(p: Size, q: Size, unit: string, alt: string, names
   });
 }
 
-/**
- * A shape on a grid of 10 by 8 squares, with what a square stands for written below.
- * The caption also keeps the letters x and y off the edges. A captioned plane is 5:4,
- * so 10 by 8 is what makes the cells square.
- */
+/** A shape on a grid of 10 by 8 squares, with what a square stands for written below. */
 export const onGrid = (points: readonly XY[], side: string, alt: string, options: { small?: boolean; labels?: readonly string[] } = {}) =>
   fig({
     kind: "plane",
     alt: `${alt} The side of each square stands for ${side}.`,
     x: [0, 10],
     y: [0, 8],
-    noNumbers: true,
+    noAxes: true,
     xLabel: `Side of each square = ${side}`,
     small: options.small,
     polygons: [{ points, labels: options.labels }],

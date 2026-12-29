@@ -35,6 +35,10 @@ export const FIGURE_EXAMPLES: Record<string, FigureSpec> = {
     kind: "plane", alt: "A graph that rises, stays level, then falls to 0.", small: true, noNumbers: true, x: [0, 10], y: [0, 8], xLabel: "Time", yLabel: "Distance from home",
     paths: [{ points: [[0, 0], [3, 6], [6, 6], [9, 0]] }],
   },
+  "plane: grid paper": {
+    kind: "plane", alt: "A rectangle 4 squares long and 3 squares tall.", small: true, noAxes: true, x: [0, 8], y: [0, 6], xLabel: "Side of each square = 2 feet",
+    polygons: [{ points: [[2, 1], [6, 1], [6, 4], [2, 4]] }],
+  },
   "number line: ray": { kind: "numberLine", alt: "An open circle at ⁻2 and shading to the right.", min: -5, max: 5, ranges: [{ from: -2, openFrom: true }] },
   "number line: points": {
     kind: "numberLine", alt: "Points P and Q on a number line from 0 to 2.", min: 0, max: 2, step: 0.25, labelEvery: 0.5,

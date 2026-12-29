@@ -29,7 +29,7 @@ export function drawPlane(s: PlaneSpec): Canvas {
   const plain = !s.xLabel && !s.yLabel;
   const W = s.small ? 190 : 270;
   const ux = W / (x1 - x0);
-  const uy = plain ? ux : (W * 0.8) / (y1 - y0);
+  const uy = plain || s.noAxes ? ux : (W * 0.8) / (y1 - y0);
   const H = uy * (y1 - y0);
   if (H > 400) throw new Error("the grid is too tall; use a wider x range");
   const X = (x: number) => (x - x0) * ux;
@@ -60,17 +60,19 @@ export function drawPlane(s: PlaneSpec): Canvas {
   };
   const [axisY, axisX] = [ay + gapY, ax - gapX];
   const over = 11;
-  c.line([x0 < 0 ? -over : 0, axisY], [W + over, axisY], { width: 1.5 });
-  c.arrow([0, axisY], [W + over + 2, axisY]);
-  if (x0 < 0) c.arrow([W, axisY], [-over - 2, axisY]);
-  c.line([axisX, y0 < 0 ? H + over : H], [axisX, -over], { width: 1.5 });
-  c.arrow([axisX, H], [axisX, -over - 2]);
-  if (y0 < 0) c.arrow([axisX, 0], [axisX, H + over + 2]);
+  if (!s.noAxes) {
+    c.line([x0 < 0 ? -over : 0, axisY], [W + over, axisY], { width: 1.5 });
+    c.arrow([0, axisY], [W + over + 2, axisY]);
+    if (x0 < 0) c.arrow([W, axisY], [-over - 2, axisY]);
+    c.line([axisX, y0 < 0 ? H + over : H], [axisX, -over], { width: 1.5 });
+    c.arrow([axisX, H], [axisX, -over - 2]);
+    if (y0 < 0) c.arrow([axisX, 0], [axisX, H + over + 2]);
+  }
   if (s.breakY) zig(true);
   if (s.breakX) zig(false);
 
   let leftEdge = axisX;
-  if (!s.noNumbers) {
+  if (!s.noNumbers && !s.noAxes) {
     const size = s.small ? 10.5 : 11.5;
     const widest = Math.max(textWidth(fmt(x0), size), textWidth(fmt(x1), size));
     // With both axes through the middle, the 0 would sit on the crossing, and the first numbers need room beside it.
@@ -87,11 +89,11 @@ export function drawPlane(s: PlaneSpec): Canvas {
       leftEdge = Math.min(leftEdge, axisX - 5 - textWidth(fmt(y), size));
     }
   }
-  if (plain) {
+  if (plain && !s.noAxes) {
     c.text([W + over + 9, axisY], "x");
     c.text([axisX, -over - 11], "y");
   }
-  const below = Math.max(H, axisY) + (s.noNumbers ? 14 : 28) + (y0 < 0 ? 6 : 0);
+  const below = Math.max(H, axisY) + (s.noNumbers || s.noAxes ? 14 : 28) + (y0 < 0 ? 6 : 0);
   if (s.xLabel) c.text([W / 2, below], s.xLabel, { bold: true, size: 12 });
   if (s.yLabel) c.text([Math.min(leftEdge, 0) - 12, H / 2], s.yLabel, { bold: true, size: 12, turn: true });
   if (s.title) c.text([W / 2, -over - (plain ? 27 : 13)], s.title, { bold: true });

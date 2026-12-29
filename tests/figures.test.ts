@@ -40,6 +40,15 @@ describe("drawing to scale", () => {
     expect(o![1] - b![1]).toBeCloseTo(4 * unit, 1);
     expect(a![1]).toBeCloseTo(o![1], 5);
   });
+  it("draws only the grid with noAxes, and keeps its cells square even with a caption", () => {
+    const spec: PlaneSpec = { ...plane, noAxes: true, x: [0, 10], y: [0, 4], xLabel: "Each square = 1 foot", points: [{ at: [0, 0] }, { at: [1, 0] }, { at: [0, 1] }] };
+    const svg = renderFigure(spec);
+    const [o, a, b] = dots(svg);
+    expect(a![0] - o![0]).toBeCloseTo(o![1] - b![1], 1);
+    const words = (s: string) => [...s.matchAll(/<text[^>]*>(.*?)<\/text>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ""));
+    expect(words(svg)).toEqual(["Each square = 1 foot"]);
+    expect(words(renderFigure({ ...spec, noAxes: false })).length).toBeGreaterThan(5);
+  });
   it("spaces number line values evenly", () => {
     const [a, b, c] = dots(renderFigure({ ...line, points: [{ at: -5 }, { at: 0 }, { at: 2.5 }] }));
     expect((b![0] - a![0]) / (c![0] - b![0])).toBeCloseTo(2, 2);

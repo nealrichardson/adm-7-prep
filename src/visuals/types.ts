@@ -28,6 +28,8 @@ export type PlaneSpec = Common & {
   breakY?: boolean;
   /** Hide the numbers, for graphs that only show a shape or trend. */
   noNumbers?: boolean;
+  /** Only the grid, with square cells: no axes, arrows or numbers. For shapes on grid paper. */
+  noAxes?: boolean;
   /** For answer choices: about two thirds of the usual width. */
   small?: boolean;
   points?: { at: XY; label?: string; dir?: Dir; open?: boolean; color?: Color }[];
