@@ -7,6 +7,7 @@ import {
   findMad,
   gapInMads,
 } from "../src/content/u18-comparing-populations/generators";
+import { dotPlot } from "../src/content/u18-comparing-populations/plots";
 import { makeGenerated } from "../src/engine/scheduler";
 import type { Generator, Problem } from "../src/engine/types";
 import type { BoxPlotSpec, DotPlotSpec, FigureSpec } from "../src/visuals/types";
@@ -58,6 +59,15 @@ function figure<T extends FigureSpec>(prompt: string): T {
   expect(found).toHaveLength(1);
   return found[0] as T;
 }
+
+describe("unit 18 dot plot alt text", () => {
+  it("agrees with the first count in the list", () => {
+    const alt = (values: number[]) => figure<DotPlotSpec>(dotPlot({ min: 0, max: 5, rows: [{ values }] })).alt;
+    expect(alt([1, 2, 2])).toBe("Dot plot. There is 1 dot at 1, 2 dots at 2.");
+    expect(alt([1, 1, 2])).toBe("Dot plot. There are 2 dots at 1, 1 dot at 2.");
+    expect(alt([4])).toBe("Dot plot. There is 1 dot at 4.");
+  });
+});
 
 describe("unit 18 generators", () => {
   it("compare-measures subtracts the smaller measure from the greater one", () => {

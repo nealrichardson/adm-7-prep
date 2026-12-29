@@ -10,7 +10,7 @@ export function dotPlot(s: Omit<DotPlotSpec, "kind" | "alt">): string {
     const counts = new Map<number, number>();
     for (const v of [...values].sort((a, b) => a - b)) counts.set(v, (counts.get(v) ?? 0) + 1);
     const list = [...counts].map(([v, n]) => `${n} ${n === 1 ? "dot" : "dots"} at ${v}`).join(", ");
-    return name ? `${name}: ${list}.` : `There ${values.length === 1 ? "is" : "are"} ${list}.`;
+    return name ? `${name}: ${list}.` : `There ${list.startsWith("1 ") ? "is" : "are"} ${list}.`;
   });
   return fig({ kind: "dotPlot", alt: [intro("Dot plot", s.rows.length, s.axisLabel), ...rows].join(" "), ...s });
 }
