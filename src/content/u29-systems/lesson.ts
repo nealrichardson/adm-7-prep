@@ -25,7 +25,7 @@ These lines cross at \((1, 2)\). So the solution is \((1, 2)\), which means \(x 
 
 **To read the crossing point,** start at \((0, 0)\). Count left or right first to get \(x\). Then count up or down to get \(y\).
 
-**In a story,** look at what each axis measures. This graph shows two people walking away from a bus stop:
+**In a story,** look at what each axis measures. Ana is walking away from a bus stop, and Raj is riding his bike away from it. The graph shows how far each of them is from the stop:
 
 ${twoAmounts({ x: 8, y: 16, step: [1, 1], labelEvery: [1, 2], xLabel: "Time (minutes)", yLabel: "Distance (blocks)", a: ["Ana", 3, 1], b: ["Raj", 0, 2], mark: [3, 6] })}
 

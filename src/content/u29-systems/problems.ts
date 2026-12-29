@@ -45,15 +45,15 @@ After how many weeks are the two plants the same height?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Nia and Luis are each saving money. The graph shows how much each of them has saved.
+    prompt: md`Nia and Luis are each saving money. The graph shows how much money each of them has.
 
 ${twoAmounts({ x: 10, y: 120, step: [1, 10], labelEvery: [1, 20], xLabel: "Time (weeks)", yLabel: "Savings (dollars)", a: ["Nia", 10, 10], b: ["Luis", 30, 5] })}
 
 What does the point where the lines cross mean?`,
     choices: [
-      md`After 50 weeks, Nia and Luis will each have $4.`,
-      md`After 4 weeks, Nia and Luis will have $50 altogether.`,
-      md`After 4 weeks, Nia and Luis will each have $50.`,
+      md`After 50 weeks, Nia and Luis each have $4.`,
+      md`After 4 weeks, Nia and Luis have $50 altogether.`,
+      md`After 4 weeks, Nia and Luis each have $50.`,
       md`Nia and Luis each save $50 every 4 weeks.`,
     ],
     answer: "C",
