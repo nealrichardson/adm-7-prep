@@ -33,7 +33,7 @@ Name the untested behavior and the case that should be tested.
 
 - `reviewed: false` on a unit. The `proofread-unit` skill flips it. Setting it to `true` in a commit whose message doesn't start with `Proofread Unit` *is* a finding.
 - Raised minus signs (`⁻5`, `\ng 5`), `\( … \)` math delimiters, or a plain `$` for money. These are deliberate.
-- Features listed as "Deferred" in `IMPLEMENTATION_PLAN.md`.
+- Features listed as "Deferred" in `plans/IMPLEMENTATION_PLAN.md`.
 - Missing component or browser tests for changes that affect only markup or styling.
 - Missing tests for individual authored problems. The validator covers their format; check their math as described above.
 - Risks that need a server, multiple users, or an attacker. Students can edit their own `localStorage`, and that's fine.

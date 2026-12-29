@@ -52,7 +52,7 @@ export const PARTS: Record<PartId, string> = {
   H: "Bivariate data",
 };
 
-/** All 30 units in teaching order (see IMPLEMENTATION_PLAN.md). */
+/** All 30 units in teaching order (see plans/IMPLEMENTATION_PLAN.md). */
 export const UNIT_META: UnitMeta[] = [
   { id: 1, part: "A", title: "Operations with rational numbers", standards: ["NC.7.NS.1", "NC.7.NS.2", "NC.7.NS.3"], reviewUnit: true },
   { id: 2, part: "A", title: "Ratios, unit rates & proportional relationships", standards: ["NC.7.RP.1", "NC.7.RP.2"], reviewUnit: true },
