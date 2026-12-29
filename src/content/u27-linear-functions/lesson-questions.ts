@@ -34,7 +34,7 @@ What is the slope?`,
     distractorNotes: {
       A: md`Here \(y\) goes up, so the slope is positive.`,
       B: md`Here \(y\) goes down, so the slope is negative.`,
-      D: md`Here the change in \(x\) is 0, and you can't divide by 0. This line has no slope.`,
+      D: md`Here the change in \(x\) is 0, and you can't divide by 0. The slope is undefined, which is not the same as 0.`,
     },
   },
   {

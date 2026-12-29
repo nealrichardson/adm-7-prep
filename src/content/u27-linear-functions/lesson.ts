@@ -43,7 +43,7 @@ ${fig({
   points: [{ at: [-2, -2], label: "(⁻2, ⁻2)", dir: "nw" }, { at: [4, 2], label: "(4, 2)", dir: "nw" }],
 })}
 
-The line goes up 4 and right 6. The slope is \(\tfrac46 = \tfrac23\).
+The line goes up 4 and right 6. The slope is \(\tfrac46 = \tfrac23\). That means \(y\) goes up \(\tfrac23\) each time \(x\) goes up by 1.
 
 **From two points.** Subtract the \(y\)'s and subtract the \(x\)'s, **in the same order**. For \((\ng 1, 7)\) and \((3, \ng 5)\):
 
@@ -59,7 +59,7 @@ ${table([1, 3, 8], [4, 10, 25])}
 - The line goes **up** from left to right: the slope is **positive**.
 - The line goes **down** from left to right: the slope is **negative**.
 - The line is **flat**: the slope is **0**.
-- The line goes **straight up and down**: it has no slope, because you can't divide by 0. It isn't a function either.
+- The line goes **straight up and down**: the slope is **undefined**, because the change in \(x\) is 0 and you can't divide by 0. It isn't a function either.
 
 **Watch out:**
 - The change in \(y\) goes on top. In the graph above, \(\tfrac64\) would be upside down.

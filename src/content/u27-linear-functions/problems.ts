@@ -210,7 +210,7 @@ Another line has a slope that is ***four times*** as great. Which equation could
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Each table shows a linear function. Whose graph crosses the \(y\)-axis at the same point as the line \(y = \ng 2x + 5\)?`,
+    prompt: md`Each table shows a linear function. Which function's graph crosses the \(y\)-axis at the same point as the line \(y = \ng 2x + 5\)?`,
     choices: [
       choiceTable([2, 4, 6], [5, 9, 13]),
       choiceTable([2, 4, 6], [11, 17, 23]),
@@ -277,7 +277,7 @@ Subtract: \(7 - 1 = 6\).`,
 The greatest is 7.`,
     distractorNotes: {
       A: md`6 is the slope. The \(y\)-intercept is only 2.`,
-      C: md`This \(y\)-intercept is 4. That is more than any \(y\)-value shown in the table, but the table doesn't show \(x = 0\).`,
+      C: md`This \(y\)-intercept is 4. Every \(y\)-value shown in table B is less than that, but the table doesn't show \(x = 0\). Walk back to \(x = 0\), and \(y\) is 7.`,
       D: md`9 is the \(y\)-value at \(x = 4\). At \(x = 0\), \(y = 5\).`,
     },
   },
@@ -287,19 +287,19 @@ The greatest is 7.`,
     type: "mc",
     calculator: true,
     difficulty: 2,
-    prompt: md`The equation \(y = 52.5x + 10\) gives the distance \(y\), in miles, between the Red Train and Charlotte after \(x\) hours. Each table shows the same information for another train that moves at a constant speed. Which train is ***faster*** than the Red Train?`,
+    prompt: md`The equation \(y = 52.5x + 10\) gives the distance \(y\), in miles, between the Red Train and Charlotte after \(x\) hours. Each table shows the same information for another train. All the trains are moving away from Charlotte at constant speeds. Which train is ***faster*** than the Red Train?`,
     choices: [
       choiceTable([2, 6], [130, 336]),
-      choiceTable([2, 6], [25, 237]),
-      choiceTable([2, 6], [40, 250]),
+      choiceTable([2, 6], [110, 322]),
+      choiceTable([2, 6], [120, 330]),
       choiceTable([2, 6], [160, 364]),
     ],
     answer: "B",
     explanation: md`The speed is the slope. The Red Train goes 52.5 miles per hour. In each table, divide the change in miles by the change in hours, \(6 - 2 = 4\).
 
 - A: \((336 - 130) \div 4 = 51.5\)
-- B: \((237 - 25) \div 4 = 53\)
-- C: \((250 - 40) \div 4 = 52.5\)
+- B: \((322 - 110) \div 4 = 53\)
+- C: \((330 - 120) \div 4 = 52.5\)
 - D: \((364 - 160) \div 4 = 51\)
 
 Only train B is faster than 52.5 miles per hour.`,
