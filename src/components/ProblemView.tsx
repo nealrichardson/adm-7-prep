@@ -5,6 +5,7 @@ import { LETTERS, type Letter, type Problem } from "../engine/types";
 import { focusKind, focusOn } from "./focus";
 import { Md } from "./Md";
 import { ReportProblem } from "./ReportProblem";
+import { SoundButton } from "./SoundButton";
 
 export type ProblemLike = Pick<
   Problem,
@@ -234,7 +235,11 @@ export function ProblemView({
           </button>
         </div>
       )}
-      <ReportProblem problem={problem} answer={input} />
+      <div class="problem-foot">
+        <ReportProblem problem={problem} answer={input} />
+        {/* Nothing makes a sound where feedback is held back. */}
+        {feedback && <SoundButton />}
+      </div>
     </div>
   );
 }

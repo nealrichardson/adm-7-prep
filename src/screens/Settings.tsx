@@ -28,6 +28,17 @@ export function Settings({ state }: { state: State }) {
             ))}
           </select>
         </label>
+        <label class="setting">
+          <span>
+            <strong>Sounds</strong>
+            <span class="muted">Short sounds when you answer or master a unit</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={state.settings.sound}
+            onChange={(e) => update((s) => void (s.settings.sound = (e.target as HTMLInputElement).checked))}
+          />
+        </label>
       </section>
 
       <section class="card">

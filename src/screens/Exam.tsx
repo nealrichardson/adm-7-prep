@@ -1,5 +1,6 @@
 import { useEffect } from "preact/hooks";
 import { availableUnits, shortCode, STANDARD_NAMES, UNIT_META, type Unit } from "../content/units";
+import { play } from "../components/effects";
 import { focusTitle } from "../components/focus";
 import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList } from "../components/Quiz";
@@ -26,6 +27,7 @@ import {
   type ExamPart,
 } from "../engine/exam";
 import { localDay } from "../engine/dates";
+import { resultEffects } from "../engine/effects";
 import { makeRng, randomSeed } from "../engine/rng";
 import type { StandardCode } from "../engine/types";
 import type { ExamSession, State } from "../storage/schema";
@@ -246,7 +248,9 @@ function Overview({ exam, ids, go }: { exam: ExamSession; ids: string[]; go: (at
           class="btn primary wide"
           onClick={() => {
             if (!confirm(`${warning}Finish the exam and see your score?`)) return;
-            update((s) => void finishExam(s, allUnits, localDay()));
+            const before = getState();
+            const after = update((s) => void finishExam(s, allUnits, localDay()));
+            play(resultEffects(before, after, null, localDay()));
             navigate(href("exam", "report", getState().exams.length));
           }}
         >

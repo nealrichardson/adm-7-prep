@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { play } from "../components/effects";
 import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
@@ -9,6 +10,7 @@ import { CHECK_PASS, finishCheck, recordAnswer, XP } from "../engine/progress";
 import { pickCheck } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
 import { localDay } from "../engine/dates";
+import { answerEffects, resultEffects } from "../engine/effects";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
@@ -17,6 +19,7 @@ import type { StandardCode } from "../engine/types";
 
 export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
   const [problems] = useState(() => pickCheck(getState(), unit, makeRng(randomSeed())));
+  const [startState] = useState(getState);
   const [done, setDone] = useState<{ results: QuizResult[]; passed: boolean; nextUnit: number | null } | null>(null);
   useEffect(() => {
     if (done) focusTitle();
@@ -55,17 +58,20 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
           feedback={false}
           record={(p, correct) => {
             let xp = 0;
-            update((s) => {
+            const before = getState();
+            const after = update((s) => {
               xp = recordAnswer(s, p, correct, { mode: "check", today: localDay() });
             });
+            play(answerEffects(before, after, correct, "check", localDay()));
             return xp;
           }}
           onDone={(results) => {
             const score = results.filter((r) => r.correct).length;
             let outcome = { passed: false, nextUnit: null as number | null };
-            update((s) => {
+            const after = update((s) => {
               outcome = finishCheck(s, unit.id, score, units.map((u) => u.id), localDay());
             });
+            play(resultEffects(startState, after, { id: unit.id, startStatus: startState.units[unit.id]?.status }, localDay()));
             setDone({ results, ...outcome });
           }}
         />

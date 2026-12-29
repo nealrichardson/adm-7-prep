@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
+import { play } from "../components/effects";
 import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
@@ -7,6 +8,7 @@ import { finishReview, recordAnswer, XP } from "../engine/progress";
 import { pickReview } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
 import { localDay } from "../engine/dates";
+import { answerEffects, resultEffects } from "../engine/effects";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { href } from "../router";
@@ -52,14 +54,17 @@ export function Review({ state, units, justFinished }: { state: State; units: Un
           feedback
           record={(p, correct) => {
             let xp = 0;
-            update((s) => {
+            const before = getState();
+            const after = update((s) => {
               xp = recordAnswer(s, p, correct, { mode: "review", today: localDay() });
             });
+            play(answerEffects(before, after, correct, "review", localDay()));
             return xp;
           }}
           onDone={(results) => {
             let flagged: number[] = [];
-            update((s) => {
+            const before = getState();
+            const after = update((s) => {
               flagged = finishReview(
                 s,
                 units,
@@ -68,6 +73,7 @@ export function Review({ state, units, justFinished }: { state: State; units: Un
                 localDay(),
               );
             });
+            play(resultEffects(before, after, null, localDay()));
             setDone({ results, flagged });
           }}
         />

@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { localDay } from "../engine/dates";
+import { answerEffects } from "../engine/effects";
 import { LESSON_CAP, LESSON_PASS_RUN, lessonPassed, pickLessonQuestion, quizDue, recordLessonAnswer } from "../engine/lessons";
 import { makeRng, randomSeed } from "../engine/rng";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { navigate } from "../router";
 import { nextStep } from "../screens/Home";
+import { play } from "./effects";
 import { focusOn } from "./focus";
 import { ProblemView } from "./ProblemView";
 
@@ -57,9 +59,11 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
 
   const onAnswer = (correct: boolean) => {
     if (earned.current === null) {
-      update((s) => {
+      const before = getState();
+      const after = update((s) => {
         earned.current = recordLessonAnswer(s, unit.id, card.id, correct, localDay());
       });
+      play(answerEffects(before, after, correct, "lesson", localDay()));
       setAnswered(true);
     }
     return earned.current ?? 0;

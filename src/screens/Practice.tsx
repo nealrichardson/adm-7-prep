@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { play } from "../components/effects";
 import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { ProblemView } from "../components/ProblemView";
@@ -11,6 +12,7 @@ import { PRACTICE_LENGTH, READY_MIN_CORRECT, READY_WINDOW, recordAnswer } from "
 import { pickPractice, pickQuiz } from "../engine/scheduler";
 import { makeRng, randomSeed } from "../engine/rng";
 import { localDay } from "../engine/dates";
+import { answerEffects, resultEffects } from "../engine/effects";
 import type { Problem, StandardCode } from "../engine/types";
 import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
@@ -67,7 +69,11 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
     if (index + 1 < PRACTICE_LENGTH) {
       setProblem(quiz?.[index + 1] ?? pickPractice(getState(), unit, rng, { avoidIds: results.map((r) => r.problem.id), focus }));
     }
-    if (quiz && index + 1 === PRACTICE_LENGTH) update((s) => finishQuiz(s, unit, right));
+    if (index + 1 === PRACTICE_LENGTH) {
+      const before = getState();
+      const after = quiz ? update((s) => finishQuiz(s, unit, right)) : before;
+      play(resultEffects(before, after, { id: unit.id, startStatus: startStatus.current }, localDay()));
+    }
     setIndex(index + 1);
     window.scrollTo(0, 0);
   };
@@ -150,9 +156,11 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
           showCalculatorBadge
           onAnswer={(correct, input) => {
             let xp = 0;
-            update((s) => {
+            const before = getState();
+            const after = update((s) => {
               xp = recordAnswer(s, problem, correct, { mode: "practice", unitId: unit.id, today: localDay() });
             });
+            play(answerEffects(before, after, correct, "practice", localDay()));
             setResults((rs) => [...rs, { problem, correct, input }]);
             return xp;
           }}
