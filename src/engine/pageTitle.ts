@@ -1,5 +1,6 @@
 import type { PartId } from "../content/units";
 import { REGION_NAMES } from "./map";
+import { CASTLE_NAME } from "./worldMap";
 
 const SECTIONS: Record<string, string> = {
   units: "All units",
@@ -20,8 +21,9 @@ function name([section, id, sub, arg]: string[], unitTitle: string | undefined):
       if (sub === "check") return `Unit ${id} check`;
       return `Unit ${id}: ${unitTitle}`;
     case "map":
-      // main.tsx has checked that the region exists.
-      return `Part ${id}: ${REGION_NAMES[id as PartId]}`;
+      // main.tsx has worked out where the link leads.
+      if (id === "world") return "World map";
+      return id === "castle" ? CASTLE_NAME : `Part ${id}: ${REGION_NAMES[id as PartId]}`;
     case "review":
       return id ? `Review quiz: after Unit ${id}` : "Mixed review";
     case "exam":

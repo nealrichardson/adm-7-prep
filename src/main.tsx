@@ -9,14 +9,13 @@ import { visibleUnits, findUnit } from "./app";
 import { ensureUnits } from "./engine/progress";
 import { focusTitle } from "./components/focus";
 import { Header } from "./components/Header";
-import { Home } from "./screens/Home";
 import { UnitPage } from "./screens/UnitPage";
 import { Lesson } from "./screens/Lesson";
 import { Practice } from "./screens/Practice";
 import { UnitCheck } from "./screens/UnitCheck";
 import { Review } from "./screens/Review";
 import { Badges } from "./screens/Badges";
-import { Region } from "./screens/Region";
+import { MapScreen } from "./screens/MapScreen";
 import { Units } from "./screens/Units";
 import { Exam } from "./screens/Exam";
 import { Settings } from "./screens/Settings";
@@ -27,7 +26,7 @@ import { availableUnits } from "./content/units";
 import { awardBadges, unawardedBadges } from "./engine/badges";
 import { localDay } from "./engine/dates";
 import { pageTitle } from "./engine/pageTitle";
-import { regionPart } from "./engine/worldMap";
+import { mapView } from "./engine/worldMap";
 import { settleStreak } from "./engine/streak";
 import type { StandardCode } from "./engine/types";
 
@@ -52,9 +51,9 @@ function App() {
     if (unawardedBadges(state, BADGES).length > 0) update((s) => awardBadges(s, BADGES, localDay()));
   }, [state]);
 
-  // The map itself is on the home screen, so a map link without a region goes there.
-  const region = route.path[0] === "map" ? regionPart(units, route.path[1]) : null;
-  const path = route.path[0] !== "map" ? route.path : region ? ["map", region] : [];
+  const onMap = units.length > 0 && (route.path.length === 0 || route.path[0] === "map");
+  const view = onMap ? mapView(state, units, route.path) : null;
+  const path = route.path[0] !== "map" ? route.path : view ? ["map", view] : [];
   const [section, id, sub, arg] = path;
   useEffect(() => {
     document.title = pageTitle(path, findUnit(units, Number(id))?.title);
@@ -85,8 +84,8 @@ function App() {
     screen = <ContentReview units={availableUnits(true)} unitId={id ? Number(id) : undefined} />;
   } else if (section === "figures") {
     screen = <Figures />;
-  } else if (region) {
-    screen = <Region key={region} state={state} units={units} part={region} />;
+  } else if (view) {
+    screen = <MapScreen key={view} state={state} units={units} view={view} home={!section} />;
   } else if (section === "units") {
     screen = <Units state={state} units={units} />;
   } else if (section === "badges") {
@@ -94,7 +93,7 @@ function App() {
   } else if (section === "settings") {
     screen = <Settings state={state} units={units} />;
   } else if (!section) {
-    screen = <Home state={state} units={units} />;
+    screen = <NoUnits />;
   } else {
     screen = <NotFound />;
   }
@@ -104,6 +103,17 @@ function App() {
       <Header state={state} checkStart={checkStart} />
       {screen}
     </>
+  );
+}
+
+function NoUnits() {
+  return (
+    <main class="screen">
+      <h1>Nothing to study yet</h1>
+      <p>
+        No units have been reviewed for release. An adult can turn on unreviewed units in <a href="#/settings">Settings</a>.
+      </p>
+    </main>
   );
 }
 

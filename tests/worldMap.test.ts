@@ -1,20 +1,21 @@
 import { describe, expect, it } from "vitest";
 import type { PartId } from "../src/content/units";
 import { EXAM_PASS_PERCENT, examPercent } from "../src/engine/exam";
-import { HERO, type Box } from "../src/engine/map";
+import type { Box } from "../src/engine/map";
+import { PLACE_HERO as HERO } from "../src/engine/regionLayout";
 import { nextStep } from "../src/engine/nextStep";
 import { unitProgress } from "../src/engine/progress";
 import {
   bestExamPercent,
-  bubbleSpot,
-  BUBBLE_WIDTH,
   buildWorld,
-  regionPart,
+  mapView,
+  neighbors,
   ROUTE,
   STOP_RADIUS,
   TILE,
   tileHeroPoint,
   tileLayout,
+  viewPanel,
 } from "../src/engine/worldMap";
 import { defaultState, type ExamRecord, type State, type UnitProgress } from "../src/storage/schema";
 import { mkUnit } from "./fixtures";
@@ -24,6 +25,7 @@ const unit = (id: number, part: PartId, lessons = 3) => ({
   id,
   part,
   title: `Title ${id}`,
+  mapTitle: `Short ${id}`,
   content: { cards: Array.from({ length: lessons }, (_, i) => ({ ...card, id: `lesson-${i + 1}` })) },
 });
 /** Two units in each Part: 1 and 2 in A, 3 and 4 in B, and so on. */
@@ -100,7 +102,7 @@ describe("buildWorld", () => {
       state: "waiting",
       hero: false,
       status: "Mock exam",
-      to: "#/exam",
+      to: "#/map/castle",
       description: `Castle Quibble, the mock exam, score ${EXAM_PASS_PERCENT}% to beat King Quibble, open any time`,
     });
     expect(world.bubble).toEqual({
@@ -242,12 +244,72 @@ describe("the castle", () => {
   });
 });
 
-describe("regionPart", () => {
-  it("reads a part letter, and rejects ones that don't exist or have nothing to show", () => {
-    expect(regionPart(UNITS, "B")).toBe("B");
-    expect(regionPart(UNITS, "b")).toBe("B");
-    for (const bad of [undefined, "", "Z", "AB", "1", "castle"]) expect(regionPart(UNITS, bad)).toBeNull();
-    expect(regionPart(UNITS.slice(0, 2), "B")).toBeNull();
+describe("mapView", () => {
+  const home = (state: State, units = UNITS) => mapView(state, units, []);
+
+  it("opens home wherever the hero is", () => {
+    expect(home(defaultState())).toBe("A");
+    expect(home(reached(8))).toBe("D");
+    expect(home(reached(8, { status: "mastered" }))).toBe("D");
+    expect(home(reached(8, { status: "review" }))).toBe("D");
+    expect(home(finished())).toBe("castle");
+    // Units that are hidden: the first one he can see.
+    expect(home(defaultState(), UNITS.slice(4))).toBe("C");
+  });
+
+  it("reads map links, and shows the world for ones that lead nowhere", () => {
+    const view = (place?: string, units = UNITS) => mapView(reached(8), units, place === undefined ? ["map"] : ["map", place]);
+    expect(view()).toBe("world");
+    expect(view("B")).toBe("B");
+    expect(view("b")).toBe("B");
+    expect(view("castle")).toBe("castle");
+    expect(view("Castle")).toBe("castle");
+    for (const bad of ["", "Z", "AB", "1", "world"]) expect(view(bad)).toBe("world");
+    expect(view("B", UNITS.filter((u) => u.part !== "B"))).toBe("world");
+  });
+});
+
+describe("viewPanel", () => {
+  it("has the hero's bubble where he is, and the way back everywhere else", () => {
+    const state = reached(8);
+    expect(viewPanel(state, UNITS, "D")).toEqual({ bubble: buildWorld(state, UNITS).bubble, back: null });
+    for (const view of ["A", "H", "world"] as const) expect(viewPanel(state, UNITS, view)).toEqual({ bubble: null, back: { name: "Back to Unit 8", to: "#/" } });
+    expect(viewPanel(finished(), UNITS, "A").back).toEqual({ name: "Back to the castle", to: "#/" });
+  });
+
+  it("always invites the student into the castle, even with a review quiz waiting", () => {
+    const state = reached(8);
+    state.pendingReview = 7;
+    expect(viewPanel(state, UNITS, "castle")).toEqual({
+      bubble: {
+        eyebrow: "Mock exam, open any time",
+        title: "Can you beat King Quibble?",
+        detail: "Score 90% on the mock exam to beat him.",
+        button: { label: "Take the mock exam", to: "#/exam" },
+      },
+      back: { name: "Back to Unit 8", to: "#/" },
+    });
+    state.exams = [exam(45)];
+    expect(viewPanel(taking(state), UNITS, "castle").bubble).toMatchObject({ title: "You beat King Quibble!", button: { label: "Keep going on your exam" } });
+    // Once he's there, the review quiz comes first, and there's nowhere to go back to.
+    const done = finished();
+    done.pendingReview = 16;
+    expect(viewPanel(done, UNITS, "castle")).toMatchObject({ bubble: { eyebrow: "Every unit mastered!", button: { to: "#/review/16" } }, back: null });
+  });
+});
+
+describe("neighbors", () => {
+  it("follows the route from the first region to the castle", () => {
+    const world = buildWorld(defaultState(), UNITS);
+    expect(neighbors(world, "A")).toEqual({ before: null, after: { name: "Balance Bluffs", to: "#/map/B" } });
+    expect(neighbors(world, "D")).toEqual({ before: { name: "The Doublewood", to: "#/map/C" }, after: { name: "Maybe Marsh", to: "#/map/E" } });
+    expect(neighbors(world, "H").after).toEqual({ name: "Castle Quibble", to: "#/map/castle" });
+    expect(neighbors(world, "castle")).toEqual({ before: { name: "Scatterstar Summit", to: "#/map/H" }, after: null });
+  });
+
+  it("names a region with nothing to show, without a link", () => {
+    const world = buildWorld(defaultState(), UNITS.filter((u) => u.part !== "B"));
+    expect(neighbors(world, "A").after).toEqual({ name: "Balance Bluffs", to: null });
   });
 });
 
@@ -284,20 +346,6 @@ describe("tile layout", () => {
           expect(inside(hero)).toBe(true);
           expect(overlap(hero, layout.label)).toBe(false);
         }
-      }
-  });
-
-  it("keeps the speech bubble on the map, off the hero's own tile and off the castle", () => {
-    for (const [i, { id, row }] of ROUTE.entries())
-      for (const stop of id === "castle" ? [null] : [0, 1, 2, 3, 4]) {
-        const { side, left, tail } = bubbleSpot(id, tileHeroPoint(tileLayout(i, 5), stop).x);
-        const over = side === "above" ? row - 1 : row + 1;
-        expect(over).toBeGreaterThanOrEqual(0);
-        expect(over).toBeLessThanOrEqual(2);
-        expect(left).toBeGreaterThanOrEqual(0);
-        expect(left + BUBBLE_WIDTH).toBeLessThanOrEqual(over === 0 ? 2 : 3);
-        expect(tail).toBeGreaterThan(left + 0.05);
-        expect(tail).toBeLessThan(left + BUBBLE_WIDTH - 0.05);
       }
   });
 });

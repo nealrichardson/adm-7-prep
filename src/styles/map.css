@@ -1,34 +1,14 @@
-/* A region of the adventure map close up (RegionMap.tsx). Lengths in cqw follow the width of the frame, which is 360 units. */
-.map-frame {
-  position: relative;
-  max-width: 480px;
-  margin: 0 auto;
-  container-type: inline-size;
-}
-
-.map-frame > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.map-frame ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
+/* The adventure map (MapScreen.tsx). Lengths in cqw follow the width of the drawing. */
 .map-road {
   fill: none;
   stroke: #b08a55;
-  stroke-width: 21;
+  stroke-width: 20;
   stroke-linejoin: round;
 }
 
 .map-road.top {
   stroke: #faebc8;
-  stroke-width: 17;
+  stroke-width: 16;
 }
 
 .map-road.unreached.top {
@@ -79,59 +59,7 @@
   filter: grayscale(0.55) contrast(0.5) brightness(1.3);
 }
 
-.map-sign,
-.map-label {
-  background: #fffdf6;
-  color: var(--ink);
-  border: 2px solid #b08a55;
-  border-radius: 10px;
-}
-
-.map-sign {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 10px;
-  line-height: 1.1;
-}
-
-.map-sign h1 {
-  margin: 0;
-  font-size: clamp(0.9rem, 5cqw, 1.35rem);
-}
-
-.map-sign p {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(0.66rem, 3.4cqw, 0.95rem);
-}
-
 /* The whole place is one link: the label is on one side of it and the drawing shows through on the other. */
-.map-link {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  border-radius: 14px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.map-link.left {
-  justify-content: flex-end;
-}
-
-.map-label {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1px;
-  min-height: 72%;
-  padding: 3px 9px;
-  font-size: clamp(0.72rem, 3.7cqw, 1rem);
-  line-height: 1.22;
-}
-
 .map-link:hover .map-label {
   border-color: var(--primary);
 }
@@ -153,41 +81,6 @@
   color: var(--muted);
 }
 
-.map-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.map-status {
-  padding: 1px 8px;
-  border-radius: 99px;
-  font-size: 0.88em;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.map-status.open {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.map-status.mastered {
-  background: var(--good-soft);
-  color: var(--good);
-}
-
-.map-status.review {
-  background: #ffe9a8;
-  color: #6b4500;
-}
-
-.map-status.unreached {
-  padding-right: 0;
-  font-weight: 500;
-}
-
 /* A short hop when the map opens. */
 .map-hero {
   animation: map-hop 0.6s ease-in-out 0.4s 3;
@@ -199,53 +92,218 @@
   }
 }
 
-.region nav .btn {
-  padding: 10px 12px;
+/* ---------- the frame ---------- */
+.map-screen {
+  max-width: 1000px;
 }
 
-.region-map {
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-/* ---------- the 3 by 3 map on the home screen (WorldMap.tsx) ---------- */
+/* A strip with the name, the map, and what the hero says. --rest is everything but the map, so it all fits in the window. */
 .world {
-  position: relative;
-  /* Never taller than the window, less the top bar. */
-  width: min(100%, max(300px, 100dvh - 84px));
+  --rest: 290px;
+  --shape: 1;
+  display: grid;
+  grid-template: "strip" auto "map" auto "bubble" auto / minmax(0, 1fr);
+  width: min(100%, max(300px, (100dvh - var(--rest)) * var(--shape)));
   margin: 0 auto;
   border-radius: var(--radius);
   background: #fffdf6;
   box-shadow: var(--shadow);
   overflow: hidden;
-  container-type: inline-size;
+}
+
+.world.close {
+  --shape: 0.8;
+}
+
+.world.both {
+  --rest: 331px;
+}
+
+.map-strip {
+  grid-area: strip;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 3px 8px 3px 14px;
 }
 
-.world-square {
+.map-strip h1,
+.map-strip h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+.map-strip p {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+.map-strip .btn {
+  flex: none;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-color: var(--primary);
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.map-canvas {
+  grid-area: map;
   position: relative;
-  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: inline-size;
 }
 
-.world-square > svg {
+.map-canvas > div {
+  position: relative;
+}
+
+.map-canvas > div > svg {
   display: block;
   width: 100%;
-  height: 100%;
 }
 
-.world-square .map-road {
-  stroke-width: 17;
-}
-
-.world-square .map-road.top {
-  stroke-width: 14;
-}
-
-.world-square ol {
+.map-canvas ol {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.zoom-in {
+  animation: map-zoom-in 0.3s ease-out;
+}
+
+.zoom-out {
+  animation: map-zoom-out 0.3s ease-out;
+}
+
+@keyframes map-zoom-in {
+  from {
+    transform: scale(0.34);
+    opacity: 0.3;
+  }
+}
+
+@keyframes map-zoom-out {
+  from {
+    transform: scale(2.9);
+    opacity: 0.3;
+  }
+}
+
+/* ---------- a region close up (CloseUp.tsx) ---------- */
+.map-link {
+  position: absolute;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.map-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px solid #b08a55;
+  border-radius: 8px;
+  background: #fffdf6;
+  padding: 0 4px;
+  font-size: clamp(0.65rem, 3.15cqw, 1rem);
+  line-height: 1.16;
+}
+
+.map-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.map-status {
+  font-weight: 700;
+}
+
+.map-status.open {
+  color: var(--primary);
+}
+
+.map-status.mastered {
+  color: var(--good);
+}
+
+.map-status.review {
+  padding: 0 2px;
+  border-radius: 6px;
+  background: #ffd76b;
+  color: #5a3a00;
+}
+
+.map-status.unreached {
+  font-weight: 500;
+}
+
+.signpost {
+  position: absolute;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #6b4630;
+  border-radius: 8px;
+  background: #8a5a3c;
+  color: #fff;
+  font-size: clamp(0.6rem, 3cqw, 0.95rem);
+  line-height: 1.08;
+  text-align: center;
+  text-decoration: none;
+}
+
+.signpost > span {
+  font-size: 0.92em;
+}
+
+a.signpost:hover {
+  background: #6b4630;
+}
+
+.signpost:focus-visible {
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.castle-big * {
+  vector-effect: non-scaling-stroke;
+}
+
+.castle-status {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  margin: 0;
+  padding: 3px 16px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(0.9rem, 4.6cqw, 1.4rem);
+  font-weight: 700;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ---------- the whole world (WorldMap.tsx) ---------- */
+.whole .map-road {
+  stroke-width: 17;
+}
+
+.whole .map-road.top {
+  stroke-width: 14;
 }
 
 .tile {
@@ -284,6 +342,12 @@
 /* Two short lines on a phone, one on a big screen. */
 .tile-name > span:first-child {
   display: block;
+}
+
+@container (min-width: 560px) {
+  .tile-label:not(.narrow) .tile-name > span:first-child {
+    display: inline;
+  }
 }
 
 .tile-status {
@@ -356,16 +420,15 @@
   opacity: 0.55;
 }
 
-/* What the hero says. On a phone it's the bottom of the map's frame. */
+/* ---------- what the hero says ---------- */
 .bubble {
-  order: 1;
-  position: relative;
+  grid-area: bubble;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 8px 12px;
+  align-content: center;
   align-items: center;
-  padding: 12px 14px 14px;
-  background: #fffdf6;
+  padding: 10px 14px 14px;
   border-top: 3px solid var(--primary);
 }
 
@@ -374,6 +437,10 @@
   height: 58px;
   border: 2px solid var(--primary);
   border-radius: 50%;
+}
+
+.bubble-face .map-hero {
+  animation: none;
 }
 
 .bubble p {
@@ -387,107 +454,89 @@
   line-height: 1.2;
 }
 
-.bubble .btn {
+.bubble .btn,
+.bubble-back {
   grid-column: 1 / -1;
 }
 
-.bubble-face .map-hero {
-  animation: none;
-}
-
-/* The pointer, when the hero is in the row just above. */
-.bubble.row2::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: var(--tail-map);
-  width: 12px;
-  height: 12px;
-  background: inherit;
-  border: solid var(--primary);
-  border-width: 3px 0 0 3px;
-  transform: translateX(-50%) rotate(45deg);
-}
-
-/* With room, it's a speech bubble next to him. */
-@container (min-width: 560px) {
-  .bubble {
-    position: absolute;
-    z-index: 1;
-    left: var(--left);
-    width: var(--width);
-    padding: 9px 16px 13px;
-    row-gap: 5px;
-    border: 3px solid var(--primary);
-    border-radius: 18px;
-    box-shadow: 0 6px 18px rgb(20 24 60 / 25%);
-    grid-template-columns: 1fr;
-  }
-  .tile-label:not(.narrow) .tile-name > span:first-child {
-    display: inline;
-  }
-  .bubble-face {
-    display: none;
-  }
-  .bubble.above {
-    bottom: calc(var(--edge) - 6px);
-  }
-  .bubble.below {
-    top: calc(var(--edge) - 6px);
-  }
-  .bubble::before {
-    content: "";
-    position: absolute;
-    left: var(--tail);
-    width: 18px;
-    height: 18px;
-    background: inherit;
-    border: solid var(--primary);
-    transform: translateX(-50%) rotate(45deg);
-  }
-  .bubble.above::before {
-    top: auto;
-    bottom: -12px;
-    border-width: 0 3px 3px 0;
-  }
-  .bubble.below::before {
-    top: -12px;
-    border-width: 3px 0 0 3px;
-  }
-}
-
-.home > .world {
-  margin-top: 0;
-}
-
-.all-units {
+.bubble-back {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 44px;
+  margin-bottom: -8px;
   font-weight: 700;
 }
 
-/* The map goes right to the edges of a phone. */
+/* ---------- under the map on the home screen ---------- */
+.below-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.below-map .card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
 @media (max-width: 480px) {
-  .home > .world {
-    width: calc(100% + 32px);
-    margin: -16px -16px 0;
+  .map-screen {
+    padding-top: 0;
+  }
+  .world {
+    width: min(100% + 32px, max(300px, (100dvh - var(--rest)) * var(--shape)));
+    margin: 0 max(-16px, (100% - max(300px, (100dvh - var(--rest)) * var(--shape))) / 2);
     border-radius: 0;
   }
-  .news + .world {
-    margin-top: 0;
+}
+
+/* With room, what the hero says goes beside the map, which can then be taller. */
+@media (min-width: 760px) {
+  .world,
+  .world.both {
+    --rest: 140px;
+    grid-template: "strip bubble" auto "map bubble" auto / min(100vw - 302px, 698px, max(300px, (100dvh - var(--rest)) * var(--shape))) 270px;
+    width: fit-content;
+    max-width: 100%;
   }
-  .region-map {
-    margin: 0 -16px;
-    border-radius: 0;
+  .bubble {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px;
+    border-top: 0;
+    border-left: 3px solid var(--primary);
+    text-align: center;
   }
-  .region nav {
-    flex-wrap: nowrap;
+  .bubble-face {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto;
   }
-  .region nav .btn {
-    min-height: 48px;
-    font-size: 0.9rem;
-    line-height: 1.2;
+  .bubble h1 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .map-strip {
+    padding: 3px 6px 3px 10px;
+  }
+  .map-strip h1,
+  .map-strip h2 {
+    font-size: 0.95rem;
+  }
+  .map-strip p {
+    font-size: 0.7rem;
+  }
+  .map-strip .btn {
+    padding: 4px 8px;
+    font-size: 0.8rem;
   }
 }

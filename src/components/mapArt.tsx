@@ -1,5 +1,5 @@
 /**
- * Drawings for the adventure map (RegionMap.tsx). All original, all plain SVG.
+ * Drawings for the adventure map (CloseUp.tsx and WorldMap.tsx). All original, all plain SVG.
  * Each one stands on y = 0, centered on x = 0; sizes are in src/engine/map.ts.
  */
 import type { ComponentChildren, JSX } from "preact";

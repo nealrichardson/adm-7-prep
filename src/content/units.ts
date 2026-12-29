@@ -36,6 +36,8 @@ export type UnitMeta = {
   id: number;
   part: PartId;
   title: string;
+  /** A few words that fit beside the unit's place on the map. */
+  mapTitle: string;
   standards: StandardCode[];
   /** Review units cover grade-7 standards Advanced Math 6 has probably taught (offer "Test out"). */
   reviewUnit?: boolean;
@@ -54,36 +56,36 @@ export const PARTS: Record<PartId, string> = {
 
 /** All 30 units in teaching order (see plans/IMPLEMENTATION_PLAN.md). */
 export const UNIT_META: UnitMeta[] = [
-  { id: 1, part: "A", title: "Operations with rational numbers", standards: ["NC.7.NS.1", "NC.7.NS.2", "NC.7.NS.3"], reviewUnit: true },
-  { id: 2, part: "A", title: "Ratios, unit rates & proportional relationships", standards: ["NC.7.RP.1", "NC.7.RP.2"], reviewUnit: true },
-  { id: 3, part: "A", title: "Percents & multi-step ratio problems", standards: ["NC.7.RP.3"], reviewUnit: true },
-  { id: 4, part: "B", title: "Linear expressions", standards: ["NC.7.EE.1", "NC.7.EE.2"] },
-  { id: 5, part: "B", title: "Multi-step problems with rational numbers", standards: ["NC.7.EE.3"] },
-  { id: 6, part: "B", title: "Writing & solving equations and inequalities", standards: ["NC.7.EE.4"] },
-  { id: 7, part: "C", title: "Integer exponent rules", standards: ["NC.8.EE.1"] },
-  { id: 8, part: "C", title: "Roots & irrational numbers", standards: ["NC.8.EE.2", "NC.8.NS.1", "NC.8.NS.2"] },
-  { id: 9, part: "C", title: "Scientific notation: estimating & comparing", standards: ["NC.8.EE.3"] },
-  { id: 10, part: "C", title: "Scientific notation: operations", standards: ["NC.8.EE.4"] },
-  { id: 11, part: "C", title: "Solving linear equations & inequalities", standards: ["NC.8.EE.7"] },
-  { id: 12, part: "D", title: "Scale drawings", standards: ["NC.7.G.1"] },
-  { id: 13, part: "D", title: "Building triangles", standards: ["NC.7.G.2"] },
-  { id: 14, part: "D", title: "Angle relationships", standards: ["NC.7.G.5"] },
-  { id: 15, part: "D", title: "Circles: circumference & area", standards: ["NC.7.G.4"], reviewUnit: true },
-  { id: 16, part: "D", title: "Area, surface area & volume", standards: ["NC.7.G.6"] },
-  { id: 17, part: "E", title: "Sampling & inference", standards: ["NC.7.SP.1", "NC.7.SP.2"] },
-  { id: 18, part: "E", title: "Comparing populations", standards: ["NC.7.SP.3", "NC.7.SP.4"] },
-  { id: 19, part: "E", title: "Probability & relative frequency", standards: ["NC.7.SP.5", "NC.7.SP.6"] },
-  { id: 20, part: "E", title: "Probability models", standards: ["NC.7.SP.7"] },
-  { id: 21, part: "E", title: "Compound events", standards: ["NC.7.SP.8"] },
-  { id: 22, part: "F", title: "Rigid transformations & congruence", standards: ["NC.8.G.2", "NC.8.G.3"] },
-  { id: 23, part: "F", title: "Dilations & similarity", standards: ["NC.8.G.3", "NC.8.G.4"] },
-  { id: 24, part: "F", title: "The Pythagorean theorem", standards: ["NC.8.G.6", "NC.8.G.7", "NC.8.G.8"] },
-  { id: 25, part: "F", title: "Volume of cylinders, cones & spheres", standards: ["NC.8.G.9"] },
-  { id: 26, part: "G", title: "What is a function?", standards: ["NC.8.F.1"] },
-  { id: 27, part: "G", title: "Linear functions in tables, graphs & equations", standards: ["NC.8.F.2", "NC.8.F.3"] },
-  { id: 28, part: "G", title: "Modeling with linear functions", standards: ["NC.8.F.4", "NC.8.F.5"] },
-  { id: 29, part: "G", title: "Systems of equations by graphing", standards: ["NC.8.EE.8"] },
-  { id: 30, part: "H", title: "Scatter plots, lines of fit & two-way tables", standards: ["NC.8.SP.1", "NC.8.SP.2", "NC.8.SP.3", "NC.8.SP.4"] },
+  { id: 1, part: "A", title: "Operations with rational numbers", mapTitle: "Rational numbers", standards: ["NC.7.NS.1", "NC.7.NS.2", "NC.7.NS.3"], reviewUnit: true },
+  { id: 2, part: "A", title: "Ratios, unit rates & proportional relationships", mapTitle: "Ratios & unit rates", standards: ["NC.7.RP.1", "NC.7.RP.2"], reviewUnit: true },
+  { id: 3, part: "A", title: "Percents & multi-step ratio problems", mapTitle: "Percents", standards: ["NC.7.RP.3"], reviewUnit: true },
+  { id: 4, part: "B", title: "Linear expressions", mapTitle: "Linear expressions", standards: ["NC.7.EE.1", "NC.7.EE.2"] },
+  { id: 5, part: "B", title: "Multi-step problems with rational numbers", mapTitle: "Multi-step problems", standards: ["NC.7.EE.3"] },
+  { id: 6, part: "B", title: "Writing & solving equations and inequalities", mapTitle: "Equations & inequalities", standards: ["NC.7.EE.4"] },
+  { id: 7, part: "C", title: "Integer exponent rules", mapTitle: "Exponent rules", standards: ["NC.8.EE.1"] },
+  { id: 8, part: "C", title: "Roots & irrational numbers", mapTitle: "Roots & irrationals", standards: ["NC.8.EE.2", "NC.8.NS.1", "NC.8.NS.2"] },
+  { id: 9, part: "C", title: "Scientific notation: estimating & comparing", mapTitle: "Scientific notation", standards: ["NC.8.EE.3"] },
+  { id: 10, part: "C", title: "Scientific notation: operations", mapTitle: "Scientific notation math", standards: ["NC.8.EE.4"] },
+  { id: 11, part: "C", title: "Solving linear equations & inequalities", mapTitle: "Linear equations", standards: ["NC.8.EE.7"] },
+  { id: 12, part: "D", title: "Scale drawings", mapTitle: "Scale drawings", standards: ["NC.7.G.1"] },
+  { id: 13, part: "D", title: "Building triangles", mapTitle: "Building triangles", standards: ["NC.7.G.2"] },
+  { id: 14, part: "D", title: "Angle relationships", mapTitle: "Angle relationships", standards: ["NC.7.G.5"] },
+  { id: 15, part: "D", title: "Circles: circumference & area", mapTitle: "Circles", standards: ["NC.7.G.4"], reviewUnit: true },
+  { id: 16, part: "D", title: "Area, surface area & volume", mapTitle: "Area & volume", standards: ["NC.7.G.6"] },
+  { id: 17, part: "E", title: "Sampling & inference", mapTitle: "Sampling", standards: ["NC.7.SP.1", "NC.7.SP.2"] },
+  { id: 18, part: "E", title: "Comparing populations", mapTitle: "Comparing groups", standards: ["NC.7.SP.3", "NC.7.SP.4"] },
+  { id: 19, part: "E", title: "Probability & relative frequency", mapTitle: "Probability", standards: ["NC.7.SP.5", "NC.7.SP.6"] },
+  { id: 20, part: "E", title: "Probability models", mapTitle: "Probability models", standards: ["NC.7.SP.7"] },
+  { id: 21, part: "E", title: "Compound events", mapTitle: "Compound events", standards: ["NC.7.SP.8"] },
+  { id: 22, part: "F", title: "Rigid transformations & congruence", mapTitle: "Slides, flips & turns", standards: ["NC.8.G.2", "NC.8.G.3"] },
+  { id: 23, part: "F", title: "Dilations & similarity", mapTitle: "Dilations & similarity", standards: ["NC.8.G.3", "NC.8.G.4"] },
+  { id: 24, part: "F", title: "The Pythagorean theorem", mapTitle: "Pythagorean theorem", standards: ["NC.8.G.6", "NC.8.G.7", "NC.8.G.8"] },
+  { id: 25, part: "F", title: "Volume of cylinders, cones & spheres", mapTitle: "Cylinders & spheres", standards: ["NC.8.G.9"] },
+  { id: 26, part: "G", title: "What is a function?", mapTitle: "What is a function?", standards: ["NC.8.F.1"] },
+  { id: 27, part: "G", title: "Linear functions in tables, graphs & equations", mapTitle: "Linear functions", standards: ["NC.8.F.2", "NC.8.F.3"] },
+  { id: 28, part: "G", title: "Modeling with linear functions", mapTitle: "Linear models", standards: ["NC.8.F.4", "NC.8.F.5"] },
+  { id: 29, part: "G", title: "Systems of equations by graphing", mapTitle: "Systems of equations", standards: ["NC.8.EE.8"] },
+  { id: 30, part: "H", title: "Scatter plots, lines of fit & two-way tables", mapTitle: "Scatter plots", standards: ["NC.8.SP.1", "NC.8.SP.2", "NC.8.SP.3", "NC.8.SP.4"] },
 ];
 
 /** Units that have content written. Add new units here as they are authored. */

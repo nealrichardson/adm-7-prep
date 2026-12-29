@@ -1,6 +1,6 @@
 /**
- * The 3 by 3 map on the home screen: a tile for each Part, and a castle, where
- * the boss is the mock exam. What's inside a region is in map.ts.
+ * The whole map, 3 tiles by 3: a tile for each Part, and a castle, where
+ * the boss is the mock exam. What's inside a region is in map.ts and regionLayout.ts.
  */
 import { PARTS, type PartId } from "../content/units";
 import { href } from "../href";
@@ -50,6 +50,9 @@ export type Castle = { state: CastleState; hero: boolean; status: string; to: st
 /** What the hero says: where the student is, and the button for what to do next. */
 export type Bubble = { eyebrow: string; title: string; detail: string; button: { label: string; to: string } };
 
+/** A way to another screen from the map. `to` is null if there's nothing there yet. */
+export type Way = { name: string; to: string | null };
+
 export type World = { tiles: RegionTile[]; castle: Castle; bubble: Bubble; hero: TileId };
 
 export function bestExamPercent(state: State): number | null {
@@ -67,32 +70,36 @@ function buildCastle(state: State, hero: boolean): Castle {
     state: beaten ? "beaten" : going ? "exam" : "waiting",
     hero,
     status: going ? "Exam in progress" : beaten ? `Beaten! ${best}%` : best === null ? "Mock exam" : `Best so far: ${best}%`,
-    to: href("exam"),
+    to: href("map", "castle"),
     description: `${CASTLE_NAME}, the mock exam, ${
       beaten ? `${BOSS_NAME} beaten` : `score ${EXAM_PASS_PERCENT}% to beat ${BOSS_NAME}`
     }${bestSoFar}, ${what}${hero ? ", you are here" : ""}`,
   };
 }
 
+function castleBubble(state: State, arrived: boolean): Bubble {
+  const beaten = state.exams.some(examPassed);
+  const best = bestExamPercent(state);
+  return {
+    eyebrow: arrived ? "Every unit mastered!" : "Mock exam, open any time",
+    title: beaten ? `You beat ${BOSS_NAME}!` : arrived ? `Time to face ${BOSS_NAME}` : `Can you beat ${BOSS_NAME}?`,
+    detail: beaten
+      ? `Your best score is ${best}%. Another exam is good practice.`
+      : `Score ${EXAM_PASS_PERCENT}% on the mock exam to beat him.${best === null ? "" : ` Your best so far is ${best}%.`}`,
+    button: { label: activeExam(state) ? "Keep going on your exam" : beaten ? "Take a practice exam" : "Take the mock exam", to: href("exam") },
+  };
+}
+
+const currentUnit = (state: State, units: MapUnit[]) => units.find((u) => u.id === state.currentUnit) ?? units[0]!;
+
 function buildBubble(state: State, units: MapUnit[], allMastered: boolean): Bubble {
-  const current = units.find((u) => u.id === state.currentUnit) ?? units[0]!;
+  const current = currentUnit(state, units);
   const pending = units.find((u) => u.id === state.pendingReview);
   const review = pending && { label: "Take your review quiz", to: href("review", pending.id) };
-
   if (allMastered) {
-    const beaten = state.exams.some(examPassed);
-    const going = activeExam(state) !== null;
-    const best = bestExamPercent(state);
-    return {
-      eyebrow: "Every unit mastered!",
-      title: beaten ? `You beat ${BOSS_NAME}!` : `Time to face ${BOSS_NAME}`,
-      detail: beaten
-        ? `Your best score is ${best}%. Another exam is good practice.`
-        : `Score ${EXAM_PASS_PERCENT}% on the mock exam to beat him.${best === null ? "" : ` Your best so far is ${best}%.`}`,
-      button: review ?? { label: going ? "Keep going on your exam" : beaten ? "Take a practice exam" : "Take the mock exam", to: href("exam") },
-    };
+    const castle = castleBubble(state, true);
+    return { ...castle, button: review ?? castle.button };
   }
-
   const up = state.units[current.id];
   const { cards } = current.content;
   return {
@@ -139,9 +146,38 @@ export function buildWorld(state: State, units: MapUnit[]): World {
   };
 }
 
-/** The region a `#/map/<letter>` link means, or null if it isn't one the student can see. */
-export function regionPart(units: { part: PartId }[], letter: string | undefined): PartId | null {
-  return units.find((u) => u.part === letter?.toUpperCase())?.part ?? null;
+/** What a map screen shows: the whole world, or one tile close up. */
+export type MapView = "world" | TileId;
+
+/** The view for a route: home is wherever the hero is, and a map link that leads nowhere shows the world. */
+export function mapView(state: State, units: MapUnit[], [section, place]: string[]): MapView {
+  if (section !== "map") return buildWorld(state, units).hero;
+  if (place?.toLowerCase() === "castle") return "castle";
+  return units.find((u) => u.part === place?.toUpperCase())?.part ?? "world";
+}
+
+/**
+ * What goes with a view: what the hero says if he's there, or else the way back
+ * to him. The castle always has its own invitation.
+ */
+export function viewPanel(state: State, units: MapUnit[], view: MapView): { bubble: Bubble | null; back: Way | null } {
+  const { hero, bubble } = buildWorld(state, units);
+  if (view === hero) return { bubble, back: null };
+  const back = { name: hero === "castle" ? "Back to the castle" : `Back to Unit ${currentUnit(state, units).id}`, to: href() };
+  return { bubble: view === "castle" ? castleBubble(state, false) : null, back };
+}
+
+/** The tiles before and after one on the route, for its signposts. */
+export function neighbors({ tiles }: World, id: TileId): { before: Way | null; after: Way | null } {
+  const at = ROUTE.findIndex((r) => r.id === id);
+  const way = (i: number): Way | null => {
+    const other = ROUTE[i]?.id;
+    if (!other) return null;
+    if (other === "castle") return { name: CASTLE_NAME, to: href("map", "castle") };
+    const tile = tiles.find((t) => t.id === other)!;
+    return { name: tile.name, to: tile.to };
+  };
+  return { before: way(at - 1), after: way(at + 1) };
 }
 
 // ---------- layout ----------
@@ -206,19 +242,4 @@ export function tileLayout(index: number, units: number): TileLayout {
 /** Where the hero's feet go. `stop` is null at the castle. */
 export function tileHeroPoint(layout: TileLayout, stop: number | null): Point {
   return stop === null ? { x: 17, y: ROAD_Y + 6 } : { x: layout.stops[stop]!.x, y: ROAD_Y + 3 };
-}
-
-/** How wide the speech bubble is on a big screen, in tiles. */
-export const BUBBLE_WIDTH = 1.6;
-export type BubbleSpot = { side: "above" | "below"; /** All in tiles. */ left: number; tail: number };
-
-/** Beside the hero's row, never over his own tile or the castle. */
-export function bubbleSpot(hero: TileId, heroX: number): BubbleSpot {
-  const { col, row } = ROUTE.find((r) => r.id === hero)!;
-  const x = col + heroX / TILE;
-  const side = row === 2 || (row === 1 && col < 2) ? "above" : "below";
-  const right = side === "above" && row === 1 ? 2 : 3;
-  const gap = 0.05;
-  const left = Math.min(Math.max(x - BUBBLE_WIDTH / 2, gap), right - gap - BUBBLE_WIDTH);
-  return { side, left, tail: x };
 }

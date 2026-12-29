@@ -2,6 +2,8 @@ import type { CastleState } from "../engine/worldMap";
 
 const INK = "#3b3355";
 
+export const CASTLE_LAND = { ground: "#ffd3dc", patch: "#ffe3e6" };
+
 /**
  * King Quibble, a hamster who fusses over every wrong answer, in a castle he
  * has outgrown. Stands on y = 0, centered on x = 0, about 100 wide and 68 tall.
@@ -97,6 +99,99 @@ function King({ beaten }: { beaten: boolean }) {
           <path d="M-7-55L-8-64L-3.5-60L0-66L3.5-60L8-64L7-55Q0-53-7-55Z" fill="#ffcb3d" transform="rotate(-9 0 -55)" />
         </>
       )}
+    </g>
+  );
+}
+
+/** A small hamster with a very big pencil, on guard but not very good at it. */
+function Guard({ asleep }: { asleep: boolean }) {
+  return (
+    <g>
+      <ellipse rx="12" ry="3" fill={INK} opacity="0.18" stroke="none" />
+      <circle cx="-7" cy="-23" r="3.5" fill="#f2b872" />
+      <circle cx="7" cy="-23" r="3.5" fill="#f2b872" />
+      <path d="M-11 0Q-15-25 0-25T11 0Q0 3-11 0Z" fill="#f2b872" />
+      <path d="M-6-1Q-9-12 0-12T6-1Q0 1-6-1Z" fill="#fff6e3" />
+      <path d={asleep ? "M-6-16.5H-2M2-16.5H6" : "M-4-17V-16M4-17V-16"} fill="none" stroke-width={asleep ? 1.6 : 2.8} />
+      <path d="M-1.5-13H1.5L0-11.5Z" fill="#e87a86" stroke-width="1" />
+      <path d="M-9-24Q0-36 9-24Q0-21-9-24Z" fill="#7d6bc4" />
+      <path d="M13 1V-34H18V1Z" fill="#ffc52e" />
+      <path d="M13-34L15.5-41L18-34Z" fill="#ffe3bd" />
+      <path d="M10-10H16" fill="none" stroke-width="4" />
+    </g>
+  );
+}
+
+const Hedge = ({ x, y, size = 1 }: { x: number; y: number; size?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${size})`}>
+    <path d="M-16 0a9 9 0 0 1 1-17a13 13 0 0 1 25-3a10 10 0 0 1 6 20Z" fill="#6bb788" />
+    <g fill="#ff9fb5" stroke-width="1.2">
+      <circle cx="-7" cy="-9" r="3" />
+      <circle cx="4" cy="-16" r="3" />
+      <circle cx="9" cy="-6" r="3" />
+    </g>
+  </g>
+);
+
+/** What's around the castle when it's seen close up, in a frame 360 wide and 450 high. */
+export function CastleGrounds({ beaten }: { beaten: boolean }) {
+  return (
+    <g>
+      <path d="M0 262Q70 236 150 256T360 246V450H0Z" fill="#bfe3a8" />
+      <path d="M0 392Q90 366 190 388T360 378V450H0Z" fill="#a9d694" />
+      <g fill="#fff" opacity="0.85">
+        <path d="M16 96a10 10 0 0 1 5-19a15 15 0 0 1 28-3a13 13 0 0 1 20 22Z" />
+        <path d="M296 62a8 8 0 0 1 4-15a12 12 0 0 1 22-2a10 10 0 0 1 16 17Z" />
+      </g>
+      {beaten && (
+        <g>
+          {["#f0705f", "#4fa3e0", "#ffc52e", "#2f9e5b", "#7d6bc4"].flatMap((color, i) =>
+            [0, 1, 2, 3].map((k) => (
+              <rect
+                key={`${i}-${k}`}
+                x={14 + ((i * 71 + k * 97) % 330)}
+                y={14 + ((i * 53 + k * 61) % 190)}
+                width="7"
+                height="4"
+                rx="1"
+                fill={color}
+                transform={`rotate(${(i * 40 + k * 65) % 180} ${14 + ((i * 71 + k * 97) % 330)} ${14 + ((i * 53 + k * 61) % 190)})`}
+              />
+            )),
+          )}
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** In front of the castle and its road. */
+export function CastleGarden({ beaten }: { beaten: boolean }) {
+  return (
+    <g stroke={INK} stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <Hedge x={88} y={302} size={0.9} />
+      <Hedge x={334} y={306} />
+      <g transform="translate(168 324)">
+        <Guard asleep={beaten} />
+      </g>
+      <g transform="translate(256 324) scale(-1 1)">
+        <Guard asleep />
+      </g>
+      <Hedge x={36} y={414} size={1.2} />
+      <Hedge x={322} y={400} size={1.35} />
+      <Hedge x={258} y={428} size={1.05} />
+      {/* The kind of thing he can't stand */}
+      <g transform="translate(150 424)">
+        <path d="M-4 8V-10H4V8Z" fill="#a96f45" />
+        <path d="M-40-42H38V-8H-40Z" fill="#fffdf6" />
+        <text x="-34" y="-25" font-size="12" font-weight="700" fill="#5d6380" stroke="none">
+          6 × 7 = {beaten ? 42 : 67}
+        </text>
+        <g fill="none" stroke="#5d6380" stroke-width="1.8">
+          <path d="M-33-16H-14M-10-16H12" opacity="0.6" />
+        </g>
+        <path d={beaten ? "M20-17L25-11L33-24" : "M22-22L33-11M33-22L22-11"} fill="none" stroke={beaten ? "#2f9e5b" : "#e0463c"} stroke-width="3.5" />
+      </g>
     </g>
   );
 }

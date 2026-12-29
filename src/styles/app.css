@@ -346,14 +346,6 @@ h3,
   color: var(--bad);
 }
 
-.mixed-review {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  text-decoration: none;
-  color: var(--ink);
-}
-
 .unit-list {
   list-style: none;
   padding: 0;
@@ -1142,11 +1134,6 @@ h3,
 }
 
 /* ---------- badges ---------- */
-/* The news card appears at the top just after Home loads. Don't let the browser scroll past it. */
-.home {
-  overflow-anchor: none;
-}
-
 .news {
   border-left: 5px solid var(--flame);
 }

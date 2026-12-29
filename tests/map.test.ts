@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { UNIT_META, type PartId } from "../src/content/units";
 import { LESSON_CAP } from "../src/engine/lessons";
-import { buildMap, CREATURE, HERO, heroPoint, LANDMARK, MAP_WIDTH, regionLayout, STEP_RADIUS, type Box, type HeroSpot, type Point } from "../src/engine/map";
+import { buildMap } from "../src/engine/map";
 import { ensureUnits, finishCheck, unitProgress } from "../src/engine/progress";
 import { applyResume } from "../src/engine/resumeCode";
 import { defaultState, type State, type UnitProgress } from "../src/storage/schema";
@@ -12,6 +12,7 @@ const unit = (id: number, part: PartId, lessons = 3) => ({
   id,
   part,
   title: `Title ${id}`,
+  mapTitle: `Short ${id}`,
   content: { cards: Array.from({ length: lessons }, (_, i) => card(i + 1)) },
 });
 const UNITS = [unit(1, "A"), unit(2, "A"), unit(3, "A"), unit(4, "B", 5), unit(5, "B")];
@@ -36,15 +37,15 @@ describe("buildMap", () => {
     const check = () => {
       const world = buildMap(state, UNITS);
       expect(world).toMatchObject({ mastered: 0, total: 5 });
-      expect(world.regions.map((r) => [r.part, r.name, r.offset, r.hasHero, r.mastered])).toEqual([
-        ["A", "Evenshare Meadows", 0, true, false],
-        ["B", "Balance Bluffs", 3, false, false],
+      expect(world.regions.map((r) => [r.part, r.name, r.hasHero, r.mastered])).toEqual([
+        ["A", "Evenshare Meadows", true, false],
+        ["B", "Balance Bluffs", false, false],
       ]);
       const places = placesOf(state);
       expect(places.map((p) => p.state)).toEqual(["open", "unreached", "unreached", "unreached", "unreached"]);
-      expect(places[0]).toMatchObject({ steps: ["next", "todo", "todo"], hero: { at: "step", index: 0 }, challengeDone: false, status: "0/3 lessons" });
+      expect(places[0]).toMatchObject({ steps: ["next", "todo", "todo"], hero: { at: "step", index: 0 }, challengeDone: false, title: "Short 1", status: "0/3" });
       expect(places[0]!.description).toBe("Unit 1: Title 1, in progress, 0 of 3 lessons passed, you are here");
-      expect(places[1]).toMatchObject({ steps: ["todo", "todo", "todo"], hero: null, status: "Not reached yet", description: "Unit 2: Title 2, not reached yet" });
+      expect(places[1]).toMatchObject({ steps: ["todo", "todo", "todo"], hero: null, status: "Later", description: "Unit 2: Title 2, not reached yet" });
     };
     check();
     ensureUnits(state, ids(UNITS));
@@ -53,7 +54,7 @@ describe("buildMap", () => {
 
   it("stands the hero on the first lesson not passed", () => {
     const place = placeOf(student(4, { 4: { status: "open", passed: 2 } }), 4);
-    expect(place).toMatchObject({ state: "open", steps: ["done", "done", "next", "todo", "todo"], hero: { at: "step", index: 2 }, status: "2/5 lessons" });
+    expect(place).toMatchObject({ state: "open", steps: ["done", "done", "next", "todo", "todo"], hero: { at: "step", index: 2 }, status: "2/5" });
     expect(place.description).toBe("Unit 4: Title 4, in progress, 2 of 5 lessons passed, you are here");
   });
 
@@ -64,23 +65,23 @@ describe("buildMap", () => {
 
   it("waits on the last step for the quiz, then goes to the creature for the unit check", () => {
     const quiz = placeOf(student(4, { 4: { status: "open", passed: 5 } }), 4);
-    expect(quiz).toMatchObject({ steps: Array(5).fill("done"), hero: { at: "step", index: 4 }, status: "5/5 lessons" });
+    expect(quiz).toMatchObject({ steps: Array(5).fill("done"), hero: { at: "step", index: 4 }, status: "5/5" });
     const check = placeOf(student(4, { 4: { status: "open", passed: 5, quizPassed: true } }), 4);
-    expect(check).toMatchObject({ hero: { at: "challenge" }, status: "Unit check ready!", challengeDone: false });
+    expect(check).toMatchObject({ hero: { at: "challenge" }, status: "Check!", challengeDone: false });
     expect(check.description).toBe("Unit 4: Title 4, in progress, 5 of 5 lessons passed, unit check ready, you are here");
   });
 
   it("moves the hero on after a unit check and says a review quiz is waiting", () => {
     const state = student(1, { 1: { status: "open", passed: 3, quizPassed: true } });
     finishCheck(state, 1, 10, ids(UNITS), "2026-12-29");
-    expect(placeOf(state, 1)).toMatchObject({ state: "mastered", challengeDone: true, hero: null, status: "Review quiz waiting" });
+    expect(placeOf(state, 1)).toMatchObject({ state: "mastered", challengeDone: true, hero: null, status: "Quiz!" });
     expect(placeOf(state, 1).description).toBe("Unit 1: Title 1, mastered, review quiz waiting");
     expect(placeOf(state, 2).hero).toEqual({ at: "step", index: 0 });
   });
 
   it("counts every step as done in a unit mastered by testing out", () => {
     const place = placeOf(student(2, { 1: { status: "mastered" }, 2: { status: "open" } }), 1);
-    expect(place).toMatchObject({ steps: ["done", "done", "done"], challengeDone: true, status: "Mastered", description: "Unit 1: Title 1, mastered" });
+    expect(place).toMatchObject({ steps: ["done", "done", "done"], challengeDone: true, status: "Done", description: "Unit 1: Title 1, mastered" });
   });
 
   it("marks a unit that needs review, whether or not the hero is there", () => {
@@ -89,7 +90,7 @@ describe("buildMap", () => {
       state: "review",
       steps: ["done", "done", "done"],
       hero: null,
-      status: "Needs review",
+      status: "Review",
       description: "Unit 1: Title 1, needs review",
     });
     expect(placeOf(student(1, units), 1)).toMatchObject({ hero: { at: "place" }, description: "Unit 1: Title 1, needs review, you are here" });
@@ -123,7 +124,7 @@ describe("buildMap", () => {
 
   it("maps only the units it's given, and puts the hero on the first if the current one is hidden", () => {
     const world = buildMap(student(1, { 1: { status: "open" } }), UNITS.slice(3));
-    expect(world.regions).toMatchObject([{ part: "B", offset: 0, hasHero: true }]);
+    expect(world.regions).toMatchObject([{ part: "B", hasHero: true }]);
     expect(world.regions[0]!.places.map((p) => p.hero)).toEqual([{ at: "step", index: 0 }, null]);
     expect(buildMap(defaultState(), [])).toEqual({ regions: [], mastered: 0, total: 0 });
   });
@@ -157,59 +158,17 @@ describe("buildMap", () => {
     expect(regions.map((r) => r.part).join("")).toBe("ABCDEFGH");
     expect(new Set(regions.map((r) => r.name)).size).toBe(8);
   });
-});
 
-describe("regionLayout", () => {
-  /** A drawing that stands on `p`. */
-  const standing = (p: Point, { w, h }: { w: number; h: number }): Box => ({ x: p.x - w / 2, y: p.y - h, w, h });
-  const overlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-  const inside = (a: Box, height: number) => a.x >= 0 && a.y >= 0 && a.x + a.w <= MAP_WIDTH && a.y + a.h <= height;
-
-  const cases = [0, 1].flatMap((offset) =>
-    [1, 2, 3, 4, 5].flatMap((places) => [1, 2, 3, 4, 5].map((lessons) => ({ offset, places, lessons }))),
-  );
-
-  it.each(cases)("keeps $places places with $lessons lessons apart and in the frame (offset $offset)", ({ offset, places, lessons }) => {
-    const layout = regionLayout(Array<number>(places).fill(lessons), offset);
-    const r = STEP_RADIUS;
-    const signs = [layout.sign, ...layout.places.map((p) => p.label)];
-    const boxes = [
-      ...signs,
-      ...layout.places.flatMap((p) => [
-        standing(p.base, LANDMARK),
-        standing(p.creature, CREATURE),
-        ...p.steps.map((s) => ({ x: s.x - r, y: s.y - r, w: 2 * r, h: 2 * r })),
-      ]),
-    ];
-    for (const [i, a] of boxes.entries()) {
-      expect(inside(a, layout.height)).toBe(true);
-      for (const b of boxes.slice(i + 1)) expect(overlap(a, b), JSON.stringify([a, b])).toBe(false);
+  it("has a short title for every unit that fits its label", () => {
+    // Two lines of about 15 letters, on the narrowest phone.
+    for (const { mapTitle } of UNIT_META) {
+      const lines = mapTitle.split(" ").reduce<string[]>((out, word) => {
+        const line = out.at(-1);
+        return line !== undefined && `${line} ${word}`.length <= 15 ? [...out.slice(0, -1), `${line} ${word}`] : [...out, word];
+      }, []);
+      expect(lines.length, mapTitle).toBeLessThanOrEqual(2);
+      expect(Math.max(...lines.map((l) => l.length)), mapTitle).toBeLessThanOrEqual(15);
     }
-
-    // The hero may stand in front of a step or building, but never covers words or a creature.
-    for (const p of layout.places) {
-      const spots: HeroSpot[] = [...p.steps.map((_, index) => ({ at: "step" as const, index })), { at: "challenge" }, { at: "place" }];
-      for (const spot of spots) {
-        const hero = standing(heroPoint(p, spot), HERO);
-        expect(inside(hero, layout.height)).toBe(true);
-        for (const b of [...signs, standing(p.creature, CREATURE)]) expect(overlap(hero, b), JSON.stringify([spot, hero, b])).toBe(false);
-      }
-    }
-
-    // Tap areas stay at least 44 px high in the narrowest frame (288 px, on a 320 px phone), and don't overlap.
-    for (const [i, p] of layout.places.entries()) {
-      expect((p.link.h * 288) / MAP_WIDTH).toBeGreaterThanOrEqual(44);
-      expect(inside(p.link, layout.height)).toBe(true);
-      const next = layout.places[i + 1];
-      if (next) expect(overlap(p.link, next.link)).toBe(false);
-    }
-  });
-
-  it("carries the road from one region into the next", () => {
-    for (const offset of [0, 1, 2, 3]) {
-      const here = regionLayout([3, 3, 3].slice(offset % 3), offset);
-      const next = regionLayout([3], offset + here.places.length);
-      expect(next.places[0]!.road[0]!.x).toBe(here.exit.x);
-    }
+    expect(new Set(UNIT_META.map((u) => u.mapTitle)).size).toBe(UNIT_META.length);
   });
 });

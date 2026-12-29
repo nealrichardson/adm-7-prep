@@ -15,7 +15,7 @@ export function Units({ state, units }: { state: State; units: Unit[] }) {
   return (
     <main class="screen units">
       <a class="back" href={href()}>
-        ← Map
+        ← Home
       </a>
       <h1>All units</h1>
       {parts.map((part) => (
