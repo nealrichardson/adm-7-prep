@@ -82,7 +82,7 @@ function App() {
   } else if (section === "badges") {
     screen = <Badges state={state} units={units} />;
   } else if (section === "settings") {
-    screen = <Settings state={state} />;
+    screen = <Settings state={state} units={units} />;
   } else if (!section) {
     screen = <Home state={state} units={units} />;
   } else {

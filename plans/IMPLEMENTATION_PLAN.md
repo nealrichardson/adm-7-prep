@@ -11,7 +11,7 @@ Companion to [PLAN.md](PLAN.md). This file records the design decisions and how 
 | Units | 30 units grouped by topic and ordered so earlier units build skills for later ones. Every problem is still tagged with its exact NC code. |
 | Stack | Vite + TypeScript + Preact (about 3 KB) on a static site; GitHub Actions builds it and deploys to GitHub Pages. KaTeX renders math. Visuals are drawn by custom SVG components (no charting library). |
 | State | One user per browser. All progress lives in `localStorage` under a versioned schema. |
-| Resume code | The home screen shows "You're on Unit 14" and a code such as `14-K7XQ2MB`. Typing just `14` also works. |
+| Resume code | Settings shows a code such as `14-K7XQ2MB`. Typing just `14` also works. |
 | Gamification | Streak, XP with a daily goal, streak freezes, badges, and sounds and animations (can be muted). |
 | Mock exam | Available any time, including as a day-one diagnostic. |
 

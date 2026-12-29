@@ -10,7 +10,7 @@ A free study app for the Chapel Hill-Carrboro City Schools (CHCCS) "demonstratin
 - **960 written problems**, 20 for each standard in each unit, plus generated ones so practice doesn't run out.
 - **A 45-question mock exam** with no-calculator and calculator parts, an optional timer, and a report on each standard.
 - **Reasons to come back:** XP, a daily goal, streaks, badges, and sounds that can be muted.
-- **A resume code** on the home screen, for picking up at the same place in another browser.
+- **A resume code** in Settings, for picking up at the same place in another browser.
 
 The problems follow the style of North Carolina's released tests, but none are copied from them. Claude, an AI model, wrote the lessons and problems, and a separate AI agent proofread each unit by solving its questions without seeing the answers. If a question looks wrong, use **Report a problem**. Reports stay in that browser, under **Settings → Reported problems**, where you can copy them.
 

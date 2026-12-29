@@ -349,11 +349,6 @@ h3 {
   color: var(--bad);
 }
 
-.today {
-  margin-top: 14px;
-  font-size: 0.95rem;
-}
-
 .test-out {
   margin: 12px 0 0;
 }

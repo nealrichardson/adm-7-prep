@@ -1,11 +1,14 @@
 import { useRef, useState } from "preact/hooks";
 import { focusOn } from "../components/focus";
+import { ResumeCode } from "../components/ResumeCode";
+import type { Unit } from "../content/units";
 import { reportsText } from "../engine/reports";
 import { resetProgress, type State } from "../storage/schema";
 import { replaceState, update } from "../storage/store";
 import { href } from "../router";
 
-export function Settings({ state }: { state: State }) {
+export function Settings({ state, units }: { state: State; units: Unit[] }) {
+  const current = units.find((u) => u.id === state.currentUnit) ?? units[0];
   return (
     <main class="screen">
       <a class="back" href={href()}>
@@ -40,6 +43,13 @@ export function Settings({ state }: { state: State }) {
           />
         </label>
       </section>
+
+      {current && (
+        <section class="card">
+          <h2>Use another device</h2>
+          <ResumeCode state={state} unitId={current.id} available={units.map((u) => u.id)} />
+        </section>
+      )}
 
       <section class="card">
         <h2>For grown-ups</h2>

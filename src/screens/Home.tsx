@@ -1,13 +1,10 @@
 import type { Unit } from "../content/units";
 import { PARTS, shortCode } from "../content/units";
 import { checkAccess, lessonsPassed, lessonUnitStep } from "../engine/lessons";
-import { displayStreak, xpToday } from "../engine/progress";
-import { localDay } from "../engine/dates";
 import { activeExam } from "../engine/exam";
 import type { State, UnitStatus } from "../storage/schema";
 import { News } from "../components/News";
 import { href } from "../router";
-import { ResumeCode } from "../components/ResumeCode";
 
 const STATUS_LABEL: Record<UnitStatus, string> = {
   locked: "Locked",
@@ -35,7 +32,6 @@ export function nextStep(state: State, unit: Unit): { label: string; to: string 
 }
 
 export function Home({ state, units }: { state: State; units: Unit[] }) {
-  const today = localDay();
   if (units.length === 0) {
     return (
       <main class="screen">
@@ -49,9 +45,6 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
   const step = nextStep(state, current);
   const masteredUnits = units.filter((u) => ["mastered", "review"].includes(state.units[u.id]?.status ?? ""));
   const pending = state.pendingReview !== null ? units.find((u) => u.id === state.pendingReview) : undefined;
-  const streak = displayStreak(state, today);
-  const xp = xpToday(state, today);
-  const goal = state.settings.dailyGoal;
 
   const parts = [...new Set(units.map((u) => u.part))];
 
@@ -66,7 +59,6 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
         <p class="muted">
           {lessonsPassed(state.units[current.id], current.content.cards)} of {current.content.cards.length} lessons passed
         </p>
-        <ResumeCode state={state} unitId={current.id} available={units.map((u) => u.id)} />
         {pending ? (
           <a class="btn primary big" href={href("review", pending.id)}>
             Take your review quiz
@@ -81,16 +73,6 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
             Already know this? <a href={href("unit", current.id, "check")}>Test out</a>
           </p>
         )}
-        <div class="today">
-          {xp >= goal ? (
-            <span>✅ Daily goal done! {streak > 0 && `${streak}-day streak.`}</span>
-          ) : (
-            <span>
-              {goal - xp} XP to today's goal.{streak > 0 && ` Keep your ${streak}-day streak alive!`}
-            </span>
-          )}
-          <span class="muted"> · {state.xp.total} XP total</span>
-        </div>
       </section>
 
       {masteredUnits.length > 0 && (
