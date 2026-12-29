@@ -326,7 +326,7 @@ What is the measure of \(\angle BPD\), in degrees?`,
     answer: "B",
     explanation: md`Let \(x\) be the smaller angle. The larger angle is \(2x + 30\), and they add up to 180°: \(x + (2x + 30) = 180\). So \(3x = 150\) and \(x = 50\). The smaller angle is 50°, and its complement is \(90 - 50 = 40\) degrees.`,
     distractorNotes: {
-      A: md`This makes the two angles add up to 90° at the start: \(3x + 30 = 90\). They are **supplementary**, so their sum is 180°.`,
+      A: md`This makes the two angles add up to 90° at the start: \(3x + 30 = 90\), so \(x = 20\). It also stops at the smaller angle. The angles are **supplementary**, so their sum is 180°, and the question asks for a complement.`,
       C: md`This is the smaller angle. The question asks for its **complement**.`,
       D: md`This is the larger angle: \(2(50) + 30\). It is the **supplement** of the smaller angle.`,
     },
