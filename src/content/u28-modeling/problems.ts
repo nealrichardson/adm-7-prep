@@ -499,7 +499,7 @@ ${fig({
     answer: "D",
     explanation: md`The first piece is straight and goes down: decreasing and linear. The middle piece is level: constant. The last piece goes up along a curve: increasing and nonlinear.`,
     distractorNotes: {
-      A: md`This reads the graph from right to left.`,
+      A: md`This lists the pieces from last to first. Start at the left side of the graph.`,
       B: md`The last piece is a curve, so it isn't linear.`,
       C: md`This switches linear and nonlinear. The first piece is straight, and the last one curves.`,
     },
