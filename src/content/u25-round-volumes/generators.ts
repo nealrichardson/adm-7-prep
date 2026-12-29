@@ -73,7 +73,8 @@ const CYLINDERS: Thing[] = [
 ];
 
 const CONES: Thing[] = [
-  { name: "A paper cup", unit: CM, r: [3, 5], h: [7, 12] },
+  // The cup stays under 12 cm so that it never has a released item's numbers.
+  { name: "A paper cup", unit: CM, r: [3, 5], h: [7, 11] },
   { name: "A party hat", unit: IN, r: [2, 4], h: [6, 12] },
   { name: "A pile of gravel", unit: FT, r: [4, 12], h: [3, 8] },
   { name: "A tent", unit: M, r: [2, 4], h: [3, 6] },
@@ -130,6 +131,7 @@ What is the ***approximate*** volume, in cubic ${u.many}? ${roundNote(u)}`,
       { value: r * h, note: md`This doesn't square the radius, and it leaves out the \(\tfrac13\).` },
       { value: 3 * v, note: md`This is the volume of a **cylinder**. A cone is \(\tfrac13\) of that.` },
       { value: 1.5 * v, note: md`This multiplies by \(\tfrac12\). A cone is \(\tfrac13\) of the cylinder.` },
+      { value: v / 3, note: md`This takes a third twice. Multiply by \(\tfrac13\) just once.` },
     );
   else
     slips.push(

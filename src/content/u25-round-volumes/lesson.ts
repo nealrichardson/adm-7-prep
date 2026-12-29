@@ -18,15 +18,15 @@ A cylinder is a stack of equal circles. So its volume is the area of the circle 
 
 \[V = \pi r^2 h\]
 
-${fig({ kind: "solid", shape: "cylinder", alt: "A cylinder with a diameter of 6 centimeters and a height of 10 centimeters.", r: 3, h: 10, labels: { diameter: "6 cm", h: "10 cm" } })}
+${fig({ kind: "solid", shape: "cylinder", alt: "A cylinder with a diameter of 6 centimeters and a height of 20 centimeters.", r: 3, h: 20, labels: { diameter: "6 cm", h: "20 cm" } })}
 
 1. Find the **radius**. Here 6 cm goes all the way across, so it's the diameter. The radius is half: \(6 \div 2 = 3\) cm.
 2. Square the radius: \(3^2 = 3 \times 3 = 9\).
-3. Multiply by the height: \(V = \pi (9)(10) = 90\pi\) cubic centimeters.
+3. Multiply by the height: \(V = \pi (9)(20) = 180\pi\) cubic centimeters.
 
 **Two ways to give the answer**
-- **In terms of \(\pi\):** stop at \(90\pi\). This is exact.
-- **Approximate:** multiply by 3.14, or use the \(\pi\) key on a calculator. \(90 \times 3.14 = 282.6\), or about 283 cubic centimeters.
+- **In terms of \(\pi\):** stop at \(180\pi\). This is exact.
+- **Approximate:** multiply by 3.14, or use the \(\pi\) key on a calculator. \(180 \times 3.14 = 565.2\), or about 565 cubic centimeters.
 
 The \(\pi\) key is a little more exact than 3.14, so the last digits can be different. Wait until the end to round.
 
@@ -92,15 +92,15 @@ A **sphere** is a ball. It has no separate height, so its volume uses only the r
 
 The radius is **cubed**: \(r^3 = r \times r \times r\).
 
-${fig({ kind: "solid", shape: "sphere", alt: "A sphere with a diameter of 12 centimeters.", r: 6, labels: { diameter: "12 cm" } })}
+${fig({ kind: "solid", shape: "sphere", alt: "A sphere with a diameter of 30 centimeters.", r: 15, labels: { diameter: "30 cm" } })}
 
-1. Find the radius: \(12 \div 2 = 6\) cm.
-2. Cube it: \(6 \times 6 \times 6 = 216\).
-3. Multiply by \(\tfrac43\): \(216 \div 3 = 72\), and \(72 \times 4 = 288\).
+1. Find the radius: \(30 \div 2 = 15\) cm.
+2. Cube it: \(15 \times 15 \times 15 = 3{,}375\).
+3. Multiply by \(\tfrac43\): \(3{,}375 \div 3 = 1{,}125\), and \(1{,}125 \times 4 = 4{,}500\).
 
-The volume is \(288\pi\) cubic centimeters.
+The volume is \(4{,}500\pi\) cubic centimeters.
 
-**Half a sphere** (a *hemisphere*) is just what it sounds like. Find the whole sphere, then divide by 2: \(288\pi \div 2 = 144\pi\).
+**Half a sphere** (a *hemisphere*) is just what it sounds like. Find the whole sphere, then divide by 2: \(4{,}500\pi \div 2 = 2{,}250\pi\).
 
 **How the three solids are related.** Suppose a cone and a sphere each fit exactly inside the same cylinder. The sphere touches the top, the bottom, and the side. Then:
 

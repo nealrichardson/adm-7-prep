@@ -51,7 +51,7 @@ What is the ***approximate*** volume of the cylinder?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`A cylinder-shaped flower pot holds 60 cubic feet of soil. The city builds a new flower pot that is also a cylinder.
+    prompt: md`A large flower pot in a park is shaped like a cylinder. It holds 60 cubic feet of soil. Workers replace it with a new pot that is also a cylinder.
 
 - The radius of the new pot is 2 times the radius of the old pot.
 - The height of the new pot is \(\tfrac12\) the height of the old pot.
@@ -230,24 +230,24 @@ What is the volume of the sphere, in terms of \(\pi\)?`,
 
 ${fig({
   kind: "geometry",
-  alt: "Side view of a bowl shaped like half of a sphere. The bowl is 12 centimeters across the top.",
+  alt: "Side view of a bowl shaped like half of a sphere. The bowl is 24 centimeters across the top.",
   size: 190,
-  points: { A: [-6, 0], B: [6, 0], M: [0, 0] },
-  sectors: [{ center: "M", r: 6, from: "A", to: "B" }],
-  segments: [{ from: "A", to: "B", label: "12 cm", side: "left" }],
+  points: { A: [-12, 0], B: [12, 0], M: [0, 0] },
+  sectors: [{ center: "M", r: 12, from: "A", to: "B" }],
+  segments: [{ from: "A", to: "B", label: "24 cm", side: "left" }],
 })}
 
 How much does the bowl hold when it is full, in terms of \(\pi\)?`,
     choices: [
+      md`\(9{,}216\pi\) cubic centimeters`,
+      md`\(2{,}304\pi\) cubic centimeters`,
       md`\(1{,}152\pi\) cubic centimeters`,
-      md`\(288\pi\) cubic centimeters`,
-      md`\(144\pi\) cubic centimeters`,
-      md`\(24\pi\) cubic centimeters`,
+      md`\(96\pi\) cubic centimeters`,
     ],
     answer: "C",
-    explanation: md`The radius is \(12 \div 2 = 6\) centimeters. A whole sphere is \(\tfrac43 \pi (6^3) = \tfrac43 \pi (216) = 288\pi\). The bowl is half of that: \(288\pi \div 2 = 144\pi\) cubic centimeters.`,
+    explanation: md`The radius is \(24 \div 2 = 12\) centimeters. A whole sphere is \(\tfrac43 \pi (12^3) = \tfrac43 \pi (1{,}728) = 2{,}304\pi\). The bowl is half of that: \(2{,}304\pi \div 2 = 1{,}152\pi\) cubic centimeters.`,
     distractorNotes: {
-      A: md`This uses the diameter, 12, as the radius.`,
+      A: md`This uses the diameter, 24, as the radius.`,
       B: md`This is a whole sphere. The bowl is only half of one.`,
       D: md`This squares the radius. For a sphere, cube it.`,
     },

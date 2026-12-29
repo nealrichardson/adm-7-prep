@@ -99,6 +99,8 @@ describe("unit 25 generators", () => {
   it("cone-volume", () => {
     const n = checkVolumes(coneVolume, (text, figure) => {
       checkSolid(text, figure);
+      // Taller cups can end up with a released item's numbers.
+      if (text.includes("centimeters")) expect(number(text, /a height of ([\d.]+)/)).toBeLessThan(12);
       return (radius(text) ** 2 * number(text, /a height of ([\d.]+)/)!) / 3;
     });
     expect(Math.min(n.mc, n.numeric)).toBeGreaterThan(200);

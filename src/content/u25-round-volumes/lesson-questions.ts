@@ -70,10 +70,10 @@ export const cones: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`A cone holds 20 cubic inches of water. A cylinder has the same radius and the same height as the cone. How many cubic inches of water does the cylinder hold?`,
+    prompt: md`A cone holds 25 cubic inches of water. A cylinder has the same radius and the same height as the cone. How many cubic inches of water does the cylinder hold?`,
     unit: "cubic inches",
-    answer: "60",
-    explanation: md`The cylinder holds 3 times as much as the cone: \(3 \times 20 = 60\) cubic inches.`,
+    answer: "75",
+    explanation: md`The cylinder holds 3 times as much as the cone: \(3 \times 25 = 75\) cubic inches.`,
   },
   {
     type: "mc",
@@ -153,10 +153,10 @@ export const workingBackward: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`A cylinder has a volume of \(50\pi\) cubic inches and a height of 2 inches. What is the radius of the cylinder, in inches?`,
+    prompt: md`A cylinder has a volume of \(98\pi\) cubic inches and a height of 2 inches. What is the radius of the cylinder, in inches?`,
     unit: "inches",
-    answer: "5",
-    explanation: md`\(\pi r^2 (2) = 50\pi\). Divide by \(\pi\): \(2r^2 = 50\). Divide by 2: \(r^2 = 25\). Since \(5 \times 5 = 25\), the radius is 5 inches.`,
+    answer: "7",
+    explanation: md`\(\pi r^2 (2) = 98\pi\). Divide by \(\pi\): \(2r^2 = 98\). Divide by 2: \(r^2 = 49\). Since \(7 \times 7 = 49\), the radius is 7 inches.`,
   },
   {
     type: "numeric",
