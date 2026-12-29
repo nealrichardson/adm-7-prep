@@ -13,6 +13,7 @@ import { unit11 } from "./u11-linear-equations";
 import { unit12 } from "./u12-scale-drawings";
 import { unit13 } from "./u13-building-triangles";
 import { unit14 } from "./u14-angle-relationships";
+import { unit15 } from "./u15-circles";
 import { unit17 } from "./u17-sampling";
 import { unit19 } from "./u19-probability";
 import { unit20 } from "./u20-probability-models";
@@ -92,6 +93,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   12: unit12,
   13: unit13,
   14: unit14,
+  15: unit15,
   17: unit17,
   19: unit19,
   20: unit20,
@@ -140,6 +142,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.G.9": "Volume of cylinders, cones & spheres",
   "NC.8.F.1": "Functions: exactly one output for each input",
   "NC.7.G.5": "Use angle relationships to write & solve equations",
+  "NC.7.G.4": "Circumference & area of circles",
 };
 
 export function shortCode(code: StandardCode): string {
