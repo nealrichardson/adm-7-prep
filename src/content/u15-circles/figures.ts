@@ -71,7 +71,7 @@ export const circleInSquareFigure = (label: string, alt: string): string =>
 export const radiusSquareFigure = (): string =>
   fig({
     kind: "geometry",
-    alt: "A circle with center O and radius r. A shaded square with sides r has one corner at the center, so it covers a little more than one quarter of the circle.",
+    alt: "A circle with center O and radius r. A shaded square with sides r has one corner at the center. It covers one quarter of the circle, and its far corner sticks out past the circle.",
     size: 160,
     points: { O: [0, 0], A: [R, 0], B: [R, R], C: [0, R] },
     polygons: [{ points: ["O", "A", "B", "C"] }],
