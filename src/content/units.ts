@@ -16,6 +16,7 @@ import { unit14 } from "./u14-angle-relationships";
 import { unit15 } from "./u15-circles";
 import { unit16 } from "./u16-area-volume";
 import { unit17 } from "./u17-sampling";
+import { unit18 } from "./u18-comparing-populations";
 import { unit19 } from "./u19-probability";
 import { unit20 } from "./u20-probability-models";
 import { unit21 } from "./u21-compound-events";
@@ -97,6 +98,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   15: unit15,
   16: unit16,
   17: unit17,
+  18: unit18,
   19: unit19,
   20: unit20,
   21: unit21,
@@ -146,6 +148,8 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.7.G.5": "Use angle relationships to write & solve equations",
   "NC.7.G.4": "Circumference & area of circles",
   "NC.7.G.6": "Area, surface area & volume",
+  "NC.7.SP.3": "Measures of spread & overlap of two groups",
+  "NC.7.SP.4": "Comparing populations with random samples",
 };
 
 export function shortCode(code: StandardCode): string {
