@@ -14,6 +14,7 @@ import {
   EXAM_NO_CALC,
   examCoverage,
   examMessage,
+  examPassed,
   examPercent,
   examProblems,
   examTotal,
@@ -284,7 +285,7 @@ function ExamReport({ state, units, num }: { state: State; units: Unit[]; num: n
       <a class="back" href={href("exam")}>
         ← Mock exam
       </a>
-      <section class={`card result ${examPercent(record) >= 80 ? "pass" : ""}`}>
+      <section class={`card result ${examPassed(record) ? "pass" : ""}`}>
         <div class="big-score" id="score">
           {record.score}/{examTotal(record)}
         </div>

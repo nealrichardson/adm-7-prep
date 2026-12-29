@@ -9,6 +9,7 @@ import {
   examBonus,
   examCoverage,
   examMessage,
+  examPassed,
   examPercent,
   examProblems,
   examTotal,
@@ -353,9 +354,19 @@ describe("score report", () => {
     const rec = (right: number): ExamRecord => ({ date: today, score: right, byStandard: { "NC.7.EE.1": [right, 45] } });
     expect(examMessage(rec(45))).toContain("perfect");
     expect(examMessage(rec(44))).toContain("Great score");
-    expect(examMessage(rec(36))).toContain("Great score"); // exactly 80%
-    expect(examMessage(rec(35))).toContain("Good work");
+    expect(examMessage(rec(41))).toContain("Great score"); // 91%
+    expect(examMessage(rec(40))).toContain("Good work"); // 89%
     expect(examMessage(rec(0))).toContain("where to start");
+  });
+
+  it("passes at 90%, as the student sees it", () => {
+    const passed = (right: number, asked: number) => examPassed({ date: today, score: right, byStandard: { "NC.7.EE.1": [right, asked] } });
+    expect(passed(41, 45)).toBe(true);
+    expect(passed(40, 45)).toBe(false);
+    expect(passed(9, 10)).toBe(true);
+    expect(passed(34, 38)).toBe(false); // 89.47%, shown as 89%
+    expect(passed(43, 48)).toBe(true); // 89.58%, shown as 90%
+    expect(examPassed({ date: today, score: 0, byStandard: {} })).toBe(false);
   });
 
   it("counts covered standards out of the whole unit map, each once", () => {

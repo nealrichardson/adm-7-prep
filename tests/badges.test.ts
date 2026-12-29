@@ -86,14 +86,14 @@ describe("badge requirements", () => {
     expect(s.comebacks).toBe(1);
   });
 
-  it("exam: 80% or better, whatever the scale of the score", () => {
+  it("exam: 90% or better, whatever the scale of the score", () => {
     const exam = (right: number, asked: number, score: number) => {
       const s = defaultState();
       s.exams = [{ date: today, score, byStandard: { "NC.7.EE.1": [right - 1, asked - 2], "NC.7.EE.2": [1, 2] } }];
       return met(s);
     };
-    for (const score of [36, 80, 0.8]) expect(exam(36, 45, score)).toEqual(["exam-80"]);
-    for (const score of [35, 78, 0.78]) expect(exam(35, 45, score)).toEqual([]);
+    for (const score of [41, 91, 0.91]) expect(exam(41, 45, score)).toEqual(["exam-80"]);
+    for (const score of [40, 89, 0.89]) expect(exam(40, 45, score)).toEqual([]);
     const s = defaultState();
     s.exams = [{ date: today, score: 100, byStandard: {} }];
     expect(met(s)).toEqual([]);

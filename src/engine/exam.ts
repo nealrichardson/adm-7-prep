@@ -223,6 +223,19 @@ export function examPercent(record: ExamRecord): number {
   return total ? Math.round((record.score / total) * 100) : 0;
 }
 
+/** A passing score, like 9 out of 10 on a quiz or unit check. */
+export const EXAM_PASS_PERCENT = 90;
+
+/**
+ * Judged on the rounded percent the student sees. Uses the [right, asked] counts,
+ * so it doesn't depend on how `score` is scaled.
+ */
+export function examPassed(record: ExamRecord): boolean {
+  const right = Object.values(record.byStandard).reduce((sum, tally) => sum + (tally?.[0] ?? 0), 0);
+  const asked = examTotal(record);
+  return asked > 0 && Math.round((right / asked) * 100) >= EXAM_PASS_PERCENT;
+}
+
 /** Units with a missed question, weakest first (teaching order for ties), with [right, total] over their standards. */
 export function unitsToWorkOn<U extends { standards: StandardCode[] }>(
   record: ExamRecord,
@@ -254,7 +267,7 @@ export function examCoverage(
 export function examMessage(record: ExamRecord): string {
   const pct = examPercent(record);
   if (pct === 100) return "A perfect exam! You got every single question.";
-  if (pct >= 80) return "Great score! Fix up the few things you missed and you'll be in great shape.";
+  if (pct >= EXAM_PASS_PERCENT) return "Great score! Fix up the few things you missed and you'll be in great shape.";
   if (pct >= 50) return "Good work! You know a lot of this already. The list below shows what to work on next.";
   return "Now you know where to start. Every unit you finish will push this score up.";
 }

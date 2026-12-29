@@ -122,7 +122,7 @@ Unit map ─▶ Lesson cards ─▶ Practice (adaptive) ─▶ Unit check ─▶
 - **XP:** 10 per correct answer, plus a bonus for a correct first try, finishing a unit check, and finishing the exam.
 - **Daily goal:** 50 XP by default (can be changed). Meeting it extends the **streak**.
 - **Streak freeze:** earn one per 7-day streak, hold at most 2. A freeze is used automatically on a missed day.
-- **Badges:** unit mastered, part complete (A–H), 3/7/30-day streaks, a 10-question perfect run, mock exam ≥ 80%, and comebacks (fixing a standard that had slipped to *needs review*).
+- **Badges:** unit mastered, part complete (A–H), 3/7/30-day streaks, a 10-question perfect run, mock exam ≥ 90%, and comebacks (fixing a standard that had slipped to *needs review*).
 - **Sounds and animations:** correct/incorrect sounds, confetti when a unit is mastered, a streak flame animation when the daily goal is met. `src/engine/effects.ts` decides what plays and when. Unit checks and the mock exam stay silent until the results. The sounds are made in the browser, with no audio files. A mute toggle is stored in settings and sits on question cards; it doesn't affect the animations, which follow the device's reduced-motion setting.
 - **Dates** use the browser's local calendar day (`YYYY-MM-DD`, not UTC), so the streak doesn't break at 7 pm in the evening.
 

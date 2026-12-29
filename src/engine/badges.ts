@@ -6,10 +6,10 @@
  */
 import type { State } from "../storage/schema";
 import type { Day } from "./dates";
+import { EXAM_PASS_PERCENT, examPassed } from "./exam";
 
 /** Right answers in a row for the perfect-run badge. */
 export const PERFECT_RUN = 10;
-export const EXAM_BADGE_PERCENT = 80;
 export const STREAK_BADGES = [3, 7, 30];
 
 export type BadgeUnit = { id: number; part: string; title: string };
@@ -58,11 +58,11 @@ export function allBadges(units: BadgeUnit[], partNames: Record<string, string>)
       met: (s) => s.comebacks > 0,
     },
     {
-      id: "exam-80",
+      id: "exam-80", // from when it took 80%; saved progress uses this id
       group: "skill",
       icon: "🏆",
       name: "Exam ace",
-      how: `Score ${EXAM_BADGE_PERCENT}% or better on a mock exam`,
+      how: `Score ${EXAM_PASS_PERCENT}% or better on a mock exam`,
       met: (s) => s.exams.some(examPassed),
     },
     ...parts.map(
@@ -86,14 +86,6 @@ export function allBadges(units: BadgeUnit[], partNames: Record<string, string>)
       }),
     ),
   ];
-}
-
-/** From the [right, asked] counts, so it doesn't depend on how `score` is scaled or rounded. */
-function examPassed(exam: State["exams"][number]): boolean {
-  const counts = Object.values(exam.byStandard).filter((c) => c !== undefined);
-  const right = counts.reduce((n, [r]) => n + r, 0);
-  const asked = counts.reduce((n, [, a]) => n + a, 0);
-  return asked > 0 && right * 100 >= EXAM_BADGE_PERCENT * asked;
 }
 
 /** Badges earned but not recorded yet. */
