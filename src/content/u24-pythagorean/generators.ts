@@ -234,7 +234,7 @@ const STORIES: readonly Story[] = [
     ask: (p, q) => md`Zara rides her bike ${p} miles due east. Then she rides ${q} miles due north. What is the ***approximate*** straight-line distance from her starting point to where she stops?`,
   },
   {
-    unit: "inches", find: "long", roll: (r) => { const h = r.int(12, 30); return [Math.round(h * 1.6) + r.int(0, 4), h]; },
+    unit: "inches", find: "long", roll: (r) => { const h = r.int(12, 20); return [Math.round(h * 1.6) + r.int(0, 4), h]; },
     ask: (p, q) => md`A rectangular computer screen is ${p} inches wide and ${q} inches tall. What is the ***approximate*** distance from one corner of the screen to the opposite corner?`,
   },
   {

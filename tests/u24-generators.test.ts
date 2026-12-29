@@ -159,7 +159,7 @@ describe("unit 24 generators", () => {
     // Which numbers are given, and a sensible range for the answer.
     const stories: [RegExp, "long" | "leg", number, number][] = [
       [/^Zara rides/, "long", 4, 20],
-      [/computer screen/, "long", 20, 65],
+      [/computer screen/, "long", 20, 42],
       [/shelf brace/, "long", 8, 23],
       [/gym floor/, "long", 20, 40],
       [/escalator/, "leg", 10, 40],

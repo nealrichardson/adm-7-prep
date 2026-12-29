@@ -40,15 +40,17 @@ The two smaller squares add up to the biggest one: \(9 + 16 = 25\). This works f
 
 The letters don't matter. What matters is that the hypotenuse's square is **alone** on one side.
 
-**Why is it always true?** Take four copies of a right triangle and put them in a big square. Each side of the big square is \(a + b\). The space left in the middle is a square with side \(c\), so its area is \(c^2\).
+**Why is it always true?** Take four copies of a right triangle and put them in a big square. Each side of the big square is \(a + b\). The space left in the middle has four sides of length \(c\).
 
 ${tiltedSquare(3, 4.5, "c²", "A big square with side a + b. A right triangle with legs a and b sits in each corner. The space left in the middle is a tilted square with side c, labeled c².", { a: "a", b: "b", c: "c" }, 180)}
+
+Are its corners right angles? Look where a corner touches the side of the big square. Three angles make a straight line there, or 180°. Two of them are the two smaller angles of the triangle, which add up to 90°. That leaves 90° for the corner. So the space is a square, and its area is \(c^2\).
 
 Now slide the same four triangles around inside the same big square. This time the space left is two squares, \(a^2\) and \(b^2\).
 
 ${twoSquares(3, 4.5, { a: "a²", b: "b²" }, "The same big square with side a + b. The four triangles are paired into two rectangles. The space left is a small square labeled a² and a larger square labeled b².", { a: "a", b: "b" }, 180)}
 
-The big square didn't change, and the triangles didn't change. So the space left must be the same in both pictures: \(a^2 + b^2 = c^2\).
+The big square didn't change, and the triangles didn't change. So the **area** left must be the same in both pictures: \(a^2 + b^2 = c^2\).
 
 **Try it with numbers.** Say the legs are 3 and 4.
 

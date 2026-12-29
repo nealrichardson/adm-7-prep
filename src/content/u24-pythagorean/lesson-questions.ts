@@ -155,7 +155,7 @@ Where is the right angle?`,
 export const realWorld: LessonQuestion[] = [
   {
     type: "mc",
-    prompt: md`A straight slide is 12 feet long. The top of the slide is 6 feet above level ground. Which part of the right triangle is the slide?`,
+    prompt: md`A straight slide is 12 feet long. The top of the slide is 6 feet above level ground. The slide, the ground, and the height of the top make a right triangle. Which part of the triangle is the slide?`,
     choices: [md`a leg, because it touches the ground`, md`a leg, because it is 12 feet long`, md`the hypotenuse, because it is at the top`, md`the hypotenuse, because it is across from the right angle`],
     answer: "D",
     explanation: md`The right angle is where the height meets the ground. The slanted slide is across from it, so it's the hypotenuse.`,
