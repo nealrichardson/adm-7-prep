@@ -27,6 +27,7 @@ import { unit25 } from "./u25-round-volumes";
 import { unit26 } from "./u26-functions";
 import { unit27 } from "./u27-linear-functions";
 import { unit28 } from "./u28-modeling";
+import { unit29 } from "./u29-systems";
 
 export type PartId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
 
@@ -114,6 +115,7 @@ export const UNIT_CONTENT: Partial<Record<number, UnitContent>> = {
   26: unit26,
   27: unit27,
   28: unit28,
+  29: unit29,
 };
 
 export type Unit = UnitMeta & { content: UnitContent };
@@ -170,6 +172,7 @@ export const STANDARD_NAMES: Partial<Record<StandardCode, string>> = {
   "NC.8.F.3": "Linear functions in tables, graphs & equations",
   "NC.8.F.4": "Build & interpret linear models",
   "NC.8.F.5": "Describe graphs & match them to stories",
+  "NC.8.EE.8": "Solve systems of equations by graphing",
 };
 
 export function shortCode(code: StandardCode): string {
