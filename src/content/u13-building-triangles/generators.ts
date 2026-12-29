@@ -1,6 +1,6 @@
 import type { Generator, Rng } from "../../engine/types";
 import { mcFields, md, type Option } from "../helpers";
-import { swing, triangleFromAngles } from "./figures";
+import { swing, triangleFromAngles, withArticle } from "./figures";
 
 type Choice = { text: string; note: string };
 
@@ -146,7 +146,7 @@ export const howManyTriangles: Generator = {
     };
     const sas = (): Set => {
       const [a, b] = twoShorter(rng);
-      return { text: `Sides of ${a} ${unit} and ${b} ${unit} with a ${5 * rng.int(6, 26)}° angle between them`, why: `Two sides and the angle between them make exactly one triangle.` };
+      return { text: `Sides of ${a} ${unit} and ${b} ${unit} with ${withArticle(5 * rng.int(6, 26))}° angle between them`, why: `Two sides and the angle between them make exactly one triangle.` };
     };
     const asa = (): Set => {
       const [a, b] = [5 * rng.int(6, 14), 5 * rng.int(6, 14)];

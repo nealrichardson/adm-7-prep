@@ -112,11 +112,15 @@ export function swing(s: {
   });
 }
 
+/** The number with "a" or "an" in front, as it is read aloud: "a 7", "an 8", "an 11", "an 85". For 1 to 180. */
+export const withArticle = (n: number) => `${n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) ? "an" : "a"} ${n}`;
+const capital = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+
 /** Two sides that lean in from the ends of the longest one but can't meet. */
 export const gap = (longest: number, left: number, right: number, unit: string, lean = 32) =>
   fig({
     kind: "geometry",
-    alt: `A ${longest} ${unit} side lies flat. A ${left} ${unit} side leans in from its left end and a ${right} ${unit} side leans in from its right end. Their ends don't touch.`,
+    alt: `${capital(withArticle(longest))} ${unit} side lies flat. ${capital(withArticle(left))} ${unit} side leans in from its left end and ${withArticle(right)} ${unit} side leans in from its right end. Their ends don't touch.`,
     size: 260,
     points: { A: [0, 0], B: [longest, 0], P: polar(left, lean), Q: polar(right, 180 - lean, [longest, 0]) },
     dots: ["P", "Q"],

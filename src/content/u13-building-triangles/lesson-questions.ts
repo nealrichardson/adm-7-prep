@@ -199,12 +199,12 @@ ${setup(["M", "N"])}`,
   },
   {
     type: "numeric",
-    prompt: md`Side RS is 14 cm long, and the angle at R is 30°. The shortest distance from S to the ray is 7 cm. Point T will be on the ray. What is the length of side ST, in centimeters, if it touches the ray at exactly one point and is ***shorter*** than RS?
+    prompt: md`Side RS is 14 cm long, and the angle at R is 30°. The shortest distance from S to the ray is 7 cm. Point T will be on the ray. Only one length for side ST that is ***shorter*** than RS makes exactly one triangle. What is that length, in centimeters?
 
 ${setup(["R", "S"])}`,
     answer: "7",
     unit: "centimeters",
-    explanation: md`A side longer than 7 cm but shorter than 14 cm lands in two places. A side shorter than 7 cm doesn't reach. Only a side of exactly 7 cm touches once.`,
+    explanation: md`A side longer than 7 cm but shorter than 14 cm lands in two places. A side shorter than 7 cm doesn't reach. Only a side of exactly 7 cm touches the ray once, so it makes exactly one triangle.`,
   },
   {
     type: "mc",
@@ -220,7 +220,7 @@ ${setup(["R", "S"])}`,
   },
   {
     type: "mc",
-    prompt: md`Angle A is 100° and side AC is 6 cm long. Which length for side BC makes a triangle?
+    prompt: md`Angle A is 100° and side AC is 6 cm long. Point B will be on the ray. Which length for side BC makes a triangle?
 
 ${swing({ alt: "A 100° angle at A. Side AC is 6 cm long. A ray goes from A to the right.", angle: 100, side: 6, sideLabel: "6 cm", size: 180 })}`,
     choices: ["3 cm", "5 cm", "6 cm", "9 cm"],

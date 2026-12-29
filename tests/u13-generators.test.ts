@@ -6,6 +6,7 @@ import {
   thirdAngle,
   thirdSide,
 } from "../src/content/u13-building-triangles/generators";
+import { gap, withArticle } from "../src/content/u13-building-triangles/figures";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS, type Generator, type Problem } from "../src/engine/types";
 import { figuresAsText, replaceFigures } from "../src/visuals/figure";
@@ -112,6 +113,18 @@ describe("unit 13 generators", () => {
     expectSpreadAnswers(problems);
   });
 
+  it("how-many-triangles writes an 80° angle, not a 80° angle", () => {
+    const seen = new Set<number>();
+    for (const p of sample(howManyTriangles))
+      for (const [, article, n] of p.prompt.matchAll(/with (an?) (\d+)° angle/g)) {
+        seen.add(Number(n));
+        expect(article, `${n}°`).toBe(n!.startsWith("8") ? "an" : "a");
+      }
+    expect(seen).toContain(80);
+    expect(seen).toContain(85);
+    expect(seen).toContain(110);
+  });
+
   it("swinging-side has exactly one length that makes the number of triangles asked for", () => {
     const problems = sample(swingingSide);
     const howBC = new Set<string>();
@@ -136,5 +149,22 @@ describe("unit 13 generators", () => {
     }
     expect(howBC.size).toBe(3);
     expectSpreadAnswers(problems);
+  });
+});
+
+describe("unit 13 figure text", () => {
+  it("picks a or an by how the number is read", () => {
+    const an = Array.from({ length: 180 }, (_, i) => i + 1).filter((n) => withArticle(n) === `an ${n}`);
+    expect(an).toEqual([8, 11, 18, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]);
+    expect(withArticle(7)).toBe("a 7");
+  });
+
+  it("uses it for every side in the alt text of a gap figure", () => {
+    const alts: string[] = [];
+    const read = (text: string) => replaceFigures(text, (s) => (alts.push(s.alt), ""));
+    read(gap(15, 5, 8, "in."));
+    read(gap(18, 8, 4, "in."));
+    expect(alts[0]).toMatch(/^A 15 in\. side .* A 5 in\. side .* and an 8 in\. side/);
+    expect(alts[1]).toMatch(/^An 18 in\. side .* An 8 in\. side .* and a 4 in\. side/);
   });
 });

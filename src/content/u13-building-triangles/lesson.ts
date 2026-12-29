@@ -205,7 +205,7 @@ ${swing({ alt: "A 120° angle at A with side AC 5 cm long. An 8 cm side goes fro
 `,
     check: {
       type: "mc",
-      prompt: md`Angle A is 30° and side AC is 10 cm long. The shortest distance from C to the ray is 5 cm. How many different triangles can be made if side BC is 4 cm long?
+      prompt: md`Angle A is 30° and side AC is 10 cm long. Point B will be on the ray. The shortest distance from C to the ray is 5 cm. How many different triangles can be made if side BC is 4 cm long?
 
 ${swing({ alt: "A 30° angle at A with side AC 10 cm long. A dashed line from C meets the ray at a right angle and is 5 cm long.", angle: 30, side: 10, sideLabel: "10 cm", reach: "5 cm" })}`,
       choices: ["none", "exactly one", "exactly two", "more than two"],
