@@ -14,7 +14,7 @@ export const problems: Problem[] = [
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`In which table is \(y\) a function of \(x\)?`,
+    prompt: md`Four tables are shown below. Which one shows \(y\) as a function of \(x\)?`,
     choices: [
       choiceTable([3, 5, 5, 8], [2, 4, 7, 9]),
       choiceTable([1, 1, 6, 9], [3, 8, 3, 5]),
@@ -35,7 +35,7 @@ export const problems: Problem[] = [
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`In which graph is \(y\) ***not*** a function of \(x\)?`,
+    prompt: md`One of these graphs does ***not*** show \(y\) as a function of \(x\). Which one is it?`,
     choices: [
       smallGraph({ alt: "A horizontal line through (0, 3).", lines: [{ through: [[0, 3], [1, 3]] }] }),
       smallGraph({
@@ -130,7 +130,7 @@ Which statement about these four students is true?`,
     distractorNotes: {
       B: md`Here grade is the input. Grade 7 has two outputs, 12 and 13.`,
       C: md`Here age is the input. Age 12 has two outputs, 9 bowls and 4 bowls.`,
-      D: md`Here the number of bowls is the input. 6 bowls has two outputs, 13 and 14.`,
+      D: md`Here the number of bowls is the input. The input 6 has two outputs, 13 and 14.`,
     },
   },
   {

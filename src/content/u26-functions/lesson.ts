@@ -37,11 +37,16 @@ Here \(y\) is **not** a function of \(x\). The input 3 has two different outputs
 
 **What if a pair is listed twice?** If \((3, 9)\) shows up two times, the input 3 still has just one output, 9. That's fine. It's only a problem when the outputs are **different**.
 
+**What if an input is a letter?** In \(\{(2, 5), (4, 1), (k, 8)\}\), \(k\) stands for a number we don't know. Try a value and look at the inputs.
+
+- If \(k = 4\), the input 4 has two outputs, 1 and 8. So \(y\) is **not** a function of \(x\).
+- If \(k = 3\), the inputs are 2, 4, and 3. Each one has exactly one output, so \(y\) **is** a function of \(x\).
+
 **Most common mistake:** saying "it's not a function" because an *output* repeats. Even ${set([1, 7], [2, 7], [3, 7])} is a function. Check the inputs!
 `,
     check: {
       type: "mc",
-      prompt: md`In which set of points is \(y\) a function of \(x\)?`,
+      prompt: md`Which set of points shows \(y\) as a function of \(x\)?`,
       choices: [
         set([1, 2], [1, 5], [3, 4], [6, 2]),
         set([2, 7], [4, 7], [5, 3], [8, 0]),
