@@ -1075,3 +1075,11 @@ h3 {
 .badge.earned .badge-status {
   color: var(--good);
 }
+
+/* So most tables fit a phone without scrolling sideways. */
+@media (max-width: 480px) {
+  .md th,
+  .md td {
+    padding: 5px 7px;
+  }
+}
