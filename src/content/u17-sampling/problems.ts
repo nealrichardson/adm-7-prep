@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.SP.1: populations, samples, and when a generalization is valid. */
@@ -462,13 +463,16 @@ const sp2: Problem[] = [
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`A jar holds 500 buttons. Malik takes a random sample of 60 buttons. The table shows the results.
+    prompt: md`A jar holds 500 buttons. Malik takes a random sample of 60 buttons. The bar graph shows the results.
 
-| Color | Number of buttons |
-|---|---|
-| Red | 21 |
-| Blue | 15 |
-| Green | 24 |
+${fig({
+  kind: "bars",
+  alt: "A bar graph of the buttons in the sample. Red: 21. Blue: 15. Green: 24.",
+  xLabel: "Color",
+  yLabel: "Number of buttons",
+  yStep: 3,
+  bars: [{ label: "Red", value: 21 }, { label: "Blue", value: 15 }, { label: "Green", value: 24 }],
+})}
 
 Based on the sample, about how many ***more*** green buttons than blue buttons are in the jar?`,
     choices: [md`9 buttons`, md`75 buttons`, md`125 buttons`, md`200 buttons`],
@@ -486,14 +490,21 @@ Based on the sample, about how many ***more*** green buttons than blue buttons a
     type: "numeric",
     calculator: true,
     difficulty: 2,
-    prompt: md`A truck carries 150 crates of apples. A worker weighs a random sample of 6 crates. The weights, in pounds, are shown below.
+    prompt: md`A truck carries 150 crates of apples. A worker weighs a random sample of 6 crates. Each dot shows the weight of one crate.
 
-41, 38, 44, 40, 39, 44
+${fig({
+  kind: "dotPlot",
+  alt: "A dot plot of crate weights, in pounds. There is 1 dot at 38, 1 dot at 39, 1 dot at 40, 1 dot at 41, and 2 dots at 44.",
+  min: 36,
+  max: 46,
+  axisLabel: "Weight (pounds)",
+  rows: [{ values: [38, 39, 40, 41, 44, 44] }],
+})}
 
 Based on the sample mean, what is the ***best*** estimate of the total weight, in pounds, of all 150 crates?`,
     unit: "pounds",
     answer: "6150",
-    explanation: md`The sample mean is \((41 + 38 + 44 + 40 + 39 + 44) \div 6 = 246 \div 6 = 41\) pounds. If each crate weighs about 41 pounds, then 150 crates weigh about \(150 \times 41 = 6{,}150\) pounds.`,
+    explanation: md`The sample mean is \((38 + 39 + 40 + 41 + 44 + 44) \div 6 = 246 \div 6 = 41\) pounds. If each crate weighs about 41 pounds, then 150 crates weigh about \(150 \times 41 = 6{,}150\) pounds.`,
   },
   {
     id: "7.SP.2-05",
@@ -620,20 +631,21 @@ Based on all three samples together, about how many dogs in the town weigh more 
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`Five random samples of 30 workers are taken from the same company. The table shows the mean travel time to work for each sample.
+    prompt: md`Five random samples of 30 workers are taken from the same company. Each dot shows the mean travel time to work for one sample.
 
-| Sample | Mean travel time (minutes) |
-|---|---|
-| 1 | 24 |
-| 2 | 27 |
-| 3 | 25 |
-| 4 | 29 |
-| 5 | 25 |
+${fig({
+  kind: "dotPlot",
+  alt: "A dot plot of five sample means, in minutes. There is 1 dot at 24, 2 dots at 25, 1 dot at 27, and 1 dot at 29.",
+  min: 22,
+  max: 31,
+  axisLabel: "Mean travel time (minutes)",
+  rows: [{ values: [24, 25, 25, 27, 29] }],
+})}
 
 Use the mean of the five sample means to estimate the mean travel time, in minutes, for all the workers at the company.`,
     unit: "minutes",
     answer: "26",
-    explanation: md`All the samples are the same size, so find the mean of the sample means: \((24 + 27 + 25 + 29 + 25) \div 5 = 130 \div 5 = 26\) minutes.`,
+    explanation: md`All the samples are the same size, so find the mean of the sample means: \((24 + 25 + 25 + 27 + 29) \div 5 = 130 \div 5 = 26\) minutes.`,
   },
   {
     id: "7.SP.2-12",
@@ -808,14 +820,16 @@ Each sample is used to predict how many people at the concert bought a T-shirt. 
     type: "mc",
     calculator: true,
     difficulty: 2,
-    prompt: md`A town has 500 families. The table shows the number of bikes owned by each family in a random sample of 20 families.
+    prompt: md`A town has 500 families. The dot plot shows a random sample of 20 families. Each dot is one family.
 
-| Number of bikes | Number of families |
-|---|---|
-| 0 | 6 |
-| 1 | 8 |
-| 2 | 4 |
-| 3 | 2 |
+${fig({
+  kind: "dotPlot",
+  alt: "A dot plot of the number of bikes owned by each family. There are 6 dots at 0, 8 dots at 1, 4 dots at 2, and 2 dots at 3.",
+  min: 0,
+  max: 5,
+  axisLabel: "Number of bikes",
+  rows: [{ values: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3] }],
+})}
 
 Based on the sample, which is the ***best*** estimate of the total number of bikes owned by the town's families?`,
     choices: [md`350 bikes`, md`440 bikes`, md`550 bikes`, md`750 bikes`],

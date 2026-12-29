@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import {
   constantFromTable,
@@ -79,6 +80,26 @@ Two amounts are **proportional** when one is always the **same number times** th
 
 **Watch out:** "goes up by the same amount each time" isn't enough. The rink's cost goes up $2 every hour, and it still isn't proportional. The **ratio** has to stay the same.
 
+**On a graph,** a proportional relationship is a straight line that goes through \((0, 0)\). The solid line is the rink with the $6 fee. The dashed line is a rink with no fee that charges $4 for each hour.
+
+${fig({
+  kind: "plane",
+  alt: "Two straight lines. The solid line, labeled $6 fee, starts at (0, 6) and goes through (1, 8). The dashed line, labeled no fee, starts at (0, 0) and goes through (1, 4).",
+  title: "Cost of Skating",
+  x: [0, 5],
+  y: [0, 20],
+  step: [1, 2],
+  xLabel: "Hours",
+  yLabel: "Cost (dollars)",
+  lines: [
+    { through: [[0, 6], [4, 14]], ray: true },
+    { through: [[0, 0], [4, 16]], ray: true, dashed: true, color: 2 },
+  ],
+  points: [{ at: [1, 8], label: "$6 fee", dir: "nw", color: 1 }, { at: [1, 4], label: "no fee", dir: "se", color: 2 }],
+})}
+
+Both lines are straight, but only the dashed one starts at \((0, 0)\). Only that rink's cost is proportional to the hours.
+
 **Filling in a missing value.** Find the constant, then multiply. For 8 bracelets: \(18 \times 8 = 144\) beads.
 `,
     check: {
@@ -116,6 +137,20 @@ Now you can answer both kinds of questions:
 - **Days to grow 12 inches?** \(12 = 1.5x\), so \(x = 12 \div 1.5 = 8\) days.
 
 **On a graph,** a proportional relationship is a straight line through \((0, 0)\). Each point \((x, y)\) tells part of the story:
+
+${fig({
+  kind: "plane",
+  alt: "A straight line that starts at (0, 0) and goes through (1, 1.5) and (4, 6).",
+  title: "Bamboo Growth",
+  x: [0, 6],
+  y: [0, 9],
+  step: [1, 0.5],
+  labelEvery: [1, 1],
+  xLabel: "Time (days)",
+  yLabel: "Growth (inches)",
+  lines: [{ through: [[0, 0], [4, 6]], ray: true }],
+  points: [{ at: [0, 0] }, { at: [1, 1.5], label: "(1, 1.5)", dir: "se" }, { at: [4, 6], label: "(4, 6)", dir: "se" }],
+})}
 
 | Point | What it means for the bamboo |
 |---|---|

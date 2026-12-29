@@ -9,6 +9,8 @@ import {
 } from "../src/content/u02-ratios-proportions/generators";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS, type Generator, type Problem } from "../src/engine/types";
+import { replaceFigures } from "../src/visuals/figure";
+import type { FigureSpec } from "../src/visuals/types";
 
 const SEEDS = 2000;
 
@@ -31,6 +33,27 @@ function value(tex: string): number {
 function answer(p: Problem): number {
   const [n, d = "1"] = p.answer.split("/");
   return Number(n) / Number(d);
+}
+
+/** The one point labeled on the graph in a prompt. The dot, its label, the line and the alt text must agree. */
+function labeledPoint(p: Problem, where: string): [number, number] {
+  const specs: FigureSpec[] = [];
+  replaceFigures(p.prompt, (s) => (specs.push(s), ""));
+  expect(specs.length, where).toBe(1);
+  const s = specs[0]!;
+  if (s.kind !== "plane") throw new Error(`not a graph: ${where}`);
+  expect([s.lines!.length, s.points!.length], where).toEqual([1, 1]);
+  const { at, label } = s.points![0]!;
+  const [a, b] = /^\((\d+), ([\d.]+)\)$/.exec(label!)!.slice(1).map(Number) as [number, number];
+  expect(at[0], where).toBe(a);
+  expect(at[1], where).toBeCloseTo(b, 9);
+  expect(s.alt, where).toContain(`(0, 0) and goes through ${label}`);
+  // The line starts at the origin and passes through the dot, which is on the grid.
+  const [[x0, y0], [x1, y1]] = s.lines![0]!.through;
+  expect([x0, y0], where).toEqual([0, 0]);
+  expect(x1 * at[1], where).toBeCloseTo(y1 * at[0], 9);
+  expect(at[0] > 0 && at[0] <= s.x[1] && at[1] > 0 && at[1] <= s.y[1], where).toBe(true);
+  return [a, b];
 }
 
 const math = (text: string) => [...text.matchAll(/\\\((.*?)\\\)/g)].map((m) => m[1]!);
@@ -103,10 +126,10 @@ describe("unit 2 generators", () => {
   it("point-on-line", () => {
     const asked = new Set<string>();
     forSeeds(pointOnLine, (p, where) => {
-      const [, a, b] = /and \\\(\((\d+), ([\d.]+)\)\\\)/.exec(p.prompt)!.map(Number);
+      const [a, b] = labeledPoint(p, where);
       const [, given, n] = /when \\\(([xy]) = ([\d.]+)\\\)\?$/.exec(p.prompt)!;
       asked.add(given!);
-      const expected = given === "x" ? (Number(n) * b!) / a! : (Number(n) * a!) / b!;
+      const expected = given === "x" ? (Number(n) * b) / a : (Number(n) * a) / b;
       expect(answer(p), where).toBeCloseTo(expected, 9);
     });
     expect([...asked].sort()).toEqual(["x", "y"]);

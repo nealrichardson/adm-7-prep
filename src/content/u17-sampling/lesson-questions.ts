@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -298,10 +299,21 @@ export const severalSamples: LessonQuestion[] = [
   },
   {
     type: "numeric",
-    prompt: md`Four random samples of the same size are taken from one population. The sample means are 6, 8, 7, and 7 hours. Use the mean of the four sample means to estimate the population mean.`,
+    prompt: md`Four random samples of the same size are taken from one population. Each dot shows the mean of one sample.
+
+${fig({
+  kind: "dotPlot",
+  alt: "A dot plot of four sample means, in hours. There is 1 dot at 6, 2 dots at 7, and 1 dot at 8.",
+  min: 3,
+  max: 11,
+  axisLabel: "Sample mean (hours)",
+  rows: [{ values: [6, 7, 7, 8] }],
+})}
+
+Use the mean of the four sample means to estimate the population mean.`,
     unit: "hours",
     answer: "7",
-    explanation: md`\((6 + 8 + 7 + 7) \div 4 = 28 \div 4 = 7\) hours.`,
+    explanation: md`The sample means are 6, 7, 7, and 8 hours: \((6 + 7 + 7 + 8) \div 4 = 28 \div 4 = 7\) hours.`,
   },
   {
     type: "mc",

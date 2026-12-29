@@ -10,6 +10,8 @@ import {
 import { cards } from "../src/content/u21-compound-events/lesson";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS, type Generator, type Problem } from "../src/engine/types";
+import { replaceFigures } from "../src/visuals/figure";
+import type { FigureSpec } from "../src/visuals/types";
 
 /**
  * Every answer is worked out from the prompt alone, by listing the whole
@@ -78,6 +80,20 @@ function test(phrase: string): (x: number) => boolean {
   return (x) => x < limit;
 }
 
+/** The numbers on the spinner drawn in a prompt. Its sections must be equal, and the alt text must agree. */
+function spinnerNumbers(prompt: string): number[] {
+  const specs: FigureSpec[] = [];
+  replaceFigures(prompt, (s) => (specs.push(s), ""));
+  expect(specs.length).toBe(1);
+  const s = specs[0]!;
+  if (s.kind !== "spinner") throw new Error(`not a spinner: ${s.kind}`);
+  expect(new Set(s.sectors.map((x) => x.size ?? 1)).size).toBe(1);
+  const numbers = s.sectors.map((x) => Number(x.label));
+  expect(numbers).toEqual(range(numbers.length));
+  expect(s.alt).toBe(`A spinner with ${numbers.length} equal sections numbered 1 to ${numbers.length}.`);
+  return numbers;
+}
+
 describe("unit 21 generators", () => {
   it("count-outcomes", () => {
     checkNumeric(countOutcomes, (prompt) => {
@@ -91,7 +107,8 @@ describe("unit 21 generators", () => {
 
   it("two-devices", () => {
     checkNumeric(twoDevices, (prompt) => {
-      const [n, spinnerEvent, secondEvent] = match(/numbered 1 to (\d+)\. .*spinner lands on (.*) and (the .*)\?$/, prompt);
+      const numbers = spinnerNumbers(prompt);
+      const [spinnerEvent, secondEvent] = match(/spinner lands on (.*) and (the .*)\?$/, prompt);
       const spinner = test(spinnerEvent!);
       let faces: string[];
       let works: (face: string) => boolean;
@@ -110,7 +127,7 @@ describe("unit 21 generators", () => {
         expect(faces).toHaveLength(Number(count));
         works = (f) => f === letter;
       }
-      const space = range(Number(n)).flatMap((x) => faces.map((f) => [x, f] as const));
+      const space = numbers.flatMap((x) => faces.map((f) => [x, f] as const));
       return [space.filter(([x, f]) => spinner(x) && works(f)).length, space.length];
     });
   });

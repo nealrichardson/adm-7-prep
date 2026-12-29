@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import {
   betweenRoots,
@@ -46,7 +47,19 @@ The symbol \(\sqrt{36}\) by itself means only the **positive** one, 6. For the n
 >
 > \(x = 5\) or \(x = \ng 5\)
 
-**Area.** A square with side \(s\) has area \(s^2\). So the side is the square root of the area. A length can't be negative, so use only the positive root.
+**Area.** A square with side \(s\) has area \(s^2\). So the side is the square root of the area. This square has an area of 36 small squares, so each side is \(\sqrt{36} = 6\) units long.
+
+${fig({
+  kind: "plane",
+  alt: "A square on grid paper. It is 6 units long and 6 units tall, and it covers 36 small squares.",
+  small: true,
+  noAxes: true,
+  x: [0, 8],
+  y: [0, 8],
+  polygons: [{ points: [[1, 1], [7, 1], [7, 7], [1, 7]] }],
+})}
+
+A length can't be negative, so use only the positive root.
 `,
     check: {
       type: "numeric",
@@ -225,6 +238,15 @@ You can't write out all of an irrational number, but you can find out about how 
 
 Halfway is a useful test. 31 is more than \(5.5^2 = 30.25\), so \(\sqrt{31}\) is closer to 6 than to 5.
 
+${fig({
+  kind: "numberLine",
+  alt: "A number line from 5 to 6, divided into tenths. The point for √31 is between 5.5 and 5.6, closer to 5.6.",
+  min: 5,
+  max: 6,
+  step: 0.1,
+  points: [{ at: 5.568, label: "√31" }],
+})}
+
 **Cube roots** work the same way, with perfect cubes. 20 is between \(2^3 = 8\) and \(3^3 = 27\), so \(\sqrt[3]{20}\) is between 2 and 3.
 
 **Comparing.** To compare a square root with a positive number, square both.
@@ -236,6 +258,14 @@ Halfway is a useful test. 31 is more than \(5.5^2 = 30.25\), so \(\sqrt{31}\) is
 To put a longer list in order, change every number to a decimal. For \(\pi\), use 3.14. If two numbers are very close, use more decimal places.
 
 **Negative numbers flip the order.** \(\sqrt{31} > 5\), but \(\ng\sqrt{31} < \ng 5\), because \(\ng\sqrt{31}\) is farther to the left on the number line.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. The point for ⁻√31 is between ⁻6 and ⁻5, and the point for √31 is between 5 and 6.",
+  min: -7,
+  max: 7,
+  points: [{ at: -5.568, label: "⁻ √31", color: 2 }, { at: 5.568, label: "√31" }],
+})}
 
 **In an expression,** estimate the root first, then do the rest: \(2 + \sqrt{31} \approx 2 + 5.6 = 7.6\).
 `,

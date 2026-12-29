@@ -1,4 +1,5 @@
 import { LETTERS, type Generator, type Letter, type Rng } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { mcFields, md } from "../helpers";
 
 /** A positive fraction in lowest terms. */
@@ -245,16 +246,33 @@ export const pointOnLine: Generator = {
     const b = dec(k * a);
     const d = dec(k * c);
     const findY = rng.next() < 0.5;
+    // Tall enough for the line to cross almost the whole grid, with at most 10 rows.
+    const yStep = [1, 2, 5, 10].find((s) => (10 * k) / s <= 10)!;
+    const graph = fig({
+      kind: "plane",
+      alt: `A straight line that starts at (0, 0) and goes through (${a}, ${b}).`,
+      x: [0, 10],
+      y: [0, Math.ceil((10 * k) / yStep) * yStep],
+      step: [1, yStep],
+      xLabel: "x",
+      yLabel: "y",
+      lines: [{ through: [[0, 0], [a, k * a]], ray: true }],
+      points: [{ at: [a, k * a], label: `(${a}, ${b})`, dir: a < 4 ? "se" : "nw" }],
+    });
     return {
       standard: "NC.7.RP.2",
       type: "numeric",
       calculator: false,
       difficulty: 2,
-      prompt: md`The graph of a proportional relationship is a straight line that passes through \((0, 0)\) and \((${a}, ${b})\). ${
+      prompt: md`The graph shows a proportional relationship.
+
+${graph}
+
+${
         findY ? md`What is the value of \(y\) when \(x = ${c}\)?` : md`What is the value of \(x\) when \(y = ${d}\)?`
       }`,
       answer: findY ? d : String(c),
-      explanation: md`The constant of proportionality is \(\tfrac{y}{x}\): \(${b} \div ${a} = ${dec(k)}\). So \(y = ${dec(k)}x\). ${
+      explanation: md`The line goes through \((${a}, ${b})\). The constant of proportionality is \(\tfrac{y}{x}\): \(${b} \div ${a} = ${dec(k)}\). So \(y = ${dec(k)}x\). ${
         findY
           ? md`When \(x = ${c}\), \(y = ${dec(k)} \times ${c} = ${d}\).`
           : md`When \(y = ${d}\), \(x = ${d} \div ${dec(k)} = ${c}\).`

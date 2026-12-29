@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.8.EE.2: solve x² = p and x³ = p; perfect squares and cubes. */
@@ -704,14 +705,26 @@ const ns2: Problem[] = [
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`Where is \(\sqrt{13}\) on a number line?`,
-    choices: [md`between 3 and 3.5`, md`between 3.5 and 4`, md`between 4 and 4.5`, md`between 6 and 7`],
+    prompt: md`Four points are shown on a number line.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. Point W is between 3 and 3.5. Point X is between 3.5 and 4. Point Y is between 4 and 4.5. Point Z is between 6 and 7.",
+  min: 2,
+  max: 7,
+  step: 0.5,
+  labelEvery: 1,
+  points: [{ at: 3.2, label: "W" }, { at: 3.606, label: "X" }, { at: 4.25, label: "Y" }, { at: 6.5, label: "Z" }],
+})}
+
+Which point ***best*** shows the location of \(\sqrt{13}\)?`,
+    choices: [md`Point W`, md`Point X`, md`Point Y`, md`Point Z`],
     answer: "B",
-    explanation: md`\(3^2 = 9\) and \(4^2 = 16\), so \(\sqrt{13}\) is between 3 and 4. Check halfway: \(3.5^2 = 12.25\), and 13 is more than that. So \(\sqrt{13}\) is between 3.5 and 4.`,
+    explanation: md`\(3^2 = 9\) and \(4^2 = 16\), so \(\sqrt{13}\) is between 3 and 4. Check halfway: \(3.5^2 = 12.25\), and 13 is more than that. So \(\sqrt{13}\) is between 3.5 and 4. Only point X is there.`,
     distractorNotes: {
-      A: md`\(3.5^2 = 12.25\), which is less than 13. So \(\sqrt{13}\) is more than 3.5.`,
-      C: md`\(4^2 = 16\), which is more than 13. So \(\sqrt{13}\) is less than 4.`,
-      D: md`Half of 13 is 6.5. A square root isn't the same as dividing by 2.`,
+      A: md`Point W is less than 3.5. But \(3.5^2 = 12.25\), which is less than 13, so \(\sqrt{13}\) is more than 3.5.`,
+      C: md`Point Y is more than 4. But \(4^2 = 16\), which is more than 13, so \(\sqrt{13}\) is less than 4.`,
+      D: md`Point Z is at 6.5, which is half of 13. A square root isn't the same as dividing by 2.`,
     },
   },
   {
@@ -785,7 +798,16 @@ const ns2: Problem[] = [
     difficulty: 2,
     prompt: md`How many whole numbers are between \(\sqrt{10}\) and \(\sqrt{50}\)?`,
     answer: "4",
-    explanation: md`\(\sqrt{10}\) is a little more than \(\sqrt9 = 3\). \(\sqrt{50}\) is a little more than \(\sqrt{49} = 7\). The whole numbers between them are 4, 5, 6, and 7. That's 4 numbers.`,
+    explanation: md`\(\sqrt{10}\) is a little more than \(\sqrt9 = 3\). \(\sqrt{50}\) is a little more than \(\sqrt{49} = 7\). The whole numbers between them are 4, 5, 6, and 7. That's 4 numbers.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. √10 is a little to the right of 3, and √50 is a little to the right of 7. The part between them is marked.",
+  min: 1,
+  max: 10,
+  ranges: [{ from: 3.162, to: 7.071 }],
+  points: [{ at: 3.162, label: "√10" }, { at: 7.071, label: "√50" }],
+})}`,
   },
   {
     id: "8.NS.2-12",

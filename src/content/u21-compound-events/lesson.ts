@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import { countOutcomes, simulationTable, sumOfTwo, twoDevices, twoDraws } from "./generators";
 import { compound, listing, replacement, simulating } from "./lesson-questions";
@@ -26,10 +27,14 @@ Say you flip a coin and then spin a spinner with sections 1, 2, and 3. Here are 
 
 **Tree diagram.** Draw a branch for each result of the first part. Then split each branch for the second part. Each path from start to end is one outcome:
 
-| First branch | Splits into | Paths |
-|---|---|---|
-| H | 1, 2, 3 | H1, H2, H3 |
-| T | 1, 2, 3 | T1, T2, T3 |
+${fig({
+  kind: "tree",
+  alt: "A tree diagram. It starts with 2 branches, H and T. Each one splits into 3 branches: 1, 2, and 3.",
+  heads: ["Coin", "Spinner"],
+  children: ["H", "T"].map((label) => ({ label, children: ["1", "2", "3"].map((l) => ({ label: l })) })),
+})}
+
+The top path is H1, the next one is H2, and so on down to T3.
 
 **Counting without listing.** There are 2 first branches, and each splits into 3, so there are \(2 \times 3 = 6\) outcomes. **Multiply**, don't add. This works for three or more parts too.
 
@@ -114,6 +119,15 @@ Name the tiles R1, R2, and B, so that every outcome is equally likely.
 
 - **With:** \(3 \times 3 = 9\) outcomes. Red both times: \(2 \times 2 = 4\) ways. The probability is \(\tfrac49\).
 - **Without:** \(3 \times 2 = 6\) outcomes. Red both times: \(2 \times 1 = 2\) ways. The probability is \(\tfrac26 = \tfrac13\).
+
+Here is a tree diagram for picking **without** replacement. The tile you pick first can't show up on the next branch:
+
+${fig({
+  kind: "tree",
+  alt: "A tree diagram. The first branches are R1, R2, and B. R1 splits into R2 and B. R2 splits into R1 and B. B splits into R1 and R2.",
+  heads: ["1st tile", "2nd tile"],
+  children: ["R1", "R2", "B"].map((label) => ({ label, children: ["R1", "R2", "B"].filter((l) => l !== label).map((l) => ({ label: l })) })),
+})}
 
 Without replacement, **both** numbers can shrink: there are fewer tiles in the bag, and fewer red ones too.
 

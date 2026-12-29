@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -48,7 +49,15 @@ export const addingAndSubtracting: LessonQuestion[] = [
     prompt: md`What is the distance between \(\ng 4\) and 7 on a number line?`,
     unit: "units",
     answer: "11",
-    explanation: md`Take the absolute value of the difference: \(\lvert \ng 4 - 7 \rvert = \lvert \ng 11 \rvert = 11\). It's 4 units from \(\ng 4\) to 0, and then 7 more units to 7.`,
+    explanation: md`Take the absolute value of the difference: \(\lvert \ng 4 - 7 \rvert = \lvert \ng 11 \rvert = 11\). It's 4 units from \(\ng 4\) to 0, and then 7 more units to 7.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line with the part from ⁻4 to 7 marked. It is 11 units long.",
+  min: -6,
+  max: 8,
+  ranges: [{ from: -4, to: 7 }],
+})}`,
   },
 ];
 

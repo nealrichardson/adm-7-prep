@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import {
   addSubtractFractions,
@@ -32,11 +33,33 @@ The **size** of a number is its distance from 0, also called its **absolute valu
 - **Same signs:** add the sizes and keep the sign. \(\ng 3 + (\ng 5) = \ng 8\)
 - **Different signs:** subtract the sizes and keep the sign of the number with the bigger size. \(\ng 9 + 4 = \ng 5\)
 
+On a number line, adding a positive number moves you to the right. Here is \(\ng 9 + 4\):
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. The start is at ⁻9, and the end is 4 units to the right, at ⁻5.",
+  min: -9,
+  max: 2,
+  ranges: [{ from: -9, to: -5 }],
+  points: [{ at: -9, label: "start" }, { at: -5, label: "end", color: 2 }],
+})}
+
 **Opposites** add to 0, as in \(6 + (\ng 6) = 0\). The opposite of a number is also called its **additive inverse**.
 
 **To subtract, add the opposite.** The first number stays the same:
 
 \[\begin{aligned} 4 - 10 &= 4 + (\ng 10) = \ng 6 \\ \ng 2 - (\ng 7) &= \ng 2 + 7 = 5 \end{aligned}\]
+
+Subtracting a positive number moves you to the left. Here is \(4 - 10\):
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. The start is at 4, and the end is 10 units to the left, at ⁻6.",
+  min: -8,
+  max: 6,
+  ranges: [{ from: -6, to: 4 }],
+  points: [{ at: 4, label: "start" }, { at: -6, label: "end", color: 2 }],
+})}
 
 **Fractions and decimals** follow the same rules. Fractions need a common denominator first:
 
@@ -46,7 +69,19 @@ The **size** of a number is its distance from 0, also called its **absolute valu
 
 \[\lvert \ng 3 - 5 \rvert = \lvert \ng 8 \rvert = 8\]
 
+You can count it: 3 units from \(\ng 3\) to 0, and 5 more units from 0 to 5.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line with the part from ⁻3 to 5 marked. It is 8 units long.",
+  min: -5,
+  max: 7,
+  ranges: [{ from: -3, to: 5 }],
+})}
+
 Either order works, because \(\lvert 5 - (\ng 3) \rvert = 8\) too. A distance is never negative.
+
+**Marks between whole numbers** are for fractions. Count the equal parts from one whole number to the next. If there are 4 equal parts, each one is \(\tfrac14\). The first mark to the **left** of \(\ng 2\) is then \(\ng 2\tfrac14\).
 `,
     check: {
       type: "mc",

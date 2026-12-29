@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -22,14 +23,26 @@ export const scale: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`Which probability belongs to an event that is likely, but not certain?`,
-    choices: [md`0`, md`0.2`, md`0.8`, md`1`],
+    prompt: md`The points on the number line show the probabilities of four events.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line from 0 to 1. Point P is at 0, point Q is at 0.2, point R is at 0.8, and point S is at 1.",
+  min: 0,
+  max: 1,
+  step: 0.1,
+  labelEvery: 0.5,
+  points: [{ at: 0, label: "P" }, { at: 0.2, label: "Q" }, { at: 0.8, label: "R" }, { at: 1, label: "S" }],
+})}
+
+Which point belongs to an event that is likely, but not certain?`,
+    choices: [md`Point P`, md`Point Q`, md`Point R`, md`Point S`],
     answer: "C",
-    explanation: md`A likely event has a probability between \(\tfrac12\) and 1. That's 0.8.`,
+    explanation: md`A likely event has a probability between \(\tfrac12\) and 1. Only point R, at 0.8, is there.`,
     distractorNotes: {
-      A: md`A probability of 0 means the event is impossible.`,
-      B: md`0.2 is less than \(\tfrac12\), so the event is unlikely.`,
-      D: md`A probability of 1 means the event is certain.`,
+      A: md`Point P is at 0. A probability of 0 means the event is impossible.`,
+      B: md`Point Q is at 0.2, which is less than \(\tfrac12\), so the event is unlikely.`,
+      D: md`Point S is at 1. A probability of 1 means the event is certain.`,
     },
   },
   {

@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -124,12 +125,12 @@ export const inequalityMeaning: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`Which choice describes the graph of \(x \ge 5\) on a number line?`,
+    prompt: md`Which graph shows \(x \ge 5\)?`,
     choices: [
-      md`An open circle at 5 with an arrow to the right`,
-      md`A closed circle at 5 with an arrow to the right`,
-      md`An open circle at 5 with an arrow to the left`,
-      md`A closed circle at 5 with an arrow to the left`,
+      fig({ kind: "numberLine", alt: "An open circle at 5 with an arrow to the right.", min: 0, max: 10, ranges: [{ from: 5, openFrom: true }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at 5 with an arrow to the right.", min: 0, max: 10, ranges: [{ from: 5 }] }),
+      fig({ kind: "numberLine", alt: "An open circle at 5 with an arrow to the left.", min: 0, max: 10, ranges: [{ to: 5, openTo: true }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at 5 with an arrow to the left.", min: 0, max: 10, ranges: [{ to: 5 }] }),
     ],
     answer: "B",
     explanation: md`The symbol \(\ge\) includes 5, so the circle is closed. Greater numbers are to the right, so the arrow points right.`,
@@ -147,10 +148,12 @@ export const inequalityMeaning: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`A graph on a number line has a closed circle at 0 and an arrow pointing to the left. Which inequality does it show?`,
+    prompt: md`Which inequality does the graph show?
+
+${fig({ kind: "numberLine", alt: "A closed circle at 0 with an arrow to the left.", min: -5, max: 5, ranges: [{ to: 0 }] })}`,
     choices: [md`\(x < 0\)`, md`\(x > 0\)`, md`\(x \le 0\)`, md`\(x \ge 0\)`],
     answer: "C",
-    explanation: md`An arrow to the left means "less than." A closed circle means 0 is included. So the graph shows \(x \le 0\).`,
+    explanation: md`The arrow points left, which means "less than." The circle at 0 is closed, so 0 is included. The graph shows \(x \le 0\).`,
     distractorNotes: {
       A: md`The symbol \(<\) leaves out 0, so its circle would be **open**.`,
       B: md`This has an open circle and an arrow to the **right**.`,
@@ -216,12 +219,12 @@ export const solvingInequalities: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`Which choice describes the graph of the solution to \(\ng 2x \le 6\) on a number line?`,
+    prompt: md`Which graph shows the solution to \(\ng 2x \le 6\)?`,
     choices: [
-      md`A closed circle at ⁻3 with an arrow to the left`,
-      md`A closed circle at ⁻3 with an arrow to the right`,
-      md`A closed circle at 3 with an arrow to the left`,
-      md`A closed circle at 3 with an arrow to the right`,
+      fig({ kind: "numberLine", alt: "A closed circle at ⁻3 with an arrow to the left.", min: -6, max: 6, ranges: [{ to: -3 }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at ⁻3 with an arrow to the right.", min: -6, max: 6, ranges: [{ from: -3 }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at 3 with an arrow to the left.", min: -6, max: 6, ranges: [{ to: 3 }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at 3 with an arrow to the right.", min: -6, max: 6, ranges: [{ from: 3 }] }),
     ],
     answer: "B",
     explanation: md`Dividing by \(\ng 2\) flips the symbol: \(x \ge \ng 3\). The circle at \(\ng 3\) is closed, and the arrow points right, toward greater numbers.`,

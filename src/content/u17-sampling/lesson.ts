@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import { combineSamples, predictFromSample, representativeMakeup, spreadOfEstimates } from "./generators";
 import { estimating, populations, randomOrBiased, severalSamples } from "./lesson-questions";
@@ -116,6 +117,8 @@ About **1,050 homes** have a pet.
 
 **You can estimate a mean, too.** In a random sample of 4 boxes of oranges, the boxes hold 18, 21, 20, and 21 oranges. The sample mean is \(80 \div 4 = 20\) oranges. So 100 boxes should hold about \(100 \times 20 = 2{,}000\) oranges.
 
+**If the sample is in a dot plot,** each dot is one member of the sample. Two dots above 21 mean that 21 came up twice, so add it twice when you find the mean.
+
 **Say "about."** A sample gives an estimate. The exact number for the population is probably a little different.
 `,
     check: {
@@ -152,7 +155,21 @@ Four students each take a random sample of 50 beads from the same huge jar:
 
 So about 30% of the beads in the jar are red. A value like 60% is hard to believe, because no sample came close to it.
 
-**Bigger random samples vary less.** Samples of 200 beads would usually give estimates that are closer together than samples of 10 beads.
+**Bigger random samples vary less.** Samples of 200 beads would usually give estimates that are closer together than samples of 10 beads. In these dot plots, each dot is the percent red in one sample:
+
+${fig({
+  kind: "dotPlot",
+  alt: "Two dot plots with 10 dots each. Samples of 10 beads: the dots go from 10 to 50 percent. Samples of 200 beads: the dots go from 26 to 34 percent. Both are centered at 30 percent.",
+  min: 0,
+  max: 60,
+  step: 2,
+  labelEvery: 10,
+  axisLabel: "Percent red",
+  rows: [
+    { name: "Samples of 10 beads", values: [10, 20, 20, 30, 30, 30, 30, 40, 40, 50] },
+    { name: "Samples of 200 beads", values: [26, 28, 28, 30, 30, 30, 30, 32, 32, 34] },
+  ],
+})}
 `,
     check: {
       type: "mc",

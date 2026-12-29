@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -230,7 +231,17 @@ export const estimating: LessonQuestion[] = [
     prompt: md`Which statement about \(\sqrt{15}\) is true?`,
     choices: [md`\(\sqrt{15} > 4\)`, md`\(\sqrt{15} = 4\)`, md`\(\sqrt{15} < 4\)`, md`\(\sqrt{15} < 3\)`],
     answer: "C",
-    explanation: md`Square both numbers: \((\sqrt{15})^2 = 15\) and \(4^2 = 16\). Since 15 is less than 16, \(\sqrt{15} < 4\).`,
+    explanation: md`Square both numbers: \((\sqrt{15})^2 = 15\) and \(4^2 = 16\). Since 15 is less than 16, \(\sqrt{15} < 4\).
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line. The point for √15 is between 3 and 4, a little to the left of 4.",
+  min: 2,
+  max: 6,
+  step: 0.5,
+  labelEvery: 1,
+  points: [{ at: 3.873, label: "√15" }],
+})}`,
     distractorNotes: {
       A: md`15 is bigger than 4, but \(\sqrt{15}\) isn't. Compare 15 with \(4^2 = 16\).`,
       B: md`They're close, but \(\sqrt{16}\) is exactly 4, so \(\sqrt{15}\) is a little less.`,

@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import { compareLikelihoods, describeLikelihood, predictCount, relativeFrequency } from "./generators";
 import { comparing, fromData, predicting, scale } from "./lesson-questions";
@@ -22,7 +23,26 @@ export const cards: LessonCard[] = [
 | between \(\tfrac12\) and 1 | **likely** | rolling a number greater than 1 |
 | exactly 1 | **certain** | rolling a number less than 10 |
 
+${fig({
+  kind: "geometry",
+  alt: "A line from 0 to 1. The number 0 is labeled “impossible,” ½ is labeled “as likely as not,” and 1 is labeled “certain.” The part between 0 and ½ is labeled “unlikely,” and the part between ½ and 1 is labeled “likely.”",
+  points: { A: [0, 0], B: [20, 0], A1: [0, -0.6], A2: [0, 0.6], M1: [10, -0.6], M2: [10, 0.6], B1: [20, -0.6], B2: [20, 0.6] },
+  segments: [{ from: "A", to: "B" }, { from: "A1", to: "A2" }, { from: "M1", to: "M2" }, { from: "B1", to: "B2" }],
+  labels: [
+    { at: [0, 1.8], text: "impossible" },
+    { at: [10, 1.8], text: "as likely as not" },
+    { at: [20, 1.8], text: "certain" },
+    { at: [0, -1.8], text: "0" },
+    { at: [5, -1.8], text: "unlikely" },
+    { at: [10, -1.8], text: "½" },
+    { at: [15, -1.8], text: "likely" },
+    { at: [20, -1.8], text: "1" },
+  ],
+})}
+
 The closer the number is to 1, the more likely the event is. The closer it is to 0, the less likely it is.
+
+**To read a point on a number line,** count the equal parts from 0 to 1. If there are 4 equal parts, each one is \(\tfrac14\). A point 3 parts to the right of 0 is at \(\tfrac34\).
 
 > The probability of snow tomorrow is 0.1. Will it snow?
 

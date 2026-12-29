@@ -1,4 +1,5 @@
 import type { Generator, Rng } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { linear, mcFields, md, num } from "../helpers";
 
 const nonZero = (rng: Rng, lo: number, hi: number) => {
@@ -256,7 +257,7 @@ const pointsRight = (op: Op) => op === ">" || op === "\\ge";
 /** Negative numbers in plain text use the raised minus. */
 const plain = (n: number) => (n < 0 ? `⁻${-n}` : `${n}`);
 
-/** Match an inequality with a description of its graph, in either direction. DOK 1. */
+/** Match an inequality with its graph on a number line, in either direction. DOK 1. */
 export const graphInequality: Generator = {
   id: "7.EE.4:graph-inequality",
   standard: "NC.7.EE.4",
@@ -266,8 +267,16 @@ export const graphInequality: Generator = {
     const symbol = (o: Op) => md`\(x ${o} ${num(k)}\)`;
     const graph = (o: Op) =>
       `${isClosed(o) ? "closed" : "open"} circle at ${plain(k)} with an arrow to the ${pointsRight(o) ? "right" : "left"}`;
+    const picture = (o: Op) =>
+      fig({
+        kind: "numberLine",
+        alt: `${isClosed(o) ? "A" : "An"} ${graph(o)}.`,
+        min: k - 5,
+        max: k + 5,
+        ranges: [pointsRight(o) ? { from: k, openFrom: !isClosed(o) } : { to: k, openTo: !isClosed(o) }],
+      });
     const toGraph = rng.next() < 0.5;
-    const text = toGraph ? (o: Op) => `${isClosed(o) ? "A" : "An"} ${graph(o)}` : symbol;
+    const text = toGraph ? picture : symbol;
 
     const circleWhy = isClosed(op)
       ? md`${plain(k)} is included, so the circle is closed`
@@ -290,8 +299,8 @@ export const graphInequality: Generator = {
       calculator: false,
       difficulty: 1,
       prompt: toGraph
-        ? md`Which choice describes the graph of ${symbol(op)} on a number line?`
-        : `The graph of an inequality on a number line has ${isClosed(op) ? "a" : "an"} ${graph(op)}. Which inequality does it show?`,
+        ? md`Which graph shows ${symbol(op)}?`
+        : `Which inequality does the graph show?\n\n${picture(op)}`,
       ...fields,
       explanation: toGraph
         ? `${circleWhy}. ${arrowWhy}.`

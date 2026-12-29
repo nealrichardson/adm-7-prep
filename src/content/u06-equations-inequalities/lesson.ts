@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import {
   equationStory,
@@ -127,7 +128,13 @@ An equation like \(x = 3\) has one solution. An **inequality** like \(x > 3\) ha
 - **Arrow to the right:** greater numbers.
 - **Arrow to the left:** smaller numbers.
 
-So the graph of \(x > 3\) is an open circle at 3 with an arrow to the right. The graph of \(x \le \ng 1\) is a closed circle at ⁻1 with an arrow to the left.
+The graph of \(x > 3\) has an open circle at 3 and an arrow to the right:
+
+${fig({ kind: "numberLine", alt: "An open circle at 3 with an arrow to the right.", min: -5, max: 7, ranges: [{ from: 3, openFrom: true }] })}
+
+The graph of \(x \le \ng 1\) has a closed circle at ⁻1 and an arrow to the left:
+
+${fig({ kind: "numberLine", alt: "A closed circle at ⁻1 with an arrow to the left.", min: -7, max: 5, ranges: [{ to: -1 }] })}
 
 **Test a number.** Is 2 a solution to \(4x + 1 \le 9\)? Substitute: \(4(2) + 1 = 9\), and \(9 \le 9\) is true. So yes, it is.
 `,

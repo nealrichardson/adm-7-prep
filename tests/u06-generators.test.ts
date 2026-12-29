@@ -11,6 +11,8 @@ import {
 } from "../src/content/u06-equations-inequalities/generators";
 import { makeGenerated } from "../src/engine/scheduler";
 import { LETTERS, type Generator, type Problem } from "../src/engine/types";
+import { replaceFigures } from "../src/visuals/figure";
+import type { FigureSpec } from "../src/visuals/types";
 
 const SEEDS = 2000;
 
@@ -66,11 +68,26 @@ const solutionSet = (tex: string) => {
   return s;
 };
 
-/** Read "open circle at ⁻3 with an arrow to the left" back into an inequality. */
+/** Read the number line in a text back into an inequality. Its alt text must describe the same graph. */
 const readGraph = (text: string) => {
-  const [, circle, sign, n, side] = /(open|closed) circle at (⁻?)(\d+) with an arrow to the (left|right)/.exec(text)!;
-  const op = side === "right" ? (circle === "open" ? ">" : "\\ge") : circle === "open" ? "<" : "\\le";
-  return `x ${op} ${sign ? "\\ng " : ""}${n}`;
+  const specs: FigureSpec[] = [];
+  replaceFigures(text, (f) => (specs.push(f), ""));
+  expect(specs.length).toBe(1);
+  const s = specs[0]!;
+  if (s.kind !== "numberLine") throw new Error(`not a number line: ${s.kind}`);
+  expect(s.points ?? []).toEqual([]);
+  expect(s.ranges!.length).toBe(1);
+  const { from, to, openFrom, openTo } = s.ranges![0]!;
+  // A ray has exactly one end, and it's inside the part of the line that's drawn.
+  expect((from === undefined) !== (to === undefined)).toBe(true);
+  const right = from !== undefined;
+  const end = (right ? from : to)!;
+  const open = Boolean(right ? openFrom : openTo);
+  expect(end > s.min && end < s.max && Number.isInteger(end)).toBe(true);
+  const [, circle, sign, n, side] = /^An? (open|closed) circle at (⁻?)(\d+) with an arrow to the (left|right)\.$/.exec(s.alt)!;
+  expect([circle, Number(n) * (sign ? -1 : 1), side]).toEqual([open ? "open" : "closed", end, right ? "right" : "left"]);
+  const op = right ? (open ? ">" : "\\ge") : open ? "<" : "\\le";
+  return `x ${op} ${end < 0 ? "\\ng " : ""}${Math.abs(end)}`;
 };
 
 describe("unit 6 generators", () => {
@@ -124,7 +141,7 @@ describe("unit 6 generators", () => {
 
   it("graph-inequality has one choice that matches", () => {
     eachSeed(graphInequality, (p, label) => {
-      const toGraph = p.prompt.startsWith("Which choice describes");
+      const toGraph = p.prompt.startsWith("Which graph shows");
       const target = toGraph ? math(p.prompt)[0]! : readGraph(p.prompt);
       const matches = LETTERS.filter((_, i) => {
         const choice = p.choices![i]!;

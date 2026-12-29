@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.RP.1: unit rates, including ratios of fractions. */
@@ -453,7 +454,21 @@ Which row shows \(y\)-values that are proportional to \(x\)?`,
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`A graph shows the number of gallons of milk, \(y\), that a dairy bottles in \(x\) minutes. The graph is a straight line that passes through \((0, 0)\). What does the point \((0, 0)\) represent?`,
+    prompt: md`The graph shows the number of gallons of milk that a dairy bottles over time.
+
+${fig({
+  kind: "plane",
+  alt: "A graph with time in minutes on the x-axis and gallons of milk on the y-axis. A straight line starts at (0, 0) and goes through (5, 20).",
+  x: [0, 6],
+  y: [0, 24],
+  step: [1, 4],
+  xLabel: "Time (minutes)",
+  yLabel: "Milk (gallons)",
+  lines: [{ through: [[0, 0], [5, 20]], ray: true }],
+  points: [{ at: [0, 0] }],
+})}
+
+What does the point \((0, 0)\) represent?`,
     choices: [
       md`The dairy bottles 1 gallon each minute.`,
       md`The dairy never bottles any milk.`,
@@ -463,7 +478,7 @@ Which row shows \(y\)-values that are proportional to \(x\)?`,
     answer: "C",
     explanation: md`In the point \((x, y)\), \(x\) is the number of minutes and \(y\) is the number of gallons. So \((0, 0)\) means 0 gallons in 0 minutes.`,
     distractorNotes: {
-      A: md`The rate is shown by the point where \(x = 1\), not by \((0, 0)\).`,
+      A: md`The rate is shown by the point where \(x = 1\), not by \((0, 0)\). Here that point is \((1, 4)\), so the rate is 4 gallons each minute.`,
       B: md`\((0, 0)\) tells only about the start, 0 minutes. The line shows more milk as time passes.`,
       D: md`\(y\) is the amount bottled so far, not the amount left.`,
     },
@@ -485,7 +500,22 @@ Which row shows \(y\)-values that are proportional to \(x\)?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`The distance a car travels, \(y\) miles, is proportional to the gas it uses, \(x\) gallons. The graph of the relationship passes through \((4, 112)\). Which point on the graph shows the unit rate in miles per gallon?`,
+    prompt: md`The distance a car travels, \(y\) miles, is proportional to the gas it uses, \(x\) gallons. The graph shows the relationship.
+
+${fig({
+  kind: "plane",
+  alt: "A straight line that starts at (0, 0) and goes through (4, 112).",
+  x: [0, 8],
+  y: [0, 240],
+  step: [1, 20],
+  labelEvery: [1, 40],
+  xLabel: "Gas (gallons)",
+  yLabel: "Distance (miles)",
+  lines: [{ through: [[0, 0], [4, 112]], ray: true }],
+  points: [{ at: [4, 112], label: "(4, 112)", dir: "nw" }],
+})}
+
+Which point on the graph shows the unit rate in miles per gallon?`,
     choices: [md`\((1, 28)\)`, md`\((1, 112)\)`, md`\((4, 28)\)`, md`\((28, 1)\)`],
     answer: "A",
     explanation: md`The unit rate is \(112 \div 4 = 28\) miles per gallon. It is shown by the point where \(x\) is 1 gallon: \((1, 28)\).`,
@@ -597,7 +627,22 @@ Which statement is true?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`During a storm, the depth of new snow, \(y\) inches, is proportional to the time, \(x\) hours, since the storm began. The graph of the relationship passes through \((1, 2.5)\). What does this point mean?`,
+    prompt: md`During a storm, the depth of new snow, \(y\) inches, is proportional to the time, \(x\) hours, since the storm began. One point on the graph is labeled.
+
+${fig({
+  kind: "plane",
+  alt: "A straight line that starts at (0, 0) and goes through (1, 2.5).",
+  x: [0, 4],
+  y: [0, 10],
+  step: [1, 0.5],
+  labelEvery: [1, 1],
+  xLabel: "Time (hours)",
+  yLabel: "New snow (inches)",
+  lines: [{ through: [[0, 0], [1, 2.5]], ray: true }],
+  points: [{ at: [1, 2.5], label: "(1, 2.5)", dir: "se" }],
+})}
+
+What does the labeled point mean?`,
     choices: [
       md`There were 2.5 inches of snow when the storm began.`,
       md`The snow falls at a rate of 2.5 inches per hour.`,
@@ -618,10 +663,24 @@ Which statement is true?`,
     type: "numeric",
     calculator: true,
     difficulty: 2,
-    prompt: md`The amount of fiber in a cereal is proportional to the number of servings. A graph shows the number of servings on the \(x\)-axis and the number of grams of fiber on the \(y\)-axis. The graph passes through \((8, 30)\). How many grams of fiber are in 1 serving?`,
+    prompt: md`The graph shows the amount of fiber in different numbers of servings of a cereal.
+
+${fig({
+  kind: "plane",
+  alt: "A graph with servings on the x-axis and grams of fiber on the y-axis. A straight line starts at (0, 0). A point is marked at (8, 30).",
+  x: [0, 10],
+  y: [0, 40],
+  step: [1, 5],
+  xLabel: "Servings",
+  yLabel: "Fiber (grams)",
+  lines: [{ through: [[0, 0], [8, 30]], ray: true }],
+  points: [{ at: [8, 30] }],
+})}
+
+How many grams of fiber are in 1 serving?`,
     unit: "grams",
     answer: "3.75",
-    explanation: md`The point \((8, 30)\) means 8 servings have 30 grams of fiber. Divide: \(30 \div 8 = 3.75\) grams per serving.`,
+    explanation: md`The point \((8, 30)\) is on the line. It means 8 servings have 30 grams of fiber. Divide: \(30 \div 8 = 3.75\) grams per serving.`,
   },
   {
     id: "7.RP.2-14",
@@ -645,10 +704,21 @@ Which statement is true?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`The graph of a proportional relationship passes through \((0, 0)\) and \((6, 4)\). Which point is also on the graph?`,
+    prompt: md`The graph shows a proportional relationship.
+
+${fig({
+  kind: "plane",
+  alt: "A straight line that starts at (0, 0) and keeps going. A point is marked at (6, 4).",
+  x: [0, 7],
+  y: [0, 5],
+  lines: [{ through: [[0, 0], [6, 4]], ray: true }],
+  points: [{ at: [0, 0] }, { at: [6, 4] }],
+})}
+
+The line keeps going past the edge of the grid. Which point is also on the line?`,
     choices: [md`\((12, 6)\)`, md`\((9, 6)\)`, md`\((8, 6)\)`, md`\((4, 6)\)`],
     answer: "B",
-    explanation: md`The constant of proportionality is \(\tfrac{y}{x} = \tfrac46 = \tfrac23\). For \((9, 6)\), \(\tfrac69 = \tfrac23\) too, so it is on the graph.`,
+    explanation: md`The line passes through \((6, 4)\), so the constant of proportionality is \(\tfrac{y}{x} = \tfrac46 = \tfrac23\). For \((9, 6)\), \(\tfrac69 = \tfrac23\) too, so it is on the line.`,
     distractorNotes: {
       A: md`This doubles the \(x\)-value but only adds 2 to the \(y\)-value. Doubling both gives \((12, 8)\).`,
       C: md`This adds 2 to both coordinates. Adding doesn't keep the ratio the same: \(\tfrac68\) isn't equal to \(\tfrac46\).`,
@@ -672,19 +742,19 @@ Which statement is true?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Which of these shows a proportional relationship between \(x\) and \(y\) with a constant of proportionality of \(\tfrac{3}{4}\)?`,
+    prompt: md`Which graph shows a proportional relationship between \(x\) and \(y\) with a constant of proportionality of \(\tfrac{3}{4}\)?`,
     choices: [
-      md`a straight line through \((0, 0)\) and \((8, 6)\)`,
-      md`a straight line through \((0, 0)\) and \((6, 8)\)`,
-      md`the equation \(y = x + \tfrac{3}{4}\)`,
-      md`the equation \(y = \tfrac{3}{4}x + 1\)`,
+      fig({ kind: "plane", small: true, x: [0, 10], y: [0, 10], alt: "A straight line through (0, 0) and (8, 6).", lines: [{ through: [[0, 0], [8, 6]], ray: true }], points: [{ at: [0, 0] }, { at: [8, 6] }] }),
+      fig({ kind: "plane", small: true, x: [0, 10], y: [0, 10], alt: "A straight line through (0, 0) and (6, 8).", lines: [{ through: [[0, 0], [6, 8]], ray: true }], points: [{ at: [0, 0] }, { at: [6, 8] }] }),
+      fig({ kind: "plane", small: true, x: [0, 10], y: [0, 10], alt: "A straight line from (0, 3) to (4, 0).", paths: [{ points: [[0, 3], [4, 0]] }], points: [{ at: [0, 3] }, { at: [4, 0] }] }),
+      fig({ kind: "plane", small: true, x: [0, 10], y: [0, 10], alt: "A straight line through (0, 1) and (8, 7).", lines: [{ through: [[0, 1], [8, 7]], ray: true }], points: [{ at: [0, 1] }, { at: [8, 7] }] }),
     ],
     answer: "A",
-    explanation: md`The line goes through \((0, 0)\), so it is proportional. Its constant is \(\tfrac{y}{x} = \tfrac68 = \tfrac34\).`,
+    explanation: md`The line in graph A goes through \((0, 0)\) and \((8, 6)\), so it shows a proportional relationship. Its constant is \(\tfrac{y}{x} = \tfrac68 = \tfrac34\).`,
     distractorNotes: {
-      B: md`Here \(\tfrac{y}{x} = \tfrac86 = \tfrac43\). The constant is \(y\) divided by \(x\), not \(x\) divided by \(y\).`,
-      C: md`This **adds** \(\tfrac34\). A proportional relationship multiplies \(x\) by the constant.`,
-      D: md`The \(+ 1\) means \(y\) is 1 when \(x\) is 0. A proportional relationship has to pass through \((0, 0)\).`,
+      B: md`This line goes through \((6, 8)\), so \(\tfrac{y}{x} = \tfrac86 = \tfrac43\). The constant is \(y\) divided by \(x\), not \(x\) divided by \(y\).`,
+      C: md`This line crosses the axes at 3 and 4, but it doesn't pass through \((0, 0)\), so it isn't proportional.`,
+      D: md`This line does go up \(\tfrac34\) for each 1 to the right, but it starts at \((0, 1)\). A proportional relationship has to pass through \((0, 0)\).`,
     },
   },
   {

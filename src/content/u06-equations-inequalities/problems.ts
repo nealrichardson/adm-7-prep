@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.EE.4: write and solve two-step equations and inequalities. */
@@ -209,7 +210,9 @@ The solution to the equation is \(t = 6.75\). What does the solution mean?`,
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`The graph of an inequality on a number line has an open circle at ⁻3 and an arrow pointing to the left. Which inequality does the graph show?`,
+    prompt: md`Which inequality does the graph show?
+
+${fig({ kind: "numberLine", alt: "An open circle at ⁻3 with an arrow to the left.", min: -8, max: 2, ranges: [{ to: -3, openTo: true }] })}`,
     choices: [md`\(x \ge \ng 3\)`, md`\(x > \ng 3\)`, md`\(x \le \ng 3\)`, md`\(x < \ng 3\)`],
     answer: "D",
     explanation: md`The arrow points left, toward smaller numbers, so \(x\) is **less than** \(\ng 3\). The circle is open, so \(\ng 3\) itself is not included. The inequality is \(x < \ng 3\).`,
@@ -243,12 +246,12 @@ The solution to the equation is \(t = 6.75\). What does the solution mean?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Which choice describes the graph of the solution to \(2 - 3x \ge 14\) on a number line?`,
+    prompt: md`Which graph shows the solution to \(2 - 3x \ge 14\)?`,
     choices: [
-      md`An open circle at ⁻4 with an arrow to the right`,
-      md`A closed circle at ⁻4 with an arrow to the right`,
-      md`A closed circle at ⁻4 with an arrow to the left`,
-      md`An open circle at ⁻4 with an arrow to the left`,
+      fig({ kind: "numberLine", alt: "An open circle at ⁻4 with an arrow to the right.", min: -9, max: 1, ranges: [{ from: -4, openFrom: true }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at ⁻4 with an arrow to the right.", min: -9, max: 1, ranges: [{ from: -4 }] }),
+      fig({ kind: "numberLine", alt: "A closed circle at ⁻4 with an arrow to the left.", min: -9, max: 1, ranges: [{ to: -4 }] }),
+      fig({ kind: "numberLine", alt: "An open circle at ⁻4 with an arrow to the left.", min: -9, max: 1, ranges: [{ to: -4, openTo: true }] }),
     ],
     answer: "C",
     explanation: md`Subtract 2 from both sides: \(\ng 3x \ge 12\). Divide by \(\ng 3\) and flip the symbol: \(x \le \ng 4\). The symbol \(\le\) includes \(\ng 4\), so the circle is closed. Smaller numbers are to the left, so the arrow points left.`,

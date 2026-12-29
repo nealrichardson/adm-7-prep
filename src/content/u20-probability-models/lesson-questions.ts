@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -35,17 +36,17 @@ export const equallyLikely: LessonQuestion[] = [
     type: "mc",
     prompt: md`Which spinner has a ***uniform*** probability model for its colors?`,
     choices: [
-      md`2 equal sections: 1 red and 1 blue`,
-      md`3 equal sections: 2 red and 1 blue`,
-      md`4 equal sections: 1 red and 3 blue`,
-      md`5 equal sections: 3 red and 2 blue`,
+      fig({ kind: "spinner", alt: "A spinner with 2 equal sections: 1 orange and 1 blue.", sectors: [{ label: "Orange", color: 2 }, { label: "Blue", color: 1 }] }),
+      fig({ kind: "spinner", alt: "A spinner with 3 equal sections: 2 orange and 1 blue.", sectors: [{ label: "Orange", color: 2 }, { label: "Orange", color: 2 }, { label: "Blue", color: 1 }] }),
+      fig({ kind: "spinner", alt: "A spinner with 4 equal sections: 1 orange and 3 blue.", sectors: [{ label: "Orange", color: 2 }, { label: "Blue", color: 1 }, { label: "Blue", color: 1 }, { label: "Blue", color: 1 }] }),
+      fig({ kind: "spinner", alt: "A spinner with 5 equal sections: 3 orange and 2 blue.", sectors: [{ label: "Orange", color: 2 }, { label: "Blue", color: 1 }, { label: "Orange", color: 2 }, { label: "Blue", color: 1 }, { label: "Orange", color: 2 }] }),
     ],
     answer: "A",
-    explanation: md`Uniform means every outcome has the same probability. With 1 red and 1 blue section of equal size, each color has a probability of \(\tfrac12\).`,
+    explanation: md`Uniform means every outcome has the same probability. With 1 orange and 1 blue section of equal size, each color has a probability of \(\tfrac12\).`,
     distractorNotes: {
-      B: md`The **sections** are equal, but red has a probability of \(\tfrac23\) and blue only \(\tfrac13\).`,
-      C: md`The **sections** are equal, but blue is three times as likely as red.`,
-      D: md`The **sections** are equal, but red is \(\tfrac35\) and blue is \(\tfrac25\).`,
+      B: md`The **sections** are equal, but orange has a probability of \(\tfrac23\) and blue only \(\tfrac13\).`,
+      C: md`The **sections** are equal, but blue is three times as likely as orange.`,
+      D: md`The **sections** are equal, but orange is \(\tfrac35\) and blue is \(\tfrac25\).`,
     },
   },
   {

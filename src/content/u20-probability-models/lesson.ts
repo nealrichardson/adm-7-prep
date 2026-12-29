@@ -1,4 +1,5 @@
 import type { LessonCard } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 import { missingProbability, modelFromData, theoryOrExperiment, uniformModel } from "./generators";
 import { addToOne, equallyLikely, fromData, theoryAndResults } from "./lesson-questions";
@@ -54,9 +55,11 @@ There are \(4 + 5 + 1 = 10\) marbles, and 4 of them are red. So \(P(\text{red}) 
     id: "probabilities-add-to-one",
     title: "Probabilities add to 1",
     body: md`
-Outcomes don't have to be equally likely. When they aren't, the model is **non-uniform**. This table shows a model for a spinner with sections of different sizes.
+Outcomes don't have to be equally likely. When they aren't, the model is **non-uniform**. This spinner has sections of different sizes, and the table shows a model for it.
 
-| Color | Red | Blue | Green | Gold |
+${fig({ kind: "spinner", alt: "A spinner with four sections of different sizes. From largest to smallest, they are star, moon, cloud, and sun.", sectors: [{ label: "Star", size: 4, color: 1 }, { label: "Moon", size: 3, color: 2 }, { label: "Cloud", size: 2, color: 3 }, { label: "Sun", size: 1, color: 2 }] })}
+
+| Section | Star | Moon | Cloud | Sun |
 |---|---|---|---|---|
 | Probability | 0.4 | 0.3 | 0.2 | ? |
 
@@ -65,15 +68,15 @@ Every probability model follows two rules:
 1. Each probability is from 0 to 1.
 2. The probabilities of all the outcomes **add to 1**, because one of them has to happen.
 
-**Find a missing probability.** The known ones add to \(0.4 + 0.3 + 0.2 = 0.9\). So \(P(\text{gold}) = 1 - 0.9 = 0.1\).
+**Find a missing probability.** The known ones add to \(0.4 + 0.3 + 0.2 = 0.9\). So \(P(\text{sun}) = 1 - 0.9 = 0.1\).
 
 **Find the probability of an event.** Add the outcomes in the event:
 
-\[P(\text{red or green}) = 0.4 + 0.2 = 0.6\]
+\[P(\text{star or cloud}) = 0.4 + 0.2 = 0.6\]
 
 **Find "not."** Subtract from 1:
 
-\[P(\text{not blue}) = 1 - 0.3 = 0.7\]
+\[P(\text{not moon}) = 1 - 0.3 = 0.7\]
 
 **Two missing values.** Find how much is left, then split it up. Suppose 0.3 is left for A and B, and A is twice as likely as B. That's 3 equal shares of 0.1. So \(P(A) = 0.2\) and \(P(B) = 0.1\).
 `,

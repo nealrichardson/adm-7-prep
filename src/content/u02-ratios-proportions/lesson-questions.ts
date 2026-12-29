@@ -1,4 +1,5 @@
 import type { LessonQuestion } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /**
@@ -135,7 +136,20 @@ export const equationsAndPoints: LessonQuestion[] = [
   },
   {
     type: "mc",
-    prompt: md`A graph shows the number of laps, \(y\), that Amara swims in \(x\) minutes. It is a straight line through \((0, 0)\), \((1, 2)\), and \((5, 10)\). Which point shows that she swims 2 laps per minute?`,
+    prompt: md`The graph shows the number of laps Amara swims over time.
+
+${fig({
+  kind: "plane",
+  alt: "A graph with time in minutes on the x-axis and laps on the y-axis. A straight line starts at (0, 0). Points are marked at (0, 0), (1, 2), and (5, 10).",
+  x: [0, 6],
+  y: [0, 12],
+  xLabel: "Time (minutes)",
+  yLabel: "Laps",
+  lines: [{ through: [[0, 0], [5, 10]], ray: true }],
+  points: [{ at: [0, 0] }, { at: [1, 2] }, { at: [5, 10] }],
+})}
+
+Which point on the graph shows that she swims 2 laps per minute?`,
     choices: [md`\((0, 0)\)`, md`\((1, 2)\)`, md`\((2, 1)\)`, md`\((5, 10)\)`],
     answer: "B",
     explanation: md`At \((1, 2)\), the time is 1 minute and the number of laps is 2. That is the unit rate: 2 laps in 1 minute.`,

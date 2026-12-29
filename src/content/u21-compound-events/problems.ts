@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.SP.8: probabilities of compound events from sample spaces and simulations. */
@@ -29,7 +30,14 @@ How many different lunch boxes are possible?`,
     prompt: md`Gabe flips a coin (H or T). Then he picks one of three cards labeled 7, 8, and 9. Which list shows the sample space?`,
     choices: [md`H, T, 7, 8, 9`, md`H7, H8, H9`, md`H7, T8, H9, T7`, md`H7, H8, H9, T7, T8, T9`],
     answer: "D",
-    explanation: md`Each side of the coin goes with each of the 3 cards. That makes \(2 \times 3 = 6\) outcomes: H7, H8, H9, T7, T8, T9.`,
+    explanation: md`Each side of the coin goes with each of the 3 cards. That makes \(2 \times 3 = 6\) outcomes: H7, H8, H9, T7, T8, T9.
+
+${fig({
+  kind: "tree",
+  alt: "A tree diagram. It starts with 2 branches, H and T. Each one splits into 3 branches: 7, 8, and 9.",
+  heads: ["Coin", "Card"],
+  children: ["H", "T"].map((label) => ({ label, children: ["7", "8", "9"].map((l) => ({ label: l })) })),
+})}`,
     distractorNotes: {
       A: md`This lists the results of each part by itself. Each outcome needs a coin side **and** a card.`,
       B: md`This has only the outcomes for heads. Tails can also go with each card.`,
@@ -88,7 +96,16 @@ Which choice describes the event?`,
       md`The first flip lands on heads.`,
     ],
     answer: "A",
-    explanation: md`HHT, HTH, and THH each have 2 heads, and HHH has 3 heads. These are all of the outcomes with 2 **or more** heads, so the event is "at least two heads."`,
+    explanation: md`HHT, HTH, and THH each have 2 heads, and HHH has 3 heads. These are all of the outcomes with 2 **or more** heads, so the event is "at least two heads."
+
+The tree diagram shows all 8 outcomes. Follow each path to check.
+
+${fig({
+  kind: "tree",
+  alt: "A tree diagram with 3 flips. Each branch splits into H and T, so there are 8 paths: HHH, HHT, HTH, HTT, THH, THT, TTH, and TTT.",
+  heads: ["1st", "2nd", "3rd"],
+  children: ["H", "T"].map((a) => ({ label: a, children: ["H", "T"].map((b) => ({ label: b, children: [{ label: "H" }, { label: "T" }] })) })),
+})}`,
     distractorNotes: {
       B: md`HHH has 3 heads, so it isn't in this event.`,
       C: md`"At most two" means two or fewer. HHH has 3 heads.`,
@@ -101,7 +118,11 @@ Which choice describes the event?`,
     type: "numeric",
     calculator: false,
     difficulty: 1,
-    prompt: md`Zara flips a fair coin and spins a spinner. The spinner has 5 equal sections numbered 1 to 5. What is the probability that the coin lands on tails and the spinner lands on an odd number?`,
+    prompt: md`Zara flips a fair coin and spins the spinner shown. The sections of the spinner are equal.
+
+${fig({ kind: "spinner", alt: "A spinner with 5 equal sections numbered 1 to 5.", sectors: [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }, { label: "5" }] })}
+
+What is the probability that the coin lands on tails and the spinner lands on an odd number?`,
     answer: "3/10",
     explanation: md`There are \(2 \times 5 = 10\) equally likely outcomes. The outcomes in the event are T1, T3, and T5. The probability is \(\tfrac{3}{10}\).`,
   },

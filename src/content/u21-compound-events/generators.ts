@@ -1,4 +1,5 @@
 import type { Generator, Problem, Rng } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { mcFields, md } from "../helpers";
 
 const STANDARD = "NC.7.SP.8" as const;
@@ -111,12 +112,21 @@ export const twoDevices: Generator = {
     ]);
     const p: Prob = [good.length * second.ways, n * second.total];
     const name = rng.pick(["Imani", "Sofia", "Mei", "Leila"]);
+    const spinner = fig({
+      kind: "spinner",
+      alt: `A spinner with ${n} equal sections numbered 1 to ${n}.`,
+      sectors: Array.from({ length: n }, (_, i) => ({ label: `${i + 1}` })),
+    });
     return {
       standard: STANDARD,
       type: "numeric",
       calculator: false,
       difficulty: 1,
-      prompt: md`${name} spins a spinner with ${n} equal sections numbered 1 to ${n}. ${second.setup} What is the probability that the spinner lands on ${event.text} and ${second.text}?`,
+      prompt: md`${name} spins the spinner shown. Its sections are equal. ${second.setup}
+
+${spinner}
+
+What is the probability that the spinner lands on ${event.text} and ${second.text}?`,
       answer: slash(p),
       explanation: md`The sample space has \(${n} \times ${second.total} = ${p[1]}\) equally likely outcomes. The spinner has ${good.length} ${good.length === 1 ? "number that works" : "numbers that work"} (${good.join(", ")}). There ${second.ways === 1 ? "is 1 way" : `are ${second.ways} ways`} for the second part to work. That makes \(${good.length} \times ${second.ways} = ${p[0]}\) outcomes in the event. The probability is \(${reduced(p)}\).`,
     };

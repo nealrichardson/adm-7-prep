@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.SP.5: probability is a number from 0 to 1 that tells how likely an event is. */
@@ -214,25 +215,23 @@ Lucia picks one button without looking. Which statement ***best*** describes pic
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`A spinner is divided into 8 equal sections.
+    prompt: md`The spinner shown has 8 equal sections.
 
-- 1 section is red.
-- 4 sections are blue.
-- 3 sections are green.
+${fig({ kind: "spinner", alt: "A spinner with 8 equal sections. In order, they are blue, orange, blue, green, blue, green, blue, and green.", sectors: [{ label: "Blue", color: 1 }, { label: "Orange", color: 2 }, { label: "Blue", color: 1 }, { label: "Green", color: 3 }, { label: "Blue", color: 1 }, { label: "Green", color: 3 }, { label: "Blue", color: 1 }, { label: "Green", color: 3 }] })}
 
 The spinner is spun once. Which event is as likely to happen as not?`,
     choices: [
-      md`landing on red`,
+      md`landing on orange`,
       md`landing on blue`,
       md`landing on green`,
-      md`landing on red or blue`,
+      md`landing on orange or blue`,
     ],
     answer: "B",
     explanation: md`"As likely as not" means exactly half of the sections. Half of 8 is 4, and 4 sections are blue.`,
     distractorNotes: {
-      A: md`Red is only 1 of the 8 sections, so landing on red is unlikely.`,
+      A: md`Orange is only 1 of the 8 sections, so landing on orange is unlikely.`,
       C: md`Green is 3 of the 8 sections. That's close to half, but it's less than half.`,
-      D: md`Red and blue together make 5 of the 8 sections, which is more than half.`,
+      D: md`Orange and blue together make 5 of the 8 sections, which is more than half.`,
     },
   },
   {
@@ -283,9 +282,21 @@ The spinner is spun once. Which event is as likely to happen as not?`,
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`A number line from 0 to 1 is divided into 8 equal parts. The probability of an event is located 5 parts to the right of 0. What is the probability of the event? Write your answer as a fraction or a decimal.`,
+    prompt: md`The point on the number line shows the probability of an event.
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line from 0 to 1, divided into 8 equal parts. A point is at the 5th tick mark to the right of 0.",
+  min: 0,
+  max: 1,
+  step: 0.125,
+  labelEvery: 1,
+  points: [{ at: 0.625 }],
+})}
+
+What is the probability of the event? Write your answer as a fraction or a decimal.`,
     answer: "5/8",
-    explanation: md`Each part is \(\tfrac18\) of the way from 0 to 1. Five parts is \(\tfrac58\), or 0.625. It's a little more than \(\tfrac12\), so the event is likely.`,
+    explanation: md`There are 8 equal parts from 0 to 1, so each part is \(\tfrac18\). The point is 5 parts to the right of 0. That is \(\tfrac58\), or 0.625. It's a little more than \(\tfrac12\), so the event is likely.`,
   },
   {
     id: "7.SP.5-16",
@@ -485,22 +496,24 @@ What is the relative frequency of cats? Write your answer as a fraction or a dec
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`The table shows the birds that visited a feeder in one morning.
+    prompt: md`The bar graph shows the birds that visited a feeder in one morning.
 
-| Bird | Frequency |
-|---|---|
-| Finch | 21 |
-| Cardinal | 12 |
-| Chickadee | 18 |
-| Blue jay | 9 |
+${fig({
+  kind: "bars",
+  alt: "A bar graph of the birds at a feeder. Finch: 21. Cardinal: 12. Chickadee: 18. Blue jay: 9.",
+  xLabel: "Bird",
+  yLabel: "Number of birds",
+  yStep: 3,
+  bars: [{ label: "Finch", value: 21 }, { label: "Cardinal", value: 12 }, { label: "Chickadee", value: 18 }, { label: "Blue jay", value: 9 }],
+})}
 
-Based on the table, how many of the next 400 birds to visit the feeder should be expected to be chickadees?`,
+Based on the graph, how many of the next 400 birds to visit the feeder should be expected to be chickadees?`,
     choices: [md`72 birds`, md`100 birds`, md`120 birds`, md`140 birds`],
     answer: "C",
     explanation: md`Total: \(21 + 12 + 18 + 9 = 60\) birds. The relative frequency of chickadees is \(\tfrac{18}{60} = 0.3\). Then \(0.3 \times 400 = 120\) birds.`,
     distractorNotes: {
       A: md`This uses 18% of 400. But 18 is out of **60** birds, not 100.`,
-      B: md`This splits 400 evenly among the 4 kinds of birds. The table shows that they don't all visit equally often.`,
+      B: md`This splits 400 evenly among the 4 kinds of birds. The graph shows that they don't all visit equally often.`,
       D: md`This is the prediction for **finches**: \(\tfrac{21}{60} \times 400\).`,
     },
   },

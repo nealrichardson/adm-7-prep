@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.NS.1: add and subtract rational numbers, additive inverses, distance. */
@@ -145,15 +146,22 @@ const ns1: Problem[] = [
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`Two points are on a number line.
+    prompt: md`Points P and Q are shown on the number line.
 
-- Point P is at \(\ng \tfrac{7}{2}\).
-- Point Q is at \(1\tfrac{3}{4}\).
+${fig({
+  kind: "numberLine",
+  alt: "A number line with 4 equal parts between each pair of whole numbers. Point P is 2 tick marks to the left of ⁻3. Point Q is 3 tick marks to the right of 1.",
+  min: -4,
+  max: 2,
+  step: 0.25,
+  labelEvery: 1,
+  points: [{ at: -3.5, label: "P" }, { at: 1.75, label: "Q" }],
+})}
 
 What is the distance, in units, between point P and point Q?`,
     unit: "units",
     answer: "5 1/4",
-    explanation: md`\(\lvert \ng \tfrac72 - 1\tfrac34 \rvert = \lvert \ng 3\tfrac24 - 1\tfrac34 \rvert = \lvert \ng 5\tfrac14 \rvert = 5\tfrac14\). You can also add the distances to 0, because the points are on opposite sides of 0: \(3\tfrac12 + 1\tfrac34 = 5\tfrac14\).`,
+    explanation: md`The tick marks are \(\tfrac14\) apart, so point P is at \(\ng 3\tfrac12\) and point Q is at \(1\tfrac34\). The distance is \(\lvert \ng 3\tfrac12 - 1\tfrac34 \rvert = \lvert \ng 3\tfrac24 - 1\tfrac34 \rvert = \lvert \ng 5\tfrac14 \rvert = 5\tfrac14\). You can also add the distances to 0, because the points are on opposite sides of 0: \(3\tfrac12 + 1\tfrac34 = 5\tfrac14\).`,
   },
   {
     id: "7.NS.1-11",
@@ -314,7 +322,17 @@ What is the new balance, in dollars?`,
 
 What is the location of point C?`,
     answer: "-0.5",
-    explanation: md`The distance from A to B is \(\lvert \ng 6.5 - 2.5 \rvert = 9\) units. Split 9 into 2 parts so that one is twice the other: 6 and 3. Point C is 6 units to the right of A: \(\ng 6.5 + 6 = \ng 0.5\). Check: C is \(2.5 - (\ng 0.5) = 3\) units from B. ✓`,
+    explanation: md`The distance from A to B is \(\lvert \ng 6.5 - 2.5 \rvert = 9\) units. Split 9 into 2 parts so that one is twice the other: 6 and 3. Point C is 6 units to the right of A: \(\ng 6.5 + 6 = \ng 0.5\). Check: C is \(2.5 - (\ng 0.5) = 3\) units from B. ✓
+
+${fig({
+  kind: "numberLine",
+  alt: "A number line with point A at ⁻6.5, point C at ⁻0.5, and point B at 2.5.",
+  min: -7,
+  max: 3,
+  step: 0.5,
+  labelEvery: 1,
+  points: [{ at: -6.5, label: "A" }, { at: -0.5, label: "C", color: 2 }, { at: 2.5, label: "B" }],
+})}`,
   },
 ];
 

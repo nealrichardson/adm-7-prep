@@ -1,4 +1,5 @@
 import type { Problem } from "../../engine/types";
+import { fig } from "../../visuals/figure";
 import { md } from "../helpers";
 
 /** NC.7.SP.7: probability models, and theoretical compared with experimental probability. */
@@ -81,7 +82,11 @@ What is the probability that the train arrives early?`,
     type: "mc",
     calculator: false,
     difficulty: 1,
-    prompt: md`A spinner has 5 equal sections. One section has a star. Mateo spins the spinner 60 times. It lands on the star 18 times. What is the ***experimental*** probability of landing on the star?`,
+    prompt: md`The spinner shown has 5 equal sections.
+
+${fig({ kind: "spinner", alt: "A spinner with 5 equal sections, labeled star, moon, sun, cloud, and tree.", sectors: [{ label: "Star" }, { label: "Moon" }, { label: "Sun" }, { label: "Cloud" }, { label: "Tree" }] })}
+
+Mateo spins the spinner 60 times. It lands on the star 18 times. What is the ***experimental*** probability of landing on the star?`,
     choices: [md`\(\tfrac15\)`, md`\(\tfrac{3}{10}\)`, md`\(\tfrac37\)`, md`\(\tfrac{7}{10}\)`],
     answer: "B",
     explanation: md`Experimental probability uses the results: 18 stars in 60 spins is \(\tfrac{18}{60} = \tfrac{3}{10}\).`,
@@ -97,13 +102,16 @@ What is the probability that the train arrives early?`,
     type: "numeric",
     calculator: false,
     difficulty: 1,
-    prompt: md`Imani recorded the kind of each bird that came to her feeder.
+    prompt: md`Imani recorded the kind of each bird that came to her feeder. The bar graph shows her results.
 
-| Bird | Frequency |
-|---|---|
-| Chickadee | 21 |
-| Cardinal | 12 |
-| Finch | 27 |
+${fig({
+  kind: "bars",
+  alt: "A bar graph of the birds at a feeder. Chickadee: 21. Cardinal: 12. Finch: 27.",
+  xLabel: "Bird",
+  yLabel: "Number of birds",
+  yStep: 3,
+  bars: [{ label: "Chickadee", value: 21 }, { label: "Cardinal", value: 12 }, { label: "Finch", value: 27 }],
+})}
 
 Based on her results, what is the probability that the next bird to come is a finch?`,
     answer: "9/20",
@@ -279,16 +287,17 @@ Which statement about the probability of landing on 5 or 6 is true?`,
     type: "numeric",
     calculator: false,
     difficulty: 2,
-    prompt: md`A spinner has 8 equal sections.
+    prompt: md`The spinner shown has 8 equal sections.
 
-- 3 of the sections are gold.
+${fig({ kind: "spinner", alt: "A spinner with 8 equal sections. In order, they are blue, orange, green, blue, green, orange, blue, and green.", sectors: [{ label: "Blue", color: 1 }, { label: "Orange", color: 2 }, { label: "Green", color: 3 }, { label: "Blue", color: 1 }, { label: "Green", color: 3 }, { label: "Orange", color: 2 }, { label: "Blue", color: 1 }, { label: "Green", color: 3 }] })}
+
 - The spinner is spun 120 times.
-- In 51 of the spins, it lands on gold.
+- In 51 of the spins, it lands on blue.
 
-How many ***more*** times did the spinner land on gold than the theoretical probability predicts?`,
+How many ***more*** times did the spinner land on blue than the theoretical probability predicts?`,
     unit: "times",
     answer: "6",
-    explanation: md`The theoretical probability of gold is \(\tfrac38\), so it predicts \(\tfrac38 \times 120 = 45\) golds. The spinner landed on gold 51 times: \(51 - 45 = 6\) more.`,
+    explanation: md`3 of the 8 sections are blue, so the theoretical probability of blue is \(\tfrac38\). It predicts \(\tfrac38 \times 120 = 45\) spins on blue. The spinner landed on blue 51 times: \(51 - 45 = 6\) more.`,
   },
   {
     id: "7.SP.7-16",
