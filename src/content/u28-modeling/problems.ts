@@ -282,10 +282,10 @@ Which function gives the height, \(h\), in feet, of the balloon \(m\) minutes af
   },
   {
     id: "8.F.4-18", standard: "NC.8.F.4", type: "numeric", calculator: true, difficulty: 2,
-    prompt: md`One afternoon, the temperature fell at a constant rate. At 2 p.m. it was 61.4°F. At 5 p.m. it was 50.9°F. What was the temperature, in degrees Fahrenheit, at noon?`,
+    prompt: md`From noon to 5 p.m. one day, the temperature fell at a constant rate. At 2 p.m. it was 61.4°F. At 5 p.m. it was 50.9°F. What was the temperature, in degrees Fahrenheit, at noon?`,
     unit: "°F",
     answer: "68.4",
-    explanation: md`Let \(x\) be the hours after noon. The temperature fell \(61.4 - 50.9 = 10.5\) degrees in 3 hours, which is \(10.5 \div 3 = 3.5\) degrees each hour. Noon is 2 hours before 2 p.m., so it was \(2 \times 3.5 = 7\) degrees warmer: \(61.4 + 7 = 68.4\).`,
+    explanation: md`The temperature fell \(61.4 - 50.9 = 10.5\) degrees in 3 hours, which is \(10.5 \div 3 = 3.5\) degrees each hour. Noon is 2 hours before 2 p.m., so it was \(2 \times 3.5 = 7\) degrees warmer: \(61.4 + 7 = 68.4\).`,
   },
   {
     id: "8.F.4-19", standard: "NC.8.F.4", type: "mc", calculator: false, difficulty: 2,
@@ -389,7 +389,7 @@ ${fig({
     id: "8.F.5-04", standard: "NC.8.F.5", type: "numeric", calculator: false, difficulty: 1,
     prompt: md`Elena biked from home to the library. She stayed for a while and then biked home. The graph shows her distance from home.
 
-${timeGraph({ x: [0, 60], y: [0, 6], step: [5, 1], labelEvery: [10, 1], xLabel: "Time (minutes)", yLabel: "Distance from home (miles)" }, [[0, 0], [15, 4], [40, 4], [60, 0]])}
+${timeGraph({ x: [0, 60], y: [0, 6], step: [5, 1], labelEvery: [10, 1], xLabel: "Time (minutes)", yLabel: "Distance from home (miles)" }, [[0, 0], [15, 3], [40, 3], [60, 0]])}
 
 For how many minutes was Elena at the library?`,
     unit: "minutes",
@@ -595,15 +595,15 @@ Which story ***best*** matches the graph?`,
   },
   {
     id: "8.F.5-16", standard: "NC.8.F.5", type: "mc", calculator: false, difficulty: 3,
-    prompt: md`Water is poured into an empty bottle at a constant rate until the bottle is full. The bottom of the bottle is a narrow cylinder, and the top is a wide cylinder.
+    prompt: md`Water is poured into an empty vase at a constant rate until the vase is full. The bottom of the vase is a narrow cylinder, and the top is a wide cylinder.
 
 ${fig({
-  kind: "geometry", size: 150, points: { A: [2, 0], B: [4, 0], C: [4, 4], D: [6, 4], E: [6, 8], F: [0, 8], G: [0, 4], H: [2, 4] },
+  kind: "geometry", size: 150, points: { A: [1.5, 0], B: [4.5, 0], C: [4.5, 4], D: [6, 4], E: [6, 8], F: [0, 8], G: [0, 4], H: [1.5, 4] },
   polygons: [{ points: ["A", "B", "C", "D", "E", "F", "G", "H"] }],
-  alt: "A side view of the bottle. The bottom half is 2 units wide and the top half is 6 units wide. Each half is 4 units tall.",
+  alt: "A side view of the vase. The bottom half is 3 units wide and the top half is 6 units wide. Each half is 4 units tall.",
 })}
 
-Which graph ***best*** shows the height of the water in the bottle?`,
+Which graph ***best*** shows the height of the water in the vase?`,
     choices: [
       heightGraph([[0, 0], [2, 4], [10, 8]]),
       heightGraph([[0, 0], [8, 4], [10, 8]]),
@@ -613,8 +613,8 @@ Which graph ***best*** shows the height of the water in the bottle?`,
     answer: "A",
     explanation: md`The narrow part holds less water for each inch of height, so the water level rises **quickly** there. In the wide part, the same amount of water spreads out, so the level rises **slowly**. Each part has the same width all the way up, so each piece of the graph is a straight line: steep first, then less steep.`,
     distractorNotes: {
-      B: md`This rises slowly and then quickly. That would fit a bottle that is wide at the bottom and narrow at the top.`,
-      C: md`This would fit a bottle that has the same width all the way up.`,
+      B: md`This rises slowly and then quickly. That would fit a vase that is wide at the bottom and narrow at the top.`,
+      C: md`This would fit a vase that has the same width all the way up.`,
       D: md`The level piece means the water stops rising for a while. The water keeps being poured in, so the height never stays the same.`,
     },
   },
