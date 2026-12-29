@@ -6,7 +6,7 @@ Companion to [PLAN.md](PLAN.md). This file records the design decisions and how 
 
 | Topic | Decision |
 |---|---|
-| Scope | The 37 standards listed in PLAN.md, plus review units for the 7 grade-7 standards the list leaves out: 7.RP.1–3, 7.NS.1–3 and 7.G.4. The list probably omits them because Advanced Math 6 already covers them, but they made up 40% of the released Grade 7 test. 8.G.5 (angle sums, parallel lines) stays out: it's a Math 8 standard that isn't part of Advanced Math 7. That makes 44 standards in all. |
+| Scope | The 40 standards listed in PLAN.md, plus review units for the 7 grade-7 standards the list leaves out: 7.RP.1–3, 7.NS.1–3 and 7.G.4. The list probably omits them because Advanced Math 6 already covers them, but they made up 40% of the released Grade 7 test. 8.G.5 (angle sums, parallel lines) stays out: it's a Math 8 standard that isn't part of Advanced Math 7. That makes 47 standards in all. |
 | Problems | Hybrid: 20 authored problems per standard (written by Claude, each one individually, and proofread by a separate agent), checked into the source, plus seeded random generators for topics that suit them, so practice never runs out. |
 | Units | 30 units grouped by topic and ordered so earlier units build skills for later ones. Every problem is still tagged with its exact NC code. |
 | Stack | Vite + TypeScript + Preact (about 3 KB) on a static site; GitHub Actions builds it and deploys to GitHub Pages. KaTeX renders math. Visuals are drawn by custom SVG components (no charting library). |
@@ -200,7 +200,7 @@ tests/                         # vitest
 ```
 
 ## Content quality checks
-Writing about 880 authored problems (44 standards × 20), and the generators, is the biggest and riskiest part of the work. Checks:
+Writing 960 authored problems (47 standards × 20, plus 20 more because Units 22 and 23 share 8.G.3), and the generators, is the biggest and riskiest part of the work. Checks:
 1. **Automated validator** (runs in CI and blocks deploy):
    - exactly 20 authored problems per standard; unique IDs;
    - every multiple-choice problem has 4 distinct choices and its answer is one of them;
