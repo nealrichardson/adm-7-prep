@@ -167,6 +167,11 @@ export function viewPanel(state: State, units: MapUnit[], view: MapView): { bubb
   return { bubble: view === "castle" ? castleBubble(state, false) : null, back };
 }
 
+/** Whether a view needs its own link to the mock exam, which is always open: its main button may go somewhere else, such as a waiting review quiz. */
+export function needsExamLink(bubble: Bubble | null): boolean {
+  return bubble?.button.to !== href("exam");
+}
+
 /** The tiles before and after one on the route, for its signposts. */
 export function neighbors({ tiles }: World, id: TileId): { before: Way | null; after: Way | null } {
   const at = ROUTE.findIndex((r) => r.id === id);

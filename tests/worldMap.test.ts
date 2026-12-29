@@ -15,6 +15,7 @@ import {
   TILE,
   tileHeroPoint,
   tileLayout,
+  needsExamLink,
   viewPanel,
 } from "../src/engine/worldMap";
 import { defaultState, type ExamRecord, type State, type UnitProgress } from "../src/storage/schema";
@@ -295,6 +296,20 @@ describe("viewPanel", () => {
     const done = finished();
     done.pendingReview = 16;
     expect(viewPanel(done, UNITS, "castle")).toMatchObject({ bubble: { eyebrow: "Every unit mastered!", button: { to: "#/review/16" } }, back: null });
+  });
+});
+
+describe("needsExamLink", () => {
+  it("keeps the exam within reach when a review quiz is waiting at the castle", () => {
+    const done = finished();
+    expect(needsExamLink(viewPanel(done, UNITS, "castle").bubble)).toBe(false); // the button goes there
+    done.pendingReview = 16; // as it is right after the last unit check
+    expect(needsExamLink(viewPanel(done, UNITS, "castle").bubble)).toBe(true);
+  });
+
+  it("is true in a region, where the button is for the unit", () => {
+    expect(needsExamLink(viewPanel(reached(8), UNITS, "D").bubble)).toBe(true);
+    expect(needsExamLink(null)).toBe(true);
   });
 });
 

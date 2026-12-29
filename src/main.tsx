@@ -85,7 +85,7 @@ function App() {
   } else if (section === "figures") {
     screen = <Figures />;
   } else if (view) {
-    screen = <MapScreen key={view} state={state} units={units} view={view} home={!section} />;
+    screen = <MapScreen key={view} state={state} units={units} view={view} />;
   } else if (section === "units") {
     screen = <Units state={state} units={units} />;
   } else if (section === "badges") {

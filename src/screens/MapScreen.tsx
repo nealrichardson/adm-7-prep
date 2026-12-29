@@ -6,7 +6,7 @@ import { News } from "../components/News";
 import { WorldMap } from "../components/WorldMap";
 import { PARTS, type Unit } from "../content/units";
 import { buildMap } from "../engine/map";
-import { buildWorld, CASTLE_NAME, neighbors, ROUTE, viewPanel, type MapView, type TileId } from "../engine/worldMap";
+import { buildWorld, CASTLE_NAME, needsExamLink, neighbors, ROUTE, viewPanel, type MapView, type TileId } from "../engine/worldMap";
 import { href } from "../router";
 import type { State } from "../storage/schema";
 import "../styles/map.css";
@@ -22,10 +22,10 @@ function zoomFrom(last: MapView | null, view: MapView): { class: string; origin?
 }
 
 /**
- * The map: a region or the castle close up, or the whole world. On the home
- * screen (`home`) it's wherever the hero is, with links to everything else below.
+ * The map: a region or the castle close up, or the whole world. Where the hero is,
+ * as on the home screen, there are links to everything else below.
  */
-export function MapScreen({ state, units, view, home }: { state: State; units: Unit[]; view: MapView; home: boolean }) {
+export function MapScreen({ state, units, view }: { state: State; units: Unit[]; view: MapView }) {
   const [zoom] = useState(() => zoomFrom(showing, view));
   useEffect(() => {
     showing = view;
@@ -109,7 +109,7 @@ export function MapScreen({ state, units, view, home }: { state: State; units: U
         </div>
       </div>
 
-      {home && <Below state={state} units={units} atCastle={view === "castle"} exam={world.castle.status} />}
+      {!back && <Below state={state} units={units} examLink={needsExamLink(bubble)} exam={world.castle.status} />}
     </main>
   );
 }
@@ -123,7 +123,7 @@ function Face({ land }: { land: TileId }) {
   );
 }
 
-function Below({ state, units, atCastle, exam }: { state: State; units: Unit[]; atCastle: boolean; exam: string }) {
+function Below({ state, units, examLink, exam }: { state: State; units: Unit[]; examLink: boolean; exam: string }) {
   const finishedAny = units.some((u) => ["mastered", "review"].includes(state.units[u.id]?.status ?? ""));
   return (
     <>
@@ -133,7 +133,7 @@ function Below({ state, units, atCastle, exam }: { state: State; units: Unit[]; 
           <strong>📚 All units</strong>
           <span class="muted">Every lesson, quiz and check</span>
         </a>
-        {!atCastle && (
+        {examLink && (
           <a class="card" href={href("exam")}>
             <strong>🏰 {CASTLE_NAME}: practice exam</strong>
             <span class="muted">{exam === "Mock exam" ? "Try the whole test, any time" : exam}</span>
