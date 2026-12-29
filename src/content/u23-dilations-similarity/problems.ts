@@ -121,7 +121,7 @@ What is the scale factor of the dilation?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`Segment AB is 12 units long and does not pass through the origin. It is dilated with respect to the origin by a scale factor of \(\tfrac{3}{4}\). Which statement about segment A′B′ is true?`,
+    prompt: md`Segment AB is 12 units long. The line through points A and B does ***not*** pass through the origin. The segment is dilated with respect to the origin by a scale factor of \(\tfrac{3}{4}\). Which statement about segment A′B′ is true?`,
     choices: [
       md`It is 16 units long and parallel to segment AB.`,
       md`It is 16 units long and ***not*** parallel to segment AB.`,
