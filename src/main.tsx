@@ -1,8 +1,9 @@
 import { render } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import "katex/dist/katex.min.css";
 import "./styles/app.css";
 import { useAppState, update } from "./storage/store";
+import type { State } from "./storage/schema";
 import { useRoute } from "./router";
 import { visibleUnits, findUnit } from "./app";
 import { ensureUnits } from "./engine/progress";
@@ -30,6 +31,7 @@ import type { StandardCode } from "./engine/types";
 function App() {
   const state = useAppState();
   const route = useRoute();
+  const [checkStart, setCheckStart] = useState<State | null>(null);
   const units = visibleUnits(state);
   const unitKey = units.map((u) => u.id).join(",");
 
@@ -67,7 +69,7 @@ function App() {
     else if (sub === "practice") {
       const focus = (route.query.get("focus") ?? "").split(",").filter((s) => unit.standards.includes(s as StandardCode)) as StandardCode[];
       screen = <Practice key={`${unit.id}-${focus.join()}`} state={state} unit={unit} focus={focus} />;
-    } else if (sub === "check") screen = <UnitCheck key={`check-${unit.id}`} state={state} unit={unit} units={units} />;
+    } else if (sub === "check") screen = <UnitCheck key={`check-${unit.id}`} state={state} unit={unit} units={units} setCheckStart={setCheckStart} />;
     else screen = <UnitPage state={state} unit={unit} units={units} />;
   } else if (section === "review") {
     screen = <Review key={id ?? "mixed"} state={state} units={units} justFinished={id ? Number(id) : null} />;
@@ -89,7 +91,7 @@ function App() {
 
   return (
     <>
-      <Header state={state} />
+      <Header state={state} checkStart={checkStart} />
       {screen}
     </>
   );

@@ -17,12 +17,27 @@ import { href } from "../router";
 import { nextStep } from "./Home";
 import type { StandardCode } from "../engine/types";
 
-export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
+export function UnitCheck({
+  state,
+  unit,
+  units,
+  setCheckStart,
+}: {
+  state: State;
+  unit: Unit;
+  units: Unit[];
+  /** Tells the header to hold its numbers while questions are being answered (null: show live ones). */
+  setCheckStart: (s: State | null) => void;
+}) {
   const [problems] = useState(() => pickCheck(getState(), unit, makeRng(randomSeed())));
   const [startState] = useState(getState);
   const [done, setDone] = useState<{ results: QuizResult[]; passed: boolean; nextUnit: number | null } | null>(null);
   useEffect(() => {
     if (done) focusTitle();
+  }, [done]);
+  useEffect(() => {
+    setCheckStart(done ? null : startState);
+    return () => setCheckStart(null);
   }, [done]);
   const up = state.units[unit.id];
   const access = checkAccess(up, unit);

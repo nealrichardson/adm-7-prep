@@ -1,16 +1,11 @@
-import { displayStreak, xpToday } from "../engine/progress";
+import { headerStats } from "../engine/headerStats";
 import { localDay } from "../engine/dates";
 import type { State } from "../storage/schema";
 import { href } from "../router";
 
-export function Header({ state }: { state: State }) {
-  const today = localDay();
-  const streak = displayStreak(state, today);
-  const xp = xpToday(state, today);
-  const goal = state.settings.dailyGoal;
-  const pct = Math.min(100, Math.round((xp / goal) * 100));
-  const goalMet = xp >= goal;
-  const newBadges = state.news.badges.length;
+/** `checkStart` is the state from when the unit check on screen started, if there is one. */
+export function Header({ state, checkStart }: { state: State; checkStart: State | null }) {
+  const { streak, xp, goal, percent, goalMet, newBadges } = headerStats(state, checkStart, localDay());
   return (
     <header class="topbar">
       <a class="brand" href={href()}>
@@ -25,7 +20,7 @@ export function Header({ state }: { state: State }) {
         </span>
         <span class="xpgoal" title={`${xp} of ${goal} XP today`}>
           <span class="xpbar" aria-hidden="true">
-            <span class={`xpfill ${goalMet ? "met" : ""}`} style={{ width: `${pct}%` }} />
+            <span class={`xpfill ${goalMet ? "met" : ""}`} style={{ width: `${percent}%` }} />
           </span>
           <span class="xptext">
             {xp}/{goal} XP<span class="sr-only"> today</span>
