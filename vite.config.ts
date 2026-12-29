@@ -8,5 +8,7 @@ export default defineConfig({
   plugins: [preact()],
   test: {
     include: ["tests/**/*.test.ts"],
+    // Generator tests check many seeds each, and GitHub's runners are about 3 times slower than a laptop.
+    testTimeout: 30_000,
   },
 });
