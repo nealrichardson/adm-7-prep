@@ -18,16 +18,16 @@ A **transformation** moves a figure. The new figure is called the **image**. We 
 
 A **translation** slides a figure. Every point moves the same distance in the same direction. The figure doesn't turn or flip.
 
-${pair("triangle", "ABC", [[-7, 2], [-4, 2], [-7, 6]], [[1, -3], [4, -3], [1, 1]])}
+${pair("triangle", "ABC", [[-7, 2], [-4, 2], [-7, 5]], [[2, -5], [5, -5], [2, -2]])}
 
-Here every corner moves **8 units right and 5 units down**. Follow \(A\):
+Here every corner moves **9 units right and 7 units down**. Follow \(A\):
 
-- Right adds to \(x\): \(\ng 7 + 8 = 1\).
-- Down subtracts from \(y\): \(2 - 5 = \ng 3\).
+- Right adds to \(x\): \(\ng 7 + 9 = 2\).
+- Down subtracts from \(y\): \(2 - 7 = \ng 5\).
 
-So \(A(\ng 7, 2)\) moves to \(A'(1, \ng 3)\). You can write the whole slide as one **rule**:
+So \(A(\ng 7, 2)\) moves to \(A'(2, \ng 5)\). You can write the whole slide as one **rule**:
 
-\[(x, y) \to (x + 8, y - 5)\]
+\[(x, y) \to (x + 9, y - 7)\]
 
 | Move | What changes |
 |---|---|
@@ -111,7 +111,7 @@ ${fig({
   paths: [
     { points: [[0, 0], [6, 3]] },
     { points: [[0, 0], [-3, 6]], color: 2, dashed: true },
-    { points: [30, 40, 50, 60, 70, 80, 90, 100, 110, 113].map((d) => [4 * Math.cos((d * Math.PI) / 180), 4 * Math.sin((d * Math.PI) / 180)] as const), smooth: true, arrows: "end", color: 3 },
+    { points: [30, 40, 50, 60, 70, 80, 90, 100, 110, 113].map((d) => [5 * Math.cos((d * Math.PI) / 180), 5 * Math.sin((d * Math.PI) / 180)] as const), smooth: true, arrows: "end", color: 3 },
   ],
 })}
 
@@ -129,7 +129,7 @@ For a **90°** turn, switch the two numbers, then change one sign. For a **180°
 
 **270° turns.** A full turn is 360°. So 270° clockwise ends in the same place as 90° counterclockwise. And 270° counterclockwise ends in the same place as 90° clockwise.
 
-**What never changes.** Translations, reflections and rotations are called **rigid motions**. They keep every side length and every angle the same. Parallel lines stay parallel, and the distance between them stays the same. Only the position changes.
+**What never changes.** Translations, reflections and rotations are called **rigid motions**. They keep every side length and every angle the same. Parallel lines stay parallel, and the distance between them stays the same. The only things that can change are where the figure is and which way it faces.
 `,
     check: {
       type: "mc",

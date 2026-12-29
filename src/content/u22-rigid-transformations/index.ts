@@ -3,4 +3,4 @@ import { generators } from "./generators";
 import { cards } from "./lesson";
 import { problems } from "./problems";
 
-export const unit22: UnitContent = { cards, problems, generators, reviewed: false };
+export const unit22: UnitContent = { cards, problems, generators, reviewed: true };

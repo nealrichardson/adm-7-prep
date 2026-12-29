@@ -140,6 +140,16 @@ describe("unit 22 generators", () => {
     expect(answers.size).toBe(6);
   });
 
+  it.each(generators.map((g) => [g.id, g] as const))("%s writes 1 unit, not 1 units", (_, g) => {
+    let singular = 0;
+    each(g, (p, seed) => {
+      const text = [p.prompt, ...(p.choices ?? []), p.explanation, ...Object.values(p.distractorNotes ?? {})].join("\n");
+      expect(text, `seed ${seed}`).not.toMatch(/\b1 units\b/);
+      if (/\b1 unit\b/.test(text)) singular++;
+    });
+    if (g === nameTheMove || g === translatePoint) expect(singular).toBeGreaterThan(0);
+  });
+
   it("matching-parts: matches letters by position", () => {
     const forms = new Set<string>();
     each(matchingParts, (p, seed) => {

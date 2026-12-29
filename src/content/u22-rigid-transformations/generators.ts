@@ -22,8 +22,11 @@ function point(rng: Rng, max = 9): XY {
   return [x * rng.pick([1, -1]), y * rng.pick([1, -1])];
 }
 
-const slideWords = (dx: number, dy: number) =>
-  `${Math.abs(dx)} unit${Math.abs(dx) === 1 ? "" : "s"} ${dx < 0 ? "left" : "right"} and ${Math.abs(dy)} unit${Math.abs(dy) === 1 ? "" : "s"} ${dy < 0 ? "down" : "up"}`;
+/** "1 unit" or "4 units", whichever way n points. */
+const units = (n: number) => `${Math.abs(n)} unit${Math.abs(n) === 1 ? "" : "s"}`;
+const across = (dx: number) => `${units(dx)} ${dx < 0 ? "left" : "right"}`;
+const upDown = (dy: number) => `${units(dy)} ${dy < 0 ? "down" : "up"}`;
+const slideWords = (dx: number, dy: number) => `${across(dx)} and ${upDown(dy)}`;
 const plus = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
 
 /** Slide a point, or undo a slide. DOK 1 or 2. */
@@ -241,7 +244,7 @@ export const nameTheMove: Generator = {
     const after = before.map((p): XY => (slides ? [p[0] + shift[0], p[1] + shift[1]] : move.f(p)));
     const [a2, b2] = [after[0]!, after[1]!];
     const [dx, dy] = [a2[0] - a[0], a2[1] - a[1]];
-    const parts = [dx && `${Math.abs(dx)} units ${dx < 0 ? "left" : "right"}`, dy && `${Math.abs(dy)} units ${dy < 0 ? "down" : "up"}`];
+    const parts = [dx && across(dx), dy && upDown(dy)];
     const slideText = `translation ${parts.filter(Boolean).join(" and ")}`;
     /** A wrong move can still get one corner right, so the note uses a corner it gets wrong. */
     const miss = (f: (p: XY) => XY, moreWords = ""): string => {
@@ -256,7 +259,7 @@ export const nameTheMove: Generator = {
           ...others.slice(0, 2).map(wrongMove),
           {
             text: slideText,
-note: miss(([x, y]) => [x + dx, y + dy], " A translation can't turn or flip a figure."),
+            note: miss(([x, y]) => [x + dx, y + dy], " A translation can't turn or flip a figure."),
           },
         ];
     const see = md`\(${at("", a)} \to ${at("", a2)}\) and \(${at("", b)} \to ${at("", b2)}\)`;

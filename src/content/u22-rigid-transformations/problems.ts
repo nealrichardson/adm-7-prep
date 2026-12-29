@@ -123,21 +123,21 @@ Which point is the image of \(R\) after a 90° clockwise rotation about the orig
     difficulty: 2,
     prompt: md`Triangle DEF was translated to form triangle D′E′F′.
 
-${pair("triangle", "DEF", [[-6, 3], [-3, 3], [-6, 6]], [[1, -2], [4, -2], [1, 1]])}
+${pair("triangle", "DEF", [[-5, 3], [-2, 6], [-5, 6]], [[2, -5], [5, -2], [2, -2]])}
 
 Which rule describes the translation?`,
     choices: [
-      md`\((x, y) \to (x - 7, y + 5)\)`,
-      md`\((x, y) \to (x - 5, y + 7)\)`,
-      md`\((x, y) \to (x + 7, y - 5)\)`,
-      md`\((x, y) \to (x + 7, y + 5)\)`,
+      md`\((x, y) \to (x - 7, y + 8)\)`,
+      md`\((x, y) \to (x - 8, y + 7)\)`,
+      md`\((x, y) \to (x + 7, y - 8)\)`,
+      md`\((x, y) \to (x + 7, y + 8)\)`,
     ],
     answer: "C",
-    explanation: md`Follow one corner. \(D(\ng 6, 3)\) moves to \(D'(1, \ng 2)\). From \(\ng 6\) to 1 is 7 to the right, so add 7 to \(x\). From 3 to \(\ng 2\) is 5 down, so subtract 5 from \(y\).`,
+    explanation: md`Follow one corner. \(D(\ng 5, 3)\) moves to \(D'(2, \ng 5)\). From \(\ng 5\) to 2 is 7 to the right, so add 7 to \(x\). From 3 to \(\ng 5\) is 8 down, so subtract 8 from \(y\).`,
     distractorNotes: {
       A: md`This goes from the image back to the original triangle.`,
       B: md`This switches the two distances and moves the wrong way.`,
-      D: md`The triangle moved **down**, so 5 is subtracted from \(y\).`,
+      D: md`The triangle moved **down**, so 8 is subtracted from \(y\).`,
     },
   },
   {
