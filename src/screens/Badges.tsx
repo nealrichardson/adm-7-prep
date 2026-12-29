@@ -43,6 +43,9 @@ export function Badges({ state, units }: { state: State; units: Unit[] }) {
         <h2>
           🔥 {displayStreak(state, localDay())}-day streak · ❄️ {freezes} of {MAX_FREEZES} streak freezes
         </h2>
+        <p>
+          ⭐ <strong>{state.xp.total.toLocaleString("en-US")} XP</strong> earned in all
+        </p>
         {news.freeze && <p class="banner">❄️ {news.freeze}</p>}
         <p class="muted">
           Every {FREEZE_EVERY} days of your streak earns a freeze, and you can hold {MAX_FREEZES}. If you miss a day, a freeze is used

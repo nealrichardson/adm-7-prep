@@ -1,6 +1,6 @@
 import type { Unit } from "../content/units";
 import { PARTS, shortCode } from "../content/units";
-import { checkAccess, lessonsPassed, lessonUnitStep } from "../engine/lessons";
+import { lessonsPassed, lessonUnitStep } from "../engine/lessons";
 import { activeExam } from "../engine/exam";
 import type { State, UnitStatus } from "../storage/schema";
 import { News } from "../components/News";
@@ -67,11 +67,6 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
           <a class="btn primary big" href={step.to}>
             {step.label}
           </a>
-        )}
-        {!pending && checkAccess(state.units[current.id], current) === "testOut" && (
-          <p class="test-out">
-            Already know this? <a href={href("unit", current.id, "check")}>Test out</a>
-          </p>
         )}
       </section>
 

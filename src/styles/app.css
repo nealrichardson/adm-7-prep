@@ -349,10 +349,6 @@ h3 {
   color: var(--bad);
 }
 
-.test-out {
-  margin: 12px 0 0;
-}
-
 .mixed-review {
   display: flex;
   flex-direction: column;
