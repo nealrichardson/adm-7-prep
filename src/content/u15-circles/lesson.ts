@@ -136,12 +136,12 @@ The curved edge is half the circumference: \(3.14 \times 10 \div 2 = 15.7\) inch
 
 **When you don't know the angle.** Use the area to find the fraction.
 
-> A circle has a radius of 10 m. A slice of it has an area of 62.8 square meters. How long is the slice's curved edge?
+> A circle has a radius of 10 m. A slice of it has an area of 125.6 square meters. How long is the slice's curved edge?
 
 1. Whole area: \(3.14 \times 10^2 = 314\) square meters.
-2. Fraction: \(62.8 \div 314 = 0.2\).
+2. Fraction: \(125.6 \div 314 = 0.4\).
 3. Whole circumference: \(2 \times 3.14 \times 10 = 62.8\) meters.
-4. Curved edge: \(0.2 \times 62.8 = 12.56\) meters.
+4. Curved edge: \(0.4 \times 62.8 = 25.12\) meters.
 `,
     check: {
       type: "mc",

@@ -117,6 +117,8 @@ describe("unit 15 generators", () => {
     each(partOfCircle, (p) => {
       const r = Number(/radius of the circle is (\d+)/.exec(p.prompt)![1]);
       const deg = /Half of the circle/.test(p.prompt) ? 180 : Number(/shaded slice is (\d+)°/.exec(p.prompt)![1]);
+      // The givens need a sentence before them, not a bare list.
+      expect(p.prompt).toMatch(/^Use the information below about the circle shown\.\n\n- /);
       const area = /area of the shaded part/.test(p.prompt);
       expect(area).toBe(!/curved edge/.test(p.prompt));
       const n = (deg / 360) * (area ? r * r : 2 * r);

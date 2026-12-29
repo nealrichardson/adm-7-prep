@@ -241,7 +241,9 @@ export const partOfCircle: Generator = {
       : md`- The radius of the circle is ${r} ${unit}.
 - The angle of the shaded slice is ${deg}°.`;
     const alt = `A circle with a radius labeled ${r} ${ABBR[unit]}. ${half ? "Half of the circle is shaded." : `A slice with a ${deg}° angle at the center is shaded.`}`;
-    const intro = md`${given}
+    const intro = md`Use the information below about the circle shown.
+
+${given}
 
 ${sliceFigure({ deg, radius: `${r} ${ABBR[unit]}`, alt })}
 
