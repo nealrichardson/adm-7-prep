@@ -1,4 +1,4 @@
-import { Canvas, DIRS, FILL, FONT, GRID, INK, STROKE, fmt, isMultiple, labelStep, textWidth, ticks } from "./canvas";
+import { Canvas, DIRS, FILL, FONT, GRID, GRID_DARK, INK, STROKE, fmt, isMultiple, labelStep, textWidth, ticks } from "./canvas";
 import type { PlaneSpec, XY } from "./types";
 
 /** The part of the line through a and b that is inside the box (from a on, for a ray), or null. */
@@ -42,8 +42,9 @@ export function drawPlane(s: PlaneSpec): Canvas {
   const [tx, ty] = [ticks(x0, x1, sx), ticks(y0, y1, sy)];
   if (sx * ux < 5 || sy * uy < 5) throw new Error("the grid lines are too close; use a bigger step");
 
-  for (const x of tx) c.line([X(x), 0], [X(x), H], { color: GRID, width: 1 });
-  for (const y of ty) c.line([0, Y(y)], [W, Y(y)], { color: GRID, width: 1 });
+  const grid = { color: s.noAxes ? GRID_DARK : GRID, width: 1 };
+  for (const x of tx) c.line([X(x), 0], [X(x), H], grid);
+  for (const y of ty) c.line([0, Y(y)], [W, Y(y)], grid);
 
   // Shapes go under the axes' numbers; points and lines go on top.
   for (const p of s.polygons ?? []) {

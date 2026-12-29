@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList, type QuizResult } from "../components/Quiz";
@@ -36,10 +37,15 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
   const up = state.units[unit.id];
   const access = checkAccess(up, unit);
   const wasMastered = up?.status === "mastered";
+  const over = index >= PRACTICE_LENGTH;
+  useEffect(() => {
+    if (over) focusTitle();
+  }, [over]);
 
   if ((up?.status ?? "locked") === "locked") {
     return (
       <main class="screen">
+        <h1>Unit {unit.id} quiz</h1>
         <p>This unit is locked. <a href={href("unit", unit.id)}>Back to the unit</a></p>
       </main>
     );
@@ -48,6 +54,7 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
   if (!quiz && focus.length === 0) {
     return (
       <main class="screen">
+        <h1>Unit {unit.id} quiz</h1>
         <p>The quiz covers lessons you've worked on, so start one first.</p>
         <a class="btn primary" href={nextStep(state, unit).to}>
           {nextStep(state, unit).label}
@@ -67,15 +74,15 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
 
   const right = results.filter((r) => r.correct).length;
 
-  if (index >= PRACTICE_LENGTH) {
+  if (over) {
     const message = practiceMessage(right, PRACTICE_LENGTH);
     return (
       <main class="screen">
         <section class={`card result ${right >= 7 ? "pass" : ""}`}>
-          <div class="big-score">
+          <div class="big-score" id="score">
             {right}/{PRACTICE_LENGTH}
           </div>
-          <h1>{message.title}</h1>
+          <h1 aria-describedby="score">{message.title}</h1>
           <p>{message.body}</p>
           {startStatus.current === "review" && wasMastered && <p class="banner good">✓ Unit {unit.id} is mastered again!</p>}
           {access === "ready" && (
@@ -117,6 +124,9 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
 
   return (
     <main class="screen practice">
+      <h1 class="sr-only">
+        Unit {unit.id} {quiz ? "quiz" : "practice"}
+      </h1>
       <div class="practice-head">
         <a class="back" href={href("unit", unit.id)}>
           ← Unit {unit.id}
@@ -127,8 +137,11 @@ export function Practice({ state, unit, focus }: { state: State; unit: Unit; foc
       {focus.length > 0 && <p class="banner">Focused practice: {focus.map(shortCode).join(", ")}</p>}
       <section class="card">
         <div class="eyebrow">
-          {shortCode(problem.standard)} · {"★".repeat(problem.difficulty)}
-          {"☆".repeat(3 - problem.difficulty)}
+          {shortCode(problem.standard)} ·{" "}
+          <span role="img" aria-label={`Difficulty ${problem.difficulty} of 3`}>
+            {"★".repeat(problem.difficulty)}
+            {"☆".repeat(3 - problem.difficulty)}
+          </span>
         </div>
         <ProblemView
           key={`${index}-${problem.id}`}

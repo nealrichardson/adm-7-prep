@@ -2,8 +2,10 @@
   --bg: #f6f7fb;
   --card: #ffffff;
   --ink: #1d2140;
-  --muted: #646a86;
+  --muted: #5d6380;
   --line: #e3e6f0;
+  /* Outlines of things you can press or type in: 3:1 on every background. */
+  --control: #8086a3;
   --primary: #4f46e5;
   --primary-ink: #ffffff;
   --primary-soft: #eef0ff;
@@ -13,7 +15,7 @@
   --bad-soft: #fff1e8;
   --warn: #a16207;
   --warn-soft: #fef8e1;
-  --flame: #f97316;
+  --flame: #c2410c;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(20 24 60 / 6%), 0 4px 14px rgb(20 24 60 / 5%);
   color-scheme: light;
@@ -26,6 +28,37 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  /* Keeps what's focused or scrolled to clear of the top bar. */
+  scroll-padding-top: 64px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 body {
@@ -68,13 +101,16 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 2px 8px 2px 16px;
   background: rgb(255 255 255 / 92%);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 800;
   color: var(--ink);
   text-decoration: none;
@@ -84,27 +120,33 @@ h3 {
 .stats {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .streak {
+  margin-right: 6px;
   color: var(--muted);
+}
+
+.streak:not(.on) .flame {
   filter: grayscale(1);
   opacity: 0.7;
 }
 
 .streak.on {
   color: var(--flame);
-  filter: none;
-  opacity: 1;
 }
 
 .xpgoal {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.xptext {
+  white-space: nowrap;
 }
 
 .xpbar {
@@ -126,8 +168,17 @@ h3 {
   background: var(--good);
 }
 
-.iconlink {
+.iconlink,
+.badgelink {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   text-decoration: none;
+}
+
+.iconlink {
   color: var(--muted);
   font-size: 1.2rem;
 }
@@ -164,8 +215,10 @@ h3 {
 }
 
 .back {
-  display: inline-block;
-  margin: 4px 0 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -6px 0 0;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
@@ -188,7 +241,7 @@ h3 {
   gap: 6px;
   padding: 10px 18px;
   border-radius: 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   background: var(--card);
   color: var(--ink);
   font: inherit;
@@ -208,10 +261,6 @@ h3 {
   transform: translateY(1px);
 }
 
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 
 .btn.primary {
   background: var(--primary);
@@ -226,7 +275,16 @@ h3 {
 
 .btn.danger {
   color: var(--bad);
-  border-color: var(--bad-soft);
+  border-color: var(--bad);
+}
+
+.btn:disabled,
+.btn.primary:disabled {
+  border-color: var(--line);
+  background: var(--line);
+  box-shadow: none;
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 .btn.wide {
@@ -268,7 +326,7 @@ h3 {
   font-size: 1.1rem;
   width: 10em;
   padding: 9px 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   border-radius: 12px;
 }
 
@@ -323,7 +381,10 @@ h3 {
 }
 
 .unit-row.locked {
-  opacity: 0.65;
+  border-color: var(--line);
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
 }
 
 .unit-num {
@@ -428,7 +489,14 @@ h3 {
   border-radius: 99px;
   background: var(--line);
   overflow: hidden;
-  margin-top: 4px;
+  flex: 1;
+}
+
+.mastery-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
 }
 
 .mastery-fill {
@@ -442,8 +510,10 @@ h3 {
   padding-left: 1.3em;
 }
 
-.lesson-list li {
-  margin: 4px 0;
+.lesson-list li > a,
+.lesson-list li > .muted:first-child {
+  display: inline-block;
+  padding: 10px 0;
 }
 
 .meter {
@@ -456,7 +526,7 @@ h3 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   background: var(--card);
 }
 
@@ -469,21 +539,31 @@ h3 {
 .progress-dots {
   display: flex;
   gap: 6px;
-  margin: 6px 0;
+  margin: -8px 0;
 }
 
+/* A thin bar in a link tall enough to tap. */
 .pdot {
   flex: 1;
+  display: grid;
+  align-items: center;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.pdot::before {
+  content: "";
   height: 6px;
   border-radius: 99px;
-  background: var(--line);
+  background: var(--control);
 }
 
-.pdot.done {
-  background: #a5b4fc;
+.pdot.done::before {
+  background: var(--good);
 }
 
-.pdot.on {
+.pdot.on::before {
+  height: 10px;
   background: var(--primary);
 }
 
@@ -582,7 +662,7 @@ h3 {
   text-align: left;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   background: var(--card);
   font: inherit;
   color: inherit;
@@ -590,7 +670,7 @@ h3 {
 }
 
 .choice:hover:not(:disabled) {
-  border-color: #a5b4fc;
+  border-color: var(--primary);
 }
 
 .choice .letter {
@@ -635,8 +715,22 @@ h3 {
   color: #fff;
 }
 
+.choice .mark {
+  margin-left: auto;
+  font-weight: 800;
+}
+
+.choice.right .mark {
+  color: var(--good);
+}
+
+.choice.wrong .mark {
+  color: var(--bad);
+}
+
 .choice.dim {
-  opacity: 0.55;
+  border-color: var(--line);
+  color: var(--muted);
 }
 
 .choice:disabled {
@@ -658,7 +752,7 @@ h3 {
   /* Room for the 10 characters of the test's answer grid, plus padding, border and cursor. */
   width: calc(10 * (1ch + 0.08em) + 34px);
   padding: 10px 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   border-radius: 12px;
 }
 
@@ -669,7 +763,6 @@ h3 {
 }
 
 .numeric input:focus {
-  outline: none;
   border-color: var(--primary);
 }
 
@@ -756,6 +849,7 @@ h3 {
 }
 
 .explanation summary {
+  padding: 10px 0;
   cursor: pointer;
   font-weight: 700;
 }
@@ -833,7 +927,7 @@ h3 {
   border-radius: 12px;
   box-shadow: var(--shadow);
   margin: 8px 0;
-  padding: 10px 14px;
+  padding: 0 14px;
   border-left: 5px solid var(--good);
 }
 
@@ -842,6 +936,7 @@ h3 {
 }
 
 .result-list summary {
+  padding: 10px 0;
   cursor: pointer;
 }
 
@@ -874,19 +969,36 @@ h3 {
 .setting select,
 .setting input[type="checkbox"] {
   font: inherit;
-  transform-origin: right;
+}
+
+.setting select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 2px solid var(--control);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
 }
 
 .setting input[type="checkbox"] {
   width: 22px;
   height: 22px;
+  accent-color: var(--primary);
 }
 
 @media (max-width: 480px) {
   :root {
     font-size: 16px;
   }
-  .xptext {
+  .topbar {
+    gap: 4px;
+    padding: 2px 2px 2px 12px;
+  }
+  .stats {
+    gap: 4px;
+  }
+  /* The numbers say more than the bar, and there isn't room for both. */
+  .xpbar {
     display: none;
   }
   .card {
@@ -936,7 +1048,8 @@ h3 {
 
 .report .link,
 .resume .link {
-  padding: 4px 0;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   font: inherit;
@@ -951,7 +1064,7 @@ h3 {
   width: 100%;
   margin: 6px 0 10px;
   padding: 8px 10px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control);
   border-radius: 10px;
   font: inherit;
   color: inherit;
@@ -1005,21 +1118,19 @@ h3 {
 
 .badgelink {
   position: relative;
-  margin-right: 4px;
   font-size: 1.1rem;
-  text-decoration: none;
 }
 
 .badgelink .count {
   position: absolute;
-  top: -7px;
-  right: -11px;
+  top: 1px;
+  right: 0;
   min-width: 17px;
   padding: 0 4px;
   border-radius: 99px;
   background: var(--bad);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 17px;
   text-align: center;
 }
@@ -1048,6 +1159,7 @@ h3 {
 }
 
 .badge-icon {
+  flex: none;
   font-size: 1.7rem;
   line-height: 1.2;
 }
@@ -1081,5 +1193,20 @@ h3 {
   .md th,
   .md td {
     padding: 5px 7px;
+  }
+}
+
+/* The unit list has room for two columns. Other screens stay narrow, to keep lines easy to read. */
+@media (min-width: 1000px) {
+  .home {
+    max-width: 1000px;
+  }
+  .home .unit-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+  .home .unit-row {
+    height: calc(100% - 16px);
   }
 }

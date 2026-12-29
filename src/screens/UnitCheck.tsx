@@ -1,6 +1,7 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { shortCode } from "../content/units";
+import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
 import { checkAccess } from "../engine/lessons";
@@ -17,6 +18,9 @@ import type { StandardCode } from "../engine/types";
 export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; units: Unit[] }) {
   const [problems] = useState(() => pickCheck(getState(), unit, makeRng(randomSeed())));
   const [done, setDone] = useState<{ results: QuizResult[]; passed: boolean; nextUnit: number | null } | null>(null);
+  useEffect(() => {
+    if (done) focusTitle();
+  }, [done]);
   const up = state.units[unit.id];
   const access = checkAccess(up, unit);
 
@@ -26,6 +30,7 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
         <a class="back" href={href("unit", unit.id)}>
           ← Unit {unit.id}
         </a>
+        <h1>Unit {unit.id} check</h1>
         <p>The unit check is still locked. Keep going!</p>
         <a class="btn primary" href={nextStep(state, unit).to}>
           {nextStep(state, unit).label}
@@ -75,12 +80,12 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
   return (
     <main class="screen">
       <section class={`card result ${done.passed ? "pass" : "fail"}`}>
-        <div class="big-score">
+        <div class="big-score" id="score">
           {score}/10
         </div>
         {done.passed ? (
           <>
-            <h1>🎉 Unit {unit.id} mastered!</h1>
+            <h1 aria-describedby="score">🎉 Unit {unit.id} mastered!</h1>
             <p>+{XP.checkPassed} XP bonus. Next, a quick mixed review to lock it in.</p>
             <a class="btn primary big" href={href("review", unit.id)}>
               Take the review quiz
@@ -89,7 +94,7 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
           </>
         ) : access === "testOut" ? (
           <>
-            <h1>Not yet, and that's OK</h1>
+            <h1 aria-describedby="score">Not yet, and that's OK</h1>
             <p>
               You need {CHECK_PASS}/10 to test out. The lessons will help with what you missed.
             </p>
@@ -99,7 +104,7 @@ export function UnitCheck({ state, unit, units }: { state: State; unit: Unit; un
           </>
         ) : (
           <>
-            <h1>Almost there</h1>
+            <h1 aria-describedby="score">Almost there</h1>
             <p>
               You need {CHECK_PASS}/10 to master this unit. Practice the standards you missed, then try again.
             </p>

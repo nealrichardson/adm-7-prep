@@ -2,6 +2,8 @@ import type { Color, Dir, XY } from "./types";
 
 export const INK = "#1d2140";
 export const GRID = "#d5d9e8";
+/** For grid paper, where the squares are all there is to read. */
+export const GRID_DARK = "#8086a3";
 export const STROKE: Record<Color, string> = { 1: "#2563eb", 2: "#c2410c", 3: "#15803d" };
 export const FILL: Record<Color, string> = { 1: "#dbe6fe", 2: "#fde4d3", 3: "#d5f0de" };
 export const FONT = 13;

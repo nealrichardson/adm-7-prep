@@ -1,4 +1,5 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
+import { focusOn } from "../components/focus";
 import { reportsText } from "../engine/reports";
 import { resetProgress, type State } from "../storage/schema";
 import { replaceState, update } from "../storage/store";
@@ -77,6 +78,7 @@ export function Settings({ state }: { state: State }) {
 /** Questions flagged with "Report a problem", with a button to copy them all. */
 function Reports({ state }: { state: State }) {
   const { reports } = state;
+  const ref = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const copy = async () => {
     try {
@@ -88,7 +90,7 @@ function Reports({ state }: { state: State }) {
   };
 
   return (
-    <div class="reports">
+    <div class="reports" ref={ref}>
       <strong>Reported problems ({reports.length})</strong>
       {reports.length === 0 ? (
         <span class="muted">Questions flagged with "Report a problem" show up here.</span>
@@ -105,16 +107,15 @@ function Reports({ state }: { state: State }) {
                 if (confirm("Delete all reported problems? Copy them first if you still need them.")) {
                   update((s) => void (s.reports = []));
                   setCopied(null);
+                  focusOn(ref.current); // This button is about to go away.
                 }
               }}
             >
               Clear
             </button>
-            {copied && (
-              <span class="muted" role="status">
-                {copied === "yes" ? "Copied!" : "Couldn't copy. Select the text above instead."}
-              </span>
-            )}
+            <span class="muted" role="status">
+              {copied === "yes" ? "Copied!" : copied === "failed" && "Couldn't copy. Select the text above instead."}
+            </span>
           </div>
         </>
       )}

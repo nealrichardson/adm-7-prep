@@ -1,6 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { checkAnswer, GRID_CHARS, GRID_MAX_LENGTH } from "../engine/checker";
+import { problemKey, tabStop } from "../engine/keys";
 import { LETTERS, type Letter, type Problem } from "../engine/types";
+import { focusKind, focusOn } from "./focus";
 import { Md } from "./Md";
 import { ReportProblem } from "./ReportProblem";
 
@@ -22,6 +24,8 @@ type Props = {
   initialInput?: string;
   /** Called with whatever is picked or typed so far, before it is submitted. */
   onInput?: (input: string) => void;
+  /** Move keyboard focus to this question when it appears. */
+  takeFocus?: boolean;
 };
 
 /** Numeric answers are shown with the raised minus, like the test prints them. */
@@ -36,6 +40,7 @@ export function ProblemView({
   showCalculatorBadge = false,
   initialInput = "",
   onInput,
+  takeFocus = true,
 }: Props) {
   const [choice, setChoice] = useState<Letter | null>(problem.type === "mc" ? ((initialInput || null) as Letter | null) : null);
   const [text, setText] = useState(problem.type === "numeric" ? initialInput : "");
@@ -43,6 +48,9 @@ export function ProblemView({
   const [result, setResult] = useState<{ correct: boolean; xp: number } | null>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const choicesRef = useRef<HTMLDivElement>(null);
+  const id = useId();
 
   const input = problem.type === "mc" ? (choice ?? "") : text;
   // A layout effect, so a quick Enter right after typing can't move on before this has run.
@@ -66,27 +74,35 @@ export function ProblemView({
     if (result) continueRef.current?.focus();
   }, [result]);
 
+  // Focus the answer box, or the question if there are choices, and make sure the question is in view.
   useEffect(() => {
-    if (problem.type === "numeric") inputRef.current?.focus();
-  }, [problem.type]);
+    if (!takeFocus) return;
+    if (problem.type === "numeric") inputRef.current?.focus({ preventScroll: true });
+    else focusOn(promptRef.current, { preventScroll: true });
+    promptRef.current?.scrollIntoView({ block: "nearest" });
+  }, []);
 
-  // Keyboard: A–D or 1–4 pick a choice; Enter checks / continues.
+  const picked = choice ? LETTERS.indexOf(choice) : -1;
+
+  // Keyboard shortcuts. problemKey() decides what each key does.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const inField = e.target instanceof HTMLInputElement;
-      const onChoice = e.target instanceof HTMLElement && e.target.closest(".choice") !== null;
-      if (e.key === "Enter" && !inField && (onChoice || !(e.target instanceof HTMLButtonElement))) {
-        e.preventDefault();
-        if (result) onContinue();
-        else submit();
-        return;
-      }
-      if (problem.type === "mc" && !result && !inField) {
-        const k = e.key.toUpperCase();
-        const idx = "ABCD".includes(k) ? "ABCD".indexOf(k) : "1234".indexOf(k);
-        if (idx >= 0 && k.length === 1) setChoice(LETTERS[idx]!);
-      }
+      const buttons = [...(choicesRef.current?.querySelectorAll<HTMLElement>(".choice") ?? [])];
+      const action = problemKey(e.key, {
+        focus: focusKind(e.target),
+        choices: problem.type === "mc" ? problem.choices!.length : 0,
+        at: buttons.findIndex((b) => b.contains(e.target as Node)),
+        hasAnswer: input.trim() !== "",
+        answered: result !== null,
+      });
+      if (!action) return;
+      e.preventDefault();
+      if (action.do === "pick") {
+        setChoice(LETTERS[action.index]!);
+        buttons[action.index]?.focus();
+      } else if (result) onContinue();
+      else submit();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -105,10 +121,12 @@ export function ProblemView({
           {problem.calculator ? "🧮 Calculator allowed" : "✏️ No calculator"}
         </div>
       )}
-      <Md text={problem.prompt} class="prompt" />
+      <div ref={promptRef} id={`${id}-prompt`} class="prompt-box">
+        <Md text={problem.prompt} class="prompt" />
+      </div>
 
       {problem.type === "mc" ? (
-        <div class="choices" role="radiogroup">
+        <div class="choices" role="radiogroup" ref={choicesRef} aria-labelledby={`${id}-prompt`}>
           {problem.choices!.map((c, i) => {
             const letter = LETTERS[i]!;
             const state = !result
@@ -125,12 +143,23 @@ export function ProblemView({
                 type="button"
                 role="radio"
                 aria-checked={choice === letter}
+                tabIndex={i === tabStop(picked) ? 0 : -1}
                 class={`choice ${state}`}
                 disabled={!!result}
                 onClick={() => setChoice(letter)}
               >
                 <span class="letter">{letter}</span>
                 <Md text={c} inline />
+                {state === "right" && (
+                  <span class="mark">
+                    ✓<span class="sr-only"> right answer</span>
+                  </span>
+                )}
+                {state === "wrong" && (
+                  <span class="mark">
+                    ✗<span class="sr-only"> your answer</span>
+                  </span>
+                )}
               </button>
             );
           })}
@@ -151,6 +180,8 @@ export function ProblemView({
             autoComplete="off"
             spellcheck={false}
             aria-label="Your answer"
+            aria-describedby={`${id}-prompt ${id}-hint`}
+            aria-invalid={invalid !== null}
             placeholder="Your answer"
             maxLength={GRID_MAX_LENGTH}
             value={text}
@@ -164,24 +195,28 @@ export function ProblemView({
             }}
           />
           {problem.unit && <span class="unit">{problem.unit}</span>}
-          <div class="hint">Use digits, . - / and a space for mixed numbers (1 3/4).</div>
+          <div class="hint" id={`${id}-hint`}>Use digits, . - / and a space for mixed numbers (1 3/4).</div>
         </form>
       )}
 
-      {invalid && <div class="invalid">{invalid}</div>}
+      <div role="alert">{invalid && <div class="invalid">{invalid}</div>}</div>
+      {/* Always here, so a screen reader notices when it changes. The rest is read with the button below. */}
+      <div class="sr-only" role="status">
+        {result && (result.correct ? "Correct!" : "Not quite.")}
+      </div>
 
       {!result ? (
         <button class="btn primary wide" disabled={!canSubmit} onClick={submit}>
           {feedback ? "Check" : "Submit"}
         </button>
       ) : (
-        <div class={`feedback ${result.correct ? "good" : "bad"}`} aria-live="polite">
+        <div class={`feedback ${result.correct ? "good" : "bad"}`}>
           <div class="verdict">
             {result.correct ? "Correct!" : "Not quite."}
             {result.xp > 0 && <span class="xp-pop">+{result.xp} XP</span>}
           </div>
           {!result.correct && (
-            <div class="answer-line">
+            <div class="answer-line" id={`${id}-answer`}>
               Correct answer: <Md text={correctText} inline />
             </div>
           )}
@@ -194,7 +229,7 @@ export function ProblemView({
             <summary>How to solve it</summary>
             <Md text={problem.explanation} />
           </details>
-          <button ref={continueRef} class="btn primary wide" onClick={onContinue}>
+          <button ref={continueRef} class="btn primary wide" aria-describedby={result.correct ? undefined : `${id}-answer`} onClick={onContinue}>
             {continueLabel}
           </button>
         </div>

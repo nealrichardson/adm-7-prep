@@ -45,8 +45,14 @@ export function UnitPage({ state, unit, units }: { state: State; unit: Unit; uni
                 <div>
                   <strong>{shortCode(s)}</strong> {STANDARD_NAMES[s] ?? ""}
                 </div>
-                <div class="mastery" title={sp ? `${sp.correct}/${sp.attempts} correct overall` : "Not started"}>
-                  <span class="mastery-fill" style={{ width: `${sp ? pct : 0}%` }} />
+                <div class="mastery-row" title={sp && `${sp.correct}/${sp.attempts} correct overall`}>
+                  <span class="mastery" aria-hidden="true">
+                    <span class="mastery-fill" style={{ width: `${pct}%` }} />
+                  </span>
+                  <span class="muted">
+                    <span class="sr-only">Mastery: </span>
+                    {sp ? `${pct}%` : "Not started"}
+                  </span>
                 </div>
               </li>
             );

@@ -20,15 +20,16 @@ export function Lesson({ state, unit, cardNum }: { state: State; unit: Unit; car
       <a class="back" href={href("unit", unit.id)}>
         ← Unit {unit.id}
       </a>
-      <div class="progress-dots" aria-label={`Lesson ${i + 1} of ${cards.length}`}>
+      <nav class="progress-dots" aria-label="Lessons in this unit">
         {cards.map((c, j) => (
           <a
             class={`pdot ${j === i ? "on" : lessonPassed(up, c.id) ? "done" : ""}`}
             href={href("unit", unit.id, "lesson", j + 1)}
             aria-label={`Lesson ${j + 1}${lessonPassed(up, c.id) ? ", passed" : ""}`}
+            aria-current={j === i ? "page" : undefined}
           />
         ))}
-      </div>
+      </nav>
       {!open && !unitLocked ? (
         <section class="card">
           <h1>🔒 {card.title}</h1>

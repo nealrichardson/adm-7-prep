@@ -1,5 +1,6 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
+import { focusTitle } from "../components/focus";
 import { News } from "../components/News";
 import { Quiz, ResultList, type QuizResult } from "../components/Quiz";
 import { finishReview, recordAnswer, XP } from "../engine/progress";
@@ -23,10 +24,14 @@ export function Review({ state, units, justFinished }: { state: State; units: Un
     return pickReview(getState(), current, earlier, makeRng(randomSeed()), localDay());
   });
   const [done, setDone] = useState<{ results: QuizResult[]; flagged: number[] } | null>(null);
+  useEffect(() => {
+    if (done) focusTitle();
+  }, [done]);
 
   if (!current || problems.length === 0) {
     return (
       <main class="screen">
+        <h1>Mixed review</h1>
         <p>Finish a unit first, then come back for a mixed review.</p>
         <a class="btn" href={href()}>
           Home
@@ -75,8 +80,8 @@ export function Review({ state, units, justFinished }: { state: State; units: Un
   return (
     <main class="screen">
       <section class={`card result ${score >= 7 ? "pass" : ""}`}>
-        <div class="big-score">{score}/10</div>
-        <h1>Review done! +{XP.reviewFinished} XP</h1>
+        <div class="big-score" id="score">{score}/10</div>
+        <h1 aria-describedby="score">Review done! +{XP.reviewFinished} XP</h1>
         {done.flagged.length > 0 && (
           <p class="banner warn">
             Some earlier material is getting rusty. Unit{done.flagged.length > 1 ? "s" : ""} {done.flagged.join(", ")} now{" "}

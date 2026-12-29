@@ -2,21 +2,29 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { localDay } from "../engine/dates";
 import { addReport, REPORT_NOTE_MAX } from "../engine/reports";
 import { update } from "../storage/store";
+import { focusOn } from "./focus";
 
 /** "Report a problem" link that opens a short form. Reports are listed in Settings. */
 export function ReportProblem({ problem, answer }: { problem: { id: string; prompt: string }; answer: string }) {
   const [step, setStep] = useState<"closed" | "open" | "sent">("closed");
   const [note, setNote] = useState("");
   const noteRef = useRef<HTMLTextAreaElement>(null);
+  const linkRef = useRef<HTMLButtonElement>(null);
+  const sentRef = useRef<HTMLParagraphElement>(null);
 
-  // Only when the form opens, so it never takes focus from the answer box.
+  // Only when the form opens or closes, so it never takes focus from the answer box.
+  const lastStep = useRef(step);
   useEffect(() => {
+    if (step === lastStep.current) return;
+    lastStep.current = step;
     if (step === "open") noteRef.current?.focus();
+    else if (step === "closed") linkRef.current?.focus();
+    else focusOn(sentRef.current);
   }, [step]);
 
   if (step === "sent") {
     return (
-      <p class="report muted" role="status">
+      <p class="report muted" ref={sentRef}>
         Thanks! Your report is saved in Settings for a grown-up to look at.
       </p>
     );
@@ -24,7 +32,7 @@ export function ReportProblem({ problem, answer }: { problem: { id: string; prom
   if (step === "closed") {
     return (
       <div class="report">
-        <button type="button" class="link" onClick={() => setStep("open")}>
+        <button type="button" class="link" ref={linkRef} onClick={() => setStep("open")}>
           Report a problem
         </button>
       </div>

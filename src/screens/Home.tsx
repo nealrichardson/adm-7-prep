@@ -120,8 +120,14 @@ export function Home({ state, units }: { state: State; units: Unit[] }) {
                 const status = state.units[u.id]?.status ?? "locked";
                 return (
                   <li>
-                    <a class={`unit-row ${status} ${u.id === current.id ? "current" : ""}`} href={href("unit", u.id)}>
-                      <span class="unit-num">{status === "mastered" ? "✓" : status === "locked" ? "🔒" : u.id}</span>
+                    <a
+                      class={`unit-row ${status} ${u.id === current.id ? "current" : ""}`}
+                      href={href("unit", u.id)}
+                      aria-current={u.id === current.id ? "true" : undefined}
+                    >
+                      <span class="unit-num" aria-hidden="true">
+                        {status === "mastered" ? "✓" : status === "locked" ? "🔒" : u.id}
+                      </span>
                       <span class="unit-title">
                         <span>
                           Unit {u.id}: {u.title}

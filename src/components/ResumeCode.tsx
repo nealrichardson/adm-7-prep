@@ -13,6 +13,7 @@ import {
 } from "../engine/resumeCode";
 import type { State } from "../storage/schema";
 import { update } from "../storage/store";
+import { focusOn } from "./focus";
 
 /** The student's resume code, and a form for entering one from another device. */
 export function ResumeCode({ state, unitId, available }: { state: State; unitId: number; available: number[] }) {
@@ -21,10 +22,19 @@ export function ResumeCode({ state, unitId, available }: { state: State; unitId:
   const [error, setError] = useState<string | null>(null);
   const [code, setCode] = useState<Code | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const linkRef = useRef<HTMLButtonElement>(null);
+  const planRef = useRef<HTMLDivElement>(null);
 
+  const lastStep = useRef(step);
   useEffect(() => {
-    if (step === "open") inputRef.current?.focus();
+    if (step === lastStep.current) return;
+    lastStep.current = step;
+    (step === "open" ? inputRef : linkRef).current?.focus();
   }, [step]);
+  // "Check code" is gone once there's a plan. Focus the plan, not its button: it can't be undone.
+  useEffect(() => {
+    if (code) focusOn(planRef.current);
+  }, [code]);
 
   const close = (next: "closed" | "done") => {
     setStep(next);
@@ -41,11 +51,11 @@ export function ResumeCode({ state, unitId, available }: { state: State; unitId:
       </div>
       <div>Write it down to pick up where you left off on another device.</div>
       {step !== "open" && (
-        <button type="button" class="link" onClick={() => setStep("open")}>
+        <button type="button" class="link" ref={linkRef} onClick={() => setStep("open")}>
           Enter a code
         </button>
       )}
-      {step === "done" && <p role="status">Done! Your progress has been added.</p>}
+      <div role="status">{step === "done" && <p>Done! Your progress has been added.</p>}</div>
       {step === "open" && (
         <form
           onSubmit={(e) => {
@@ -82,7 +92,7 @@ export function ResumeCode({ state, unitId, available }: { state: State; unitId:
               </button>
             )}
           </div>
-          <div role="status">
+          <div role="status" ref={planRef}>
             {error && <p class="invalid">{error}</p>}
             {plan && describePlan(plan).map((line) => <p>{line}</p>)}
             {plan && changesAnything(plan) && <p>You'll keep everything you've done here. XP and streaks from another device don't carry over. You can't undo this.</p>}

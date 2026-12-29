@@ -15,6 +15,10 @@
   padding: 10px 0;
 }
 
+.exam-grid .btn:not(.done) {
+  border-style: dashed;
+}
+
 .exam-grid .btn.done {
   border-color: var(--primary);
   background: var(--primary-soft);

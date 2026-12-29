@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Unit } from "../content/units";
 import { localDay } from "../engine/dates";
 import { LESSON_CAP, LESSON_PASS_RUN, lessonPassed, pickLessonQuestion, quizDue, recordLessonAnswer } from "../engine/lessons";
@@ -7,6 +7,7 @@ import { getState, update } from "../storage/store";
 import type { State } from "../storage/schema";
 import { navigate } from "../router";
 import { nextStep } from "../screens/Home";
+import { focusOn } from "./focus";
 import { ProblemView } from "./ProblemView";
 
 /**
@@ -31,11 +32,17 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
   const capped = !repeating.current && !passed && up !== undefined && quizDue(up, unit.content.cards);
 
   // Leave the last answer's feedback up until the student continues.
-  if ((passed || capped) && !answered) {
+  const finished = (passed || capped) && !answered;
+  const finishedRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (finished && n > 0) focusOn(finishedRef.current);
+  }, [finished]);
+
+  if (finished) {
     const step = nextStep(state, unit);
     return (
       <section class="card result pass">
-        <h2>{passed ? "🎉 Lesson passed!" : "Time for a quiz!"}</h2>
+        <h2 ref={finishedRef}>{passed ? "🎉 Lesson passed!" : "Time for a quiz!"}</h2>
         <p>
           {passed
             ? `${LESSON_PASS_RUN} right in a row. You've got this one.`
@@ -91,6 +98,8 @@ export function LessonQuestions({ state, unit, index }: { state: State; unit: Un
         key={n}
         problem={question}
         feedback
+        // The lesson comes first, so don't jump past it to the first question.
+        takeFocus={n > 0}
         onAnswer={onAnswer}
         onContinue={next}
         continueLabel={capped ? "Take a quiz" : passed ? "Continue" : "Next question"}

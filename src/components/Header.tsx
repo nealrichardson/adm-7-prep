@@ -18,18 +18,22 @@ export function Header({ state }: { state: State }) {
       </a>
       <div class="stats">
         <span class={`streak ${streak > 0 ? "on" : ""}`} title="Day streak: meet your daily goal to keep it going">
-          <span aria-hidden="true">🔥</span> {streak}
+          <span class="flame" aria-hidden="true">
+            🔥
+          </span>{" "}
+          <span class="sr-only">Day streak:</span> {streak}
         </span>
         <span class="xpgoal" title={`${xp} of ${goal} XP today`}>
-          <span class="xpbar">
+          <span class="xpbar" aria-hidden="true">
             <span class={`xpfill ${goalMet ? "met" : ""}`} style={{ width: `${pct}%` }} />
           </span>
           <span class="xptext">
-            {xp}/{goal} XP
+            {xp}/{goal} XP<span class="sr-only"> today</span>
           </span>
         </span>
         <a class="badgelink" href={href("badges")} aria-label={newBadges > 0 ? `Badges, ${newBadges} new` : "Badges"}>
-          🏅{newBadges > 0 && <span class="count">{newBadges}</span>}
+          <span aria-hidden="true">🏅</span>
+          {newBadges > 0 && <span class="count">{newBadges}</span>}
         </a>
         <a class="iconlink" href={href("settings")} aria-label="Settings">
           ⚙︎

@@ -4,6 +4,7 @@ import { freezeMessage } from "../engine/streak";
 import type { State } from "../storage/schema";
 import { update } from "../storage/store";
 import { href } from "../router";
+import { focusTitle } from "./focus";
 
 /** New badges and used streak freezes. Shown on Home and result screens, never between questions. */
 export function News({ state }: { state: State }) {
@@ -23,7 +24,13 @@ export function News({ state }: { state: State }) {
         <a class="btn" href={href("badges")}>
           See my badges
         </a>
-        <button class="btn" onClick={() => update((s) => void (s.news = { badges: [], freeze: null }))}>
+        <button
+          class="btn"
+          onClick={() => {
+            update((s) => void (s.news = { badges: [], freeze: null }));
+            focusTitle();
+          }}
+        >
           Got it
         </button>
       </div>

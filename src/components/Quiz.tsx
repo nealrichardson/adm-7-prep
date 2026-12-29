@@ -12,10 +12,10 @@ export type QuizResult = { problem: Problem; correct: boolean; input: string };
 export function QuizProgress({ index, total }: { index: number; total: number }) {
   return (
     <div class="quiz-progress">
-      <span>
+      <span role="status">
         Question {index + 1} of {total}
       </span>
-      <span class="qbar">
+      <span class="qbar" aria-hidden="true">
         <span style={{ width: `${(index / total) * 100}%` }} />
       </span>
     </div>
@@ -72,7 +72,9 @@ export function ResultList({ results }: { results: QuizResult[] }) {
         <li class={correct ? "right" : "wrong"}>
           <details>
             <summary>
-              <span class="mark">{correct ? "✓" : "✗"}</span> <span class="muted">{shortCode(p.standard)}</span>{" "}
+              <span class="mark" role="img" aria-label={correct ? "Right" : "Wrong"}>
+                {correct ? "✓" : "✗"}
+              </span> <span class="muted">{shortCode(p.standard)}</span>{" "}
               <Md text={p.prompt.split("\n")[0]!} inline />
             </summary>
             <Md text={p.prompt} />

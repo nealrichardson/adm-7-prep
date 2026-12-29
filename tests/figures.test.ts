@@ -49,6 +49,17 @@ describe("drawing to scale", () => {
     expect(words(svg)).toEqual(["Each square = 1 foot"]);
     expect(words(renderFigure({ ...spec, noAxes: false })).length).toBeGreaterThan(5);
   });
+  it("draws grid paper dark enough to count its squares", () => {
+    const luminance = (hex: string) =>
+      [0.2126, 0.7152, 0.0722].reduce((sum, w, i) => {
+        const v = parseInt(hex.slice(2 * i + 1, 2 * i + 3), 16) / 255;
+        return sum + w * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      }, 0);
+    const gridColor = (spec: PlaneSpec) => renderFigure(spec).match(/stroke="(#\w{6})" stroke-width="1"/)![1]!;
+    expect(1.05 / (luminance(gridColor({ ...plane, noAxes: true })) + 0.05)).toBeGreaterThanOrEqual(3);
+    // With axes to read from, the grid stays in the background.
+    expect(gridColor(plane)).not.toBe(gridColor({ ...plane, noAxes: true }));
+  });
   it("spaces number line values evenly", () => {
     const [a, b, c] = dots(renderFigure({ ...line, points: [{ at: -5 }, { at: 0 }, { at: 2.5 }] }));
     expect((b![0] - a![0]) / (c![0] - b![0])).toBeCloseTo(2, 2);

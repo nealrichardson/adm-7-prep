@@ -1,5 +1,6 @@
 import { useEffect } from "preact/hooks";
 import { availableUnits, shortCode, STANDARD_NAMES, UNIT_META, type Unit } from "../content/units";
+import { focusTitle } from "../components/focus";
 import { ProblemView } from "../components/ProblemView";
 import { QuizProgress, ResultList } from "../components/Quiz";
 import {
@@ -157,7 +158,10 @@ function ExamTake({ exam, timer }: { exam: ExamSession; timer: boolean }) {
   const at = Math.min(exam.at, problems.length);
   const p = problems[at];
 
-  useEffect(() => window.scrollTo(0, 0), [exam.part, at]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (!p) focusTitle(); // The list of questions. A question takes focus itself.
+  }, [exam.part, at]);
 
   useEffect(() => {
     if (!timer) return;
@@ -184,6 +188,7 @@ function ExamTake({ exam, timer }: { exam: ExamSession; timer: boolean }) {
       {timer && left === 0 && <p class="banner warn">Time's up! On the real test you'd stop here. You can still finish this one.</p>}
       {p ? (
         <>
+          <h1 class="sr-only">Mock exam, part {exam.part}</h1>
           <QuizProgress index={at} total={problems.length} />
           <section class="card">
             <ProblemView
@@ -276,10 +281,10 @@ function ExamReport({ state, units, num }: { state: State; units: Unit[]; num: n
         ← Mock exam
       </a>
       <section class={`card result ${examPercent(record) >= 80 ? "pass" : ""}`}>
-        <div class="big-score">
+        <div class="big-score" id="score">
           {record.score}/{examTotal(record)}
         </div>
-        <h1>
+        <h1 aria-describedby="score">
           Exam {num}: {examPercent(record)}%
         </h1>
         <p>{examMessage(record)}</p>

@@ -1,11 +1,12 @@
 import { render } from "preact";
-import { useEffect } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import "katex/dist/katex.min.css";
 import "./styles/app.css";
 import { useAppState, update } from "./storage/store";
 import { useRoute } from "./router";
 import { visibleUnits, findUnit } from "./app";
 import { ensureUnits } from "./engine/progress";
+import { focusTitle } from "./components/focus";
 import { Header } from "./components/Header";
 import { Home } from "./screens/Home";
 import { UnitPage } from "./screens/UnitPage";
@@ -22,6 +23,7 @@ import { BADGES } from "./content/badges";
 import { availableUnits } from "./content/units";
 import { awardBadges, unawardedBadges } from "./engine/badges";
 import { localDay } from "./engine/dates";
+import { pageTitle } from "./engine/pageTitle";
 import { settleStreak } from "./engine/streak";
 import type { StandardCode } from "./engine/types";
 
@@ -46,6 +48,17 @@ function App() {
   }, [state]);
 
   const [section, id, sub, arg] = route.path;
+  useEffect(() => {
+    document.title = pageTitle(route.path, findUnit(units, Number(id))?.title);
+  }, [route, unitKey]);
+
+  // On a new screen, start keyboard and screen reader users at its title, unless a question already took focus.
+  const lastRoute = useRef(route);
+  useEffect(() => {
+    if (route !== lastRoute.current && !document.activeElement?.closest("main")) focusTitle();
+    lastRoute.current = route;
+  }, [route]);
+
   let screen;
   if (section === "unit" && id) {
     const unit = findUnit(units, Number(id));
