@@ -22,7 +22,7 @@ npm run build      # production build to dist/
 
 ## Rules
 
-- **Never copy released test items.** `resources/` holds NCDPI released forms and a transcription (`question-style-reference.md`). It is a style reference only, is gitignored, and must never be committed, shipped, or quoted in content. Matching a released item's question type and solution steps is encouraged: that is what the student needs to practice. The story, wording and numbers must be our own, so don't reuse an item's numbers or lightly reword it.
+- **Never copy released test items.** `resources/` is a gitignored folder of local reference files, so you may not have it. If you do, read `resources/AGENTS.md` before writing or proofreading content. Nothing in it may be committed, shipped, or quoted. Matching a released item's question type and solution steps is encouraged: that is what the student needs to practice. The story, wording and numbers must be our own, so don't reuse an item's numbers or lightly reword it.
 - **Engine functions stay pure.** They take `State` plus an explicit `today` (local `YYYY-MM-DD` from `localDay()`, never UTC) and mutate the state they are given. The UI calls them inside `update(...)`.
 - **Schema changes need a migration.** If you change `State`, update `defaultState()` and `migrate()`, and add a storage test.
 - **Tests are required, not optional.** Every behavior change in `src/engine/`, `src/storage/`, `src/render/`, or `src/content/helpers.ts` and `validate.ts` ships with tests in the same commit, covering edge cases and failure paths as well as the normal path. Every bug fix comes with a regression test that fails without the fix. Each new validator rule needs a test showing that it rejects bad content. Each new generator needs a test that recomputes its answers independently (see `tests/u04-generators.test.ts`); the validator can't tell whether the math is right.
@@ -52,7 +52,7 @@ Each standard needs exactly **20 authored problems** (`id` like `7.EE.1-07`). Ea
   - Geometry is drawn to scale from real coordinates. Set `notToScale` only when the question needs it.
   - The validator catches overlapping labels, wrong angles and things off the grid, but not everything. Draw the unit with `npx tsx scripts/figures.ts <unit> <dir>` and **look at every image**.
 - Negative numbers use the test's **raised minus**: `\ng 5` inside math, `⁻5` in plain text. The validator rejects `-5`.
-- Follow the style patterns in `resources/question-style-reference.md`:
+- Follow the style patterns of the real test:
   - bulleted givens;
   - stock phrasings ("Which expression is equivalent to…?");
   - emphasis in `***bold italic***`;

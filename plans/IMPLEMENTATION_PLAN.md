@@ -15,12 +15,12 @@ Companion to [PLAN.md](PLAN.md). This file records the design decisions and how 
 | Gamification | Streak, XP with a daily goal, streak freezes, badges, and sounds and animations (can be muted). |
 | Mock exam | Available any time, including as a day-one diagnostic. |
 
-### Released tests are a style reference only
-The NCDPI PDFs say they "cannot be... uploaded into third-party applications." No item is copied from them. We use them only to match the style of the real test:
+### Matching the style of the real test
+North Carolina's released tests are a style reference only. No item is copied from them. The app matches these features:
 - **Two answer formats.** Multiple choice (4 options, A–D) and *gridded response*: a typed number using only `0-9 . - /` and a space for mixed numbers (`1 3/4`).
 - **Two sections.** The test is split into a calculator-inactive part (about 15 items) and a calculator-active part (about 30 items). Every problem carries a `calculator` flag so the mock exam can copy this split.
 - **Depth of Knowledge (DOK) levels 1–3.** These are stored as `difficulty`.
-- **Wording and distractors.** All 90 released items are transcribed in `resources/question-style-reference.md`, with their diagrams described in words and notes on how each distractor is built. The file opens with a summary of the patterns to copy and a count of how often each standard appears. Every authored problem follows that guide, but no released item or its numbers is reused. The file is local-only: `resources/` is listed in `.gitignore`.
+- **Wording and distractors.** Problems use the test's plain wording and stock phrasings, and each distractor comes from a specific mistake. The stories, wording and numbers are our own. The patterns are listed in [AGENTS.md](../AGENTS.md).
 
 ## Unit map (teaching order)
 
@@ -207,7 +207,7 @@ Writing 960 authored problems (47 standards × 20, plus 20 more because Units 22
    - every problem has an explanation and a valid visual spec;
    - every generator is run with 1,000 seeds and must produce valid, non-duplicate-choice, and checkable problems;
    - the share of calculator-inactive problems is reasonable in each unit.
-2. **Style check.** Each unit's problems are compared against the patterns in `resources/question-style-reference.md`: bulleted givens, the stock question phrasings, the mix of difficulty levels, and distractors that each come from a specific, nameable mistake.
+2. **Style check.** Each unit's problems are compared against the style patterns in [AGENTS.md](../AGENTS.md): bulleted givens, the stock question phrasings, the mix of difficulty levels, and distractors that each come from a specific, nameable mistake.
 3. **Double-solve.** While writing, every authored problem is solved a second time on its own, separately from the stated answer, and any disagreement is flagged.
 4. **Proofreading pass** of each unit's lesson and problems by the `proofread-unit` skill, which solves every question without seeing the key, before it unlocks in production (a `reviewed: true` flag on each unit; unreviewed units appear only in dev builds).
 5. **"Report a problem" button** on every problem. It saves the problem ID or seed, the student's answer and a note in `localStorage`, and a Settings screen lets an adult see and copy them.
