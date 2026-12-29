@@ -28,6 +28,27 @@ function problemTexts(p: Pick<Problem, "prompt" | "explanation" | "choices" | "d
   ];
 }
 
+/**
+ * KaTeX's error message for each snippet checked so far, or null if it renders. Generators repeat
+ * the same snippets thousands of times, and a snippet always renders the same way.
+ */
+const texErrors = new Map<string, string | null>();
+
+function texError(tex: string, display: boolean): string | null {
+  const key = `${display ? "display" : "inline"} ${tex}`;
+  let error = texErrors.get(key);
+  if (error === undefined) {
+    try {
+      renderTex(tex, display, true);
+      error = null;
+    } catch (e) {
+      error = (e as Error).message;
+    }
+    texErrors.set(key, error);
+  }
+  return error;
+}
+
 export function checkText({ where, text: withFigures }: Text): string[] {
   const errors: string[] = [];
   const text = replaceFigures(withFigures, (spec) => {
@@ -39,11 +60,8 @@ export function checkText({ where, text: withFigures }: Text): string[] {
     errors.push(`${where}: unbalanced math delimiters`);
   for (const seg of splitMath(text)) {
     if (seg.kind === "math") {
-      try {
-        renderTex(seg.value, seg.display, true);
-      } catch (e) {
-        errors.push(`${where}: KaTeX error in "${seg.value}": ${(e as Error).message}`);
-      }
+      const error = texError(seg.value, seg.display);
+      if (error !== null) errors.push(`${where}: KaTeX error in "${seg.value}": ${error}`);
       if (/(^|[(=,]\s*)-\s*\d/.test(seg.value))
         errors.push(`${where}: negative number in math "${seg.value}" should use \\ng (raised minus)`);
     } else if (/\\[a-zA-Z]/.test(seg.value)) {

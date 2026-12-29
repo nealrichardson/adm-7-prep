@@ -18,10 +18,13 @@ type Stroke = { color?: string; width?: number; dashed?: boolean; fill?: string 
 const r2 = (n: number) => String(Math.round(n * 100) / 100);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Made once: `toLocaleString` builds a new formatter on every call, which is slow. */
+const NUMBER = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+
 /** 1234.5 → "1,234.5"; negatives get the test's raised minus. */
 export function fmt(n: number): string {
   const v = Math.round(n * 1000) / 1000;
-  return (v < 0 ? "⁻" : "") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 3 });
+  return (v < 0 ? "⁻" : "") + NUMBER.format(Math.abs(v));
 }
 
 /** Variables are italic: a lone lowercase letter, but not a unit after a space, as in "5 m", or the s in "Ana's". */
