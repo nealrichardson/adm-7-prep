@@ -387,7 +387,7 @@ What percent of the leaves are in the cluster of ***larger*** leaves?`,
     distractorNotes: {
       A: md`These points go up. That would mean the candles get **taller** as they burn.`,
       B: md`These points have no pattern. But the height does depend on how long the candle has burned.`,
-      C: md`These points go down and then back up. A candle can't get taller again after 4 hours.`,
+      C: md`These points go down and then back up. A candle that burned longer should be shorter, not taller.`,
     },
   },
   {
@@ -625,7 +625,7 @@ Which statement is true?`,
     type: "mc",
     calculator: false,
     difficulty: 2,
-    prompt: md`The scatter plot shows how long it took some runners to finish their laps and cool down. A line of fit is drawn.
+    prompt: md`Each point in the scatter plot shows one runner's workout. The time includes a warm-up. A line of fit is drawn.
 
 ${scatter({ x: [0, 10], y: [0, 30], step: [1, 2], labelEvery: [1, 4], xLabel: "Laps", yLabel: "Time (minutes)", points: [[1, 9], [2, 9], [3, 13], [4, 13], [5, 17], [6, 19], [7, 19], [8, 23], [9, 23]], line: [[0, 6], [10, 26]] })}
 
@@ -665,7 +665,7 @@ One beekeeper has 6 hives. How many more gallons of honey did this beekeeper get
       small([[1, 4], [2, 1], [3, 6], [4, 3], [5, 8], [6, 5], [7, 10], [8, 7]], [[0, 1], [8, 9]]),
       small([[1, 5], [2, 9], [3, 5], [4, 7], [5, 2], [6, 6], [7, 1], [8, 3]], [[0, 8], [8, 2]]),
       small([[1, 1], [2, 5], [3, 2], [4, 6], [5, 3], [6, 7], [7, 5], [8, 8]], [[0, 2], [10, 8]]),
-      small([[1, 8], [2, 7], [3, 7], [4, 6], [5, 5], [6, 5], [7, 4], [8, 3]], [[0, 9], [10, 2]]),
+      small([[1, 8], [2, 7], [3, 7], [4, 6], [5, 5], [6, 5], [7, 4], [8, 3]], [[0, 8.7], [10, 1.9]]),
     ],
     answer: "D",
     explanation: md`Look at how far the points are from each line. In choice D, every point is on the line or very close to it. In the other plots, many points are far from the line.`,
@@ -1001,11 +1001,11 @@ Based on the line of fit, about how much do her tips go up for each hour she wor
 Which equation models the number of visitors, \(y\), on a day when the museum runs \(x\) ads?`,
     choices: [md`\(y = 15x + 120\)`, md`\(y = 15x - 120\)`, md`\(y = 120x + 15\)`, md`\(y = \ng 15x + 120\)`],
     answer: "A",
-    explanation: md`With 0 ads there are about 120 visitors, so the \(y\)-intercept is 120. Each ad adds about 15 visitors, so the slope is 15. The equation is \(y = 15x + 120\).`,
+    explanation: md`With 0 ads there are about 120 visitors, so the \(y\)-intercept is 120. For each ad, there are about 15 more visitors, so the slope is 15. The equation is \(y = 15x + 120\).`,
     distractorNotes: {
       B: md`With 0 ads, this gives \(\ng 120\) visitors. The starting value is **positive** 120.`,
-      C: md`This switches the numbers. It says that each ad brings 120 more people.`,
-      D: md`This says that each ad makes 15 **fewer** people visit.`,
+      C: md`This switches the numbers. It says that 120 more people visit for each ad.`,
+      D: md`This says that 15 **fewer** people visit for each ad.`,
     },
   },
   {

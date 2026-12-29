@@ -83,7 +83,7 @@ describe("unit 30 generators", () => {
 
   it("interpret-model: only the answer has the right number and the right meaning", () => {
     const ps = problems(interpretModel);
-    const change = /each (week|hour|guest|of)|Each hour/;
+    const change = /each (week|hour|guest)/;
     for (const p of ps) {
       const [m, b] = parseLine(p.prompt);
       const asksSlope = p.prompt.includes("meaning of the slope");
@@ -94,6 +94,10 @@ describe("unit 30 generators", () => {
       expect(down, p.id).toBe(m < 0);
     }
     answersSpread(ps);
+  });
+
+  it("the model stories are never about test scores, which is too close to a released item", () => {
+    for (const p of [...problems(interpretModel), ...problems(predictWithModel)]) expect(p.prompt, p.id).not.toMatch(/\b(score|exam|test)\b/i);
   });
 
   it("predict-with-model solves the equation, and stays realistic", () => {
@@ -107,7 +111,7 @@ describe("unit 30 generators", () => {
       expect(Number(p.answer), p.prompt).toBeCloseTo(givesY ? (n - b) / m : m * n + b, 9);
       const y = givesY ? n : m * n + b;
       expect(y, p.prompt).toBeGreaterThan(0);
-      if (/percent of charge|100-point/.test(p.prompt)) expect(y, p.prompt).toBeLessThanOrEqual(100);
+      if (/percent of charge/.test(p.prompt)) expect(y, p.prompt).toBeLessThanOrEqual(100);
     }
     expect(backwards).toBeGreaterThan(SEEDS / 5);
   });

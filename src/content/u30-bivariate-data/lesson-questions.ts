@@ -230,7 +230,7 @@ Which fraction gives the part of the ***striped*** shirts that were small?`,
       md`There is no association, because 70% is less than 100%.`,
     ],
     answer: "C",
-    explanation: md`Living near a pool doesn't change how likely a person is to be able to swim: it's 70% either way. When the percents are the same, there is no association.`,
+    explanation: md`People who live near a pool are just as likely to be able to swim as people who live far from one: 70% of each group can. When the percents are the same, there is no association.`,
     distractorNotes: {
       A: md`What matters is how the two percents **compare with each other**, not with 50%.`,
       B: md`The percents are for two different groups, so there's no reason to add them.`,
